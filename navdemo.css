@@ -1,0 +1,46 @@
+/* 導覽列下拉選單示範（navdemo_A／B／C 共用）：四個選單右側各有自己的卡片。
+   卡片外框、位置、深色底、圓角、字型都沿用 nav.css 的 .mcard，這裡只加「多張卡疊在同一格」與卡片內的小元件。 */
+
+/* 多張卡疊在同一格：格子高度取最高的那張，切換選單時卡片高度不會跳 */
+#nav .mcx{display:grid;min-width:0}
+#nav .mcx>.mcard{grid-area:1/1;min-width:0;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .2s}
+#nav .mcx>.mcard.on{visibility:visible;opacity:1;pointer-events:auto}
+
+/* 網址帶 ?open= 時保持開啟 */
+#nav .mega.pin{opacity:1!important;transform:none!important;pointer-events:auto!important}
+
+/* 卡片頂端：文字標籤（與原本標誌同一個位置、同樣 18px 高） */
+#nav .mcard .tag{display:flex;align-items:center;gap:8px;height:18px;font-size:13px;line-height:18px;font-weight:500;color:#C7D3EC;white-space:nowrap}
+#nav .mcard .tag svg{width:18px;height:18px;flex:none;color:#fff}
+#nav .mcard .tag b{font-weight:500;color:#fff}
+
+/* 重點數字列：關鍵詞版本（中文字用內文字型，字級略小） */
+#nav .mcard .big{min-height:38px}
+#nav .mcard .big.kw{font-family:var(--f);font-size:27px;font-weight:700;letter-spacing:0;align-items:flex-end;line-height:1.2}
+#nav .mcard .big.kw small{font-family:var(--f);line-height:1.6}
+#nav .mcard .big.em{font-size:20px;font-weight:500;align-items:flex-end}
+#nav .mcard .big small{font-family:var(--f)}
+#nav .mcard .big .u{font-size:15px;font-weight:500;color:#C7D3EC;font-family:var(--n)}
+
+/* 公司卡：底部兩個連結（卡片本身是 div） */
+#nav .mcard .gos{margin-top:auto;padding-top:20px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+#nav .mcard .gos .go{margin-top:0;padding-top:0;text-decoration:none}
+#nav .mcard .gos .go:hover::after{transform:translateX(4px)}
+#nav .mcard .gos .mail{font-family:var(--n);font-size:13.5px;line-height:1.6;color:#C7D3EC;text-decoration:none}
+#nav .mcard .gos .mail:hover{color:#fff}
+
+/* B 版：卡片上半的白線小圖 */
+#nav .mcard .fig{display:block;width:100%;height:124px}
+#nav .mcard .fig svg{display:block;width:100%;height:100%;overflow:visible}
+#nav .mcard .fig text{font-family:var(--f);font-size:11.5px;fill:#C7D3EC}
+#nav .mcard .fig text.w{fill:#fff}
+#nav .mcard .fig text.n{font-family:var(--n)}
+#nav .mcard .fig text.g{fill:#8FA3C9}
+#nav .mcard .fig.logo{display:flex;flex-direction:column;justify-content:center;gap:14px}
+#nav .mcard .fig.logo img{height:30px;width:auto;align-self:flex-start}
+#nav .mcard .fig.logo span{font-size:14.5px;line-height:1.2;font-weight:500;color:#C7D3EC}
+#nav .mcard.b h3{margin-top:24px}
+
+/* C 版：用網址參數模擬滑到某一項時，讓那一項看起來和滑鼠移上去一樣 */
+#nav .ml a.hv{background:var(--pale)}
+#nav .ml a.hv .ic{border-color:var(--blue);color:var(--blue)}

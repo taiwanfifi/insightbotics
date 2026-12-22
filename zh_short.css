@@ -1,0 +1,22 @@
+/* 中文首頁「少」「極少」兩個示範版共用（index_m13_short.html、index_m13_min.html），接在 m13.css 之後。
+   <html> 上有 v-short 或 v-min；這裡只收掉字變少後空出來的高度，圖形的結構與比例不動。 */
+
+/* 八層說明框：說明都剩一行，不必預留兩行的高度 */
+.v-short .panel,.v-min .panel{min-height:0}
+.v-short .panel-desc,.v-min .panel-desc{min-height:0}
+
+@media (min-width:1000px){
+  /* 八層剖面：說明框變矮後，中間兩層維持原本的高度，剖面比例不變 */
+  .v-short .core .slab,.v-min .core .slab{min-height:111px}
+  /* 部署流程：上下兩排的方塊維持一樣高（第 6 步的名稱佔兩行） */
+  .v-short .st{min-height:174px}
+  .v-min .st{min-height:154px}
+}
+
+/* 手機：字少了，每個畫面需要的高度也少 */
+@media (max-width:760px){
+  .v-short .q-scn{min-height:clamp(520px,calc(100svh - 64px),700px)}
+  .v-min .q-scn{min-height:clamp(440px,calc(100svh - 64px),600px)}
+  .v-short .q-s6,.v-min .q-s6{min-height:0}
+  .v-short .q-pdesc,.v-min .q-pdesc{min-height:0}
+}

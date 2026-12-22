@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="v-short">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -35,8 +35,11 @@
 <link rel="stylesheet" href="rc.css">
 <link rel="stylesheet" href="foot.css">
 <link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="navdemo.css">
 <link rel="stylesheet" href="en/lang.css">
 <link rel="stylesheet" href="m13.css" media="(max-width:760px)">
+<link rel="stylesheet" href="zh_short.css">
+<meta name="robots" content="noindex">
 </head>
 <body>
 
@@ -95,14 +98,14 @@
   <div class="hero-head">
     <p class="kind">AI 編譯器與推論系統<span lang="en">AI Compiler &amp; Inference Systems</span></p>
     <h1><span>讓同一顆晶片，</span><span>支援更高解析度的</span><span>AI 視覺模型</span></h1>
-    <p class="lead"><span><b>不換晶片，也能看得更準。</b>模型不改、權重不改、解析度不縮，</span><span>Onebit 重新規劃計算與記憶體的使用，目標是讓<span class="nb">原本超過記憶體預算的高解析度模型，降到預算以內。</span></span></p>
+    <p class="lead"><span><b>不換晶片，也能看得更準。</b>模型不改、權重不改、解析度不縮，</span><span>目標是讓超過記憶體預算的高解析度模型，降到預算以內。</span></p>
 
     <div class="same" aria-label="同一個記憶體預算下的準確度對照">
       <p class="same-t">同一顆晶片、同一個 1,536 KiB 記憶體預算，YOLOv8n 物件偵測</p>
       <div class="same-row"><span class="who">只用原廠工具</span><span class="res">416 × 416</span><span class="sv"><i class="sb" style="--w:27.88%"></i><b>11.15</b></span></div>
       <div class="same-row ob"><span class="who">加上 Onebit</span><span class="res">640 × 640</span><span class="sv"><i class="sb" style="--w:44.4%"></i><b>17.76</b></span></div>
-      <p class="same-c"><b>小物體辨識相對提升 59%。</b>小物體是畫面裡很小的目標，例如遠處的人、車；數字是 COCO 驗證集 4,800 張圖的 mAP50-95，滿分 100。差異來自輸入解析度；Onebit 不改變模型本身的準確度。</p>
-      <p class="scope">比較的是模型的中間工作記憶體；若系統需要完整保留相機影像，需要另外的記憶體。</p>
+      <p class="same-c"><b>小物體辨識相對提升 59%。</b>COCO 驗證集 4,800 張圖的 mAP50-95。差異來自輸入解析度；Onebit 不改變模型本身的準確度。</p>
+      <p class="scope">只比較模型的工作記憶體；完整保留相機影像<span class="nb">需要另外的記憶體。</span></p>
     </div>
   </div>
 
@@ -125,62 +128,61 @@
           <li class="lay g1" style="--r:1">
             <button type="button" class="slab">
               <span class="n">應用</span><span class="e" lang="en">AI Application</span>
-              <span class="d">產品真正要做的事，例如智慧門鈴、工業攝影機、機器人、AI 眼鏡上的辨識功能。</span>
+              <span class="d">產品要做的事，例如門鈴、攝影機、機器人上的辨識。</span>
             </button>
             <span class="own"><i></i><em>客戶</em></span>
           </li>
           <li class="lay g2" style="--r:2">
             <button type="button" class="slab">
               <span class="n">模型與訓練</span><span class="e" lang="en">AI Algorithm</span>
-              <span class="d">用資料訓練出來、負責辨識的那個 AI 模型；訓練與驗證都在這一層完成。</span>
+              <span class="d">用資料訓練出來、負責辨識的 AI 模型。</span>
             </button>
             <span class="own"><i></i><em>客戶或模型廠商</em></span>
           </li>
           <li class="lay g3" style="--r:3">
             <button type="button" class="slab">
               <span class="n">模型壓縮</span><span class="e" lang="en">Model Optimization</span>
-              <span class="d">把模型本身變小的方法：量化、剪枝、蒸餾。會動到模型，通常要重新訓練。</span>
+              <span class="d">量化、剪枝、蒸餾。會動到模型，通常要重新訓練。</span>
             </button>
             <span class="own"><i></i><em>依需求搭配</em></span>
           </li>
           <li class="lay core" style="--r:4">
             <button type="button" class="slab">
               <span class="n">編譯器</span><span class="e" lang="en">AI Compiler</span>
-              <span class="d">把模型翻譯成這顆晶片能執行的指令，並決定計算的順序和記憶體怎麼用。</span>
+              <span class="d">把模型翻成這顆晶片的指令，決定計算順序和記憶體用法。</span>
             </button>
             <span class="own mob"><i></i><em>Onebit</em></span>
           </li>
           <li class="lay core" style="--r:5">
             <button type="button" class="slab">
               <span class="n">執行系統</span><span class="e" lang="en">AI Runtime</span>
-              <span class="d">模型在晶片上跑的時候，負責管理執行過程、調度硬體的那一套程式。</span>
+              <span class="d">模型在晶片上跑的時候，管理執行過程、調度硬體。</span>
             </button>
             <span class="own mob"><i></i><em>Onebit</em></span>
             <aside class="call">
               <p class="call-t">Onebit 在這兩層決定模型怎麼在這顆晶片上算</p>
               <p class="call-n"><span>3,205</span><i aria-label="變成">→</i><span>1,525</span><small>KiB</small></p>
-              <p class="call-c">YOLOv8n 640 × 640 的工作記憶體配置降低至約 1,525 KiB，減少約 52%，並通過 1,536 KiB 限制下的聯合模擬驗證。</p>
-              <p class="scope">比較的是模型的中間工作記憶體；若系統需要完整保留相機影像，需要另外的記憶體。</p>
+              <p class="call-c"><span class="nb">YOLOv8n 640 × 640：</span><span class="nb">降低約 52%，</span><span class="nb">通過 1,536 KiB 限制下的聯合模擬。</span></p>
             </aside>
           </li>
           <li class="lay g6" style="--r:6">
             <button type="button" class="slab">
               <span class="n">核心運算</span><span class="e" lang="en">Kernel Optimization</span>
-              <span class="d">卷積、矩陣乘法這些最底層的計算，寫得好不好決定了執行的快慢。</span>
+              <span class="d">卷積、矩陣乘法這些最底層的計算。</span>
             </button>
             <span class="own"><i></i><em>依需求搭配</em></span>
           </li>
           <li class="lay g7" style="--r:7">
             <button type="button" class="slab">
               <span class="n">驅動與韌體</span><span class="e" lang="en">Driver / Firmware</span>
-              <span class="d">讓軟體能指揮晶片的底層程式，負責搬移資料與控制硬體。</span>
+              <span class="d">搬移資料、控制硬體的底層程式。</span>
             </button>
             <span class="own"><i></i><em>晶片廠與設備商</em></span>
           </li>
           <li class="lay g8" style="--r:8">
             <button type="button" class="slab">
               <span class="n">硬體</span><span class="e" lang="en">Hardware</span>
-              <span class="d">晶片本身：神經網路加速器、處理器，以及大小固定的工作記憶體。</span>
+              <span class="d">加速器、處理器，和大小固定的工作記憶體。</span>
             </button>
             <span class="own"><i></i><em>晶片廠</em></span>
           </li>
@@ -198,12 +200,12 @@
       <div class="panel-body">
         <p class="panel-pos">由上往下第 <b id="p-pos">4</b> 層，共 8 層</p>
         <p class="panel-name"><b id="p-name">編譯器</b><span id="p-en" lang="en">AI Compiler</span></p>
-        <p class="panel-desc" id="p-desc">把模型翻譯成這顆晶片能執行的指令，並決定計算的順序和記憶體怎麼用。</p>
+        <p class="panel-desc" id="p-desc">把模型翻成這顆晶片的指令，決定計算順序和記憶體用法。</p>
         <p class="panel-own">負責的是 <b id="p-own">Onebit</b></p>
       </div>
     </div>
 
-    <p class="plug"><span>工具接在晶片原廠的編譯器前面，原廠工具和晶片都不用改。</span><span>你交模型進來，拿回指定模型與晶片的部署方案。</span></p>
+    <p class="plug"><span>接在原廠編譯器前面，原廠工具和晶片都不用改。</span><span>交模型進來，拿回部署方案。</span></p>
   </div>
 </section>
 
@@ -241,9 +243,9 @@
 
   <div class="sec-text">
     <h2><span class="nb">沒有 Onebit 時，</span><span class="nb">只好把畫面縮小</span></h2>
-    <p>原廠編譯工具是晶片廠提供的程式，負責把模型轉成晶片看得懂的指令。它算出這個模型的工作記憶體需求是 3,205 KiB，也就是晶片上執行時放資料的空間；參考配置留給模型的預算只有 1,536 KiB，只好把畫面縮到 416 × 416。</p>
-    <p>Onebit 接在原廠工具的前面。同一個模型、同一套原廠工具、同一顆晶片，工作記憶體配置降低至約 1,525 KiB，減少約 52%，並通過 1,536 KiB 限制下的聯合模擬驗證；解析度維持 640 × 640。</p>
-    <p class="unit">1 KiB 是 1,024 位元組。1,536 KiB 是參考配置留給模型的工作記憶體預算，韌體與影像緩衝另外預留。</p>
+    <p>原廠編譯工具算出這個模型的工作記憶體需求是 3,205 KiB；參考配置留給模型的預算只有 1,536 KiB，只好把畫面縮到 416 × 416。</p>
+    <p>Onebit 接在同一套原廠工具前面，配置降低至約 1,525 KiB，減少約 52%，通過 1,536 KiB 限制下的聯合模擬；解析度維持 640 × 640。</p>
+    <p class="unit">1 KiB 是 1,024 位元組。1,536 KiB 是留給模型的預算，<span class="nb">韌體與影像緩衝另外預留。</span></p>
   </div>
 </section>
 
@@ -255,10 +257,10 @@
       <p class="grp gb"><span>依需求搭配</span></p>
       <div class="bypass" aria-hidden="true"><span>第 2 步可以直接到第 4 步</span></div>
       <ol>
-        <li class="st c"><i class="no">1</i><b>模型訓練</b><span lang="en">Model Training</span><p>客戶用自己的資料訓練出模型。</p></li>
-        <li class="st e"><i class="no">2</i><b>模型與硬體分析</b><span lang="en">Model Analysis</span><p>找出記憶體最高點在哪裡、哪些運算晶片不支援。</p></li>
-        <li class="st e"><i class="no">3</i><b>模型結構壓縮</b><span lang="en">Model Compression</span><p>剪掉不重要的部分讓模型變小，通常要重新訓練。</p></li>
-        <li class="st e"><i class="no">4</i><b>數值量化</b><span lang="en">Quantization</span><p>把模型裡的數值換成 8 位元整數，讓晶片算得動。</p></li>
+        <li class="st c"><i class="no">1</i><b>模型訓練</b><span lang="en">Model Training</span><p>用客戶自己的資料訓練。</p></li>
+        <li class="st e"><i class="no">2</i><b>模型與硬體分析</b><span lang="en">Model Analysis</span><p>找出記憶體最高點和晶片不支援的運算。</p></li>
+        <li class="st e"><i class="no">3</i><b>模型結構壓縮</b><span lang="en">Model Compression</span><p>剪小模型，通常要重新訓練。</p></li>
+        <li class="st e"><i class="no">4</i><b>數值量化</b><span lang="en">Quantization</span><p>把數值換成 8 位元整數。</p></li>
       </ol>
     </div>
 
@@ -266,10 +268,10 @@
 
     <div class="proc r2">
       <ol start="5">
-        <li class="st m"><i class="no">5</i><b>計算圖最佳化</b><span lang="en">Graph Optimization</span><p>合併運算，改寫晶片不支援的運算。</p></li>
-        <li class="st m"><i class="no">6</i><b>硬體編譯與記憶體規劃</b><span lang="en">Hardware Compilation</span><p>決定模型在這顆晶片上怎麼算、記憶體怎麼用。</p></li>
-        <li class="st m"><i class="no">7</i><b>執行環境整合</b><span lang="en">Runtime Integration</span><p>接上相機輸入、後處理與裝置上的其他程式。</p></li>
-        <li class="st m"><i class="no">8</i><b>裝置部署與驗證</b><span lang="en">Deployment &amp; Validation</span><p>比對輸出、量測記憶體，確認和原模型一致。</p></li>
+        <li class="st m"><i class="no">5</i><b>計算圖最佳化</b><span lang="en">Graph Optimization</span><p>合併運算，改寫不支援的運算。</p></li>
+        <li class="st m"><i class="no">6</i><b>硬體編譯與記憶體規劃</b><span lang="en">Hardware Compilation</span><p>規劃這顆晶片上的計算與記憶體。</p></li>
+        <li class="st m"><i class="no">7</i><b>執行環境整合</b><span lang="en">Runtime Integration</span><p>接上相機輸入與後處理。</p></li>
+        <li class="st m"><i class="no">8</i><b>裝置部署與驗證</b><span lang="en">Deployment &amp; Validation</span><p>比對輸出、量測記憶體。</p></li>
       </ol>
       <p class="grp gm"><span>第 5 到第 8 步是 Onebit 的主力</span></p>
     </div>
@@ -277,8 +279,8 @@
 
   <div class="sec-text">
     <h2><span class="nb">從訓練完成到在晶片上執行</span></h2>
-    <p>不是每個案子都要走完全部八步。第 2 到第 4 步依需求搭配，分析完也可以跳過壓縮，直接做量化。</p>
-    <p>藍色的四步是 Onebit 的主力，對應剖面圖裡的編譯器與執行系統兩層：模型到這裡已經定案，剩下的問題是它怎麼在這顆晶片上算。</p>
+    <p>不是每個案子都要走完八步。第 2 到第 4 步依需求搭配，可以跳過壓縮直接量化。</p>
+    <p>藍色四步是 Onebit 的主力：模型已經定案，剩下的是它怎麼在這顆晶片上算。</p>
   </div>
 </section>
 
@@ -295,15 +297,15 @@
             <div class="mline"><div class="tr"><i class="bar before" style="width:49.95%"></i></div><b>3,205</b></div>
             <div class="mline"><div class="tr"><i class="bar after" style="width:23.77%"></i></div><b>1,525</b></div>
           </div>
-          <p class="mres"><b>降低約 52%</b>4,800 張 CPU 參考測試影像，模型輸出逐位元相同</p>
+          <p class="mres"><b>降低約 52%</b>4,800 張 CPU 參考測試影像，輸出逐位元相同</p>
         </div>
       </div>
       <ul class="legend">
         <li class="k-before">原廠工具 Arm Vela 5.3.0</li>
         <li class="k-after">經 Onebit 處理後</li>
-        <li class="k-lim">直線是模型工作記憶體預算 1,536 KiB</li>
+        <li class="k-lim">直線：預算 1,536 KiB</li>
       </ul>
-      <p class="fignote">其他已初步評估的公開模型：YOLOv5nu、YOLOv8s（物件偵測）、YOLOv8n-pose（人體姿勢）、YOLOv8n-seg（影像分割）、MobileNetV2（影像分類）。這些模型的記憶體數字將在重新計算後公布。</p>
+      <p class="fignote">其他已初步評估的公開模型：YOLOv5nu、YOLOv8s、YOLOv8n-pose、YOLOv8n-seg、MobileNetV2。<span class="nb">記憶體數字將在重新計算後公布。</span></p>
     </figure>
 
     <figure class="fig-trade">
@@ -318,20 +320,20 @@
           <tr class="hi"><th scope="row">640 × 640<small>Onebit</small></th><td><i class="acc" style="--w:36.16%"></i><b>36.16</b></td><td><i class="acc" style="--w:17.76%"></i><b>17.76</b></td><td><b>1,525</b> KiB</td><td>預算內，聯合模擬通過</td></tr>
         </tbody>
       </table>
-      <p class="fignote">準確度是 COCO 驗證集 4,800 張圖的 mAP50-95，滿分 100，越高代表框得越準；「小物體」只計畫面中面積很小的目標，例如遠處的人、車。同一記憶體預算下，小物體辨識 11.15 → 17.76 AP，相對提升 59%；整體 31.67 → 36.16 mAP。416 × 416 與 640 × 640 用同一份權重、相同的量化與評估流程。差異來自輸入解析度；Onebit 不改變模型本身<span class="nb">的準確度。</span></p>
+      <p class="fignote">準確度是 COCO 驗證集 4,800 張圖的 mAP50-95，滿分 100。<span class="nb">小物體辨識 11.15 → 17.76 AP，</span>相對提升 59%；<span class="nb">整體 31.67 → 36.16 mAP。</span>兩種解析度用同一份權重、相同的量化與評估流程。差異來自輸入解析度；Onebit 不改變模型本身<span class="nb">的準確度。</span></p>
     </figure>
   </div>
 
   <div class="sec-text">
     <h2><span class="nb">實測數字，</span><span class="nb">和它們是怎麼量的</span></h2>
-    <p>公開的 YOLOv8n 物件偵測模型，輸入 <span class="nb">640 × 640，</span>量化成 8 位元整數，目標是 Arm Ethos-U55 神經網路加速器，模型工作記憶體預算 <span class="nb">1,536 KiB</span>。下面三個數字都是<span class="nb">這個模型。</span></p>
+    <p>公開的 YOLOv8n，輸入 <span class="nb">640 × 640，</span>量化成 8 位元整數，目標是 Arm Ethos-U55 神經網路加速器，模型工作記憶體預算 <span class="nb">1,536 KiB。</span></p>
     <ul class="facts">
-      <li><b>降低約 52%</b><span>工作記憶體配置從 3,205 降低至約 1,525 KiB，並通過 1,536 KiB 限制下的聯合模擬驗證</span></li>
+      <li><b>降低約 52%</b><span><span class="nb">3,205 → 約 1,525 KiB；</span><span class="nb">通過 1,536 KiB 限制下的聯合模擬</span></span></li>
       <li><b>相同</b><span>乘加運算次數與原模型相同</span></li>
-      <li><b>小物體 59%</b><span>同一記憶體預算下，小物體辨識 11.15 → 17.76 AP，相對提升 59%</span></li>
+      <li><b>小物體 59%</b><span>同一預算下，<span class="nb">小物體 11.15 → 17.76 AP，</span><span class="nb">相對提升 59%</span></span></li>
     </ul>
 
-    <p class="fignote cond-link">單一韌體連續執行與實體晶片驗證<span class="nb">仍待完成。</span><br>完整的量測條件見<a href="benchmarks.html">量測條件</a><span class="nb">這一頁。</span></p>
+    <p class="fignote cond-link">單一韌體連續執行與實體晶片驗證<span class="nb">仍待完成。</span><br>完整條件見<a href="benchmarks.html">量測條件</a>。</p>
   </div>
 </section>
 
@@ -410,23 +412,23 @@
 
   <div class="rcps" aria-live="polite">
     <dl class="rcp p-chip">
-      <div><dt>你現在遇到什麼</dt><dd>加速器的算力夠，客戶的模型卻放不進晶片的工作記憶體。</dd></div>
-      <div><dt>Onebit 接在你的哪一步</dt><dd>接在你的原廠編譯工具前面。客戶的模型先經過 Onebit 重新規劃計算與記憶體，再交給你原本的工具；工具和晶片都不用改。</dd></div>
+      <div><dt>你現在遇到什麼</dt><dd>算力夠，客戶的模型卻放不進工作記憶體。</dd></div>
+      <div><dt>Onebit 接在你的哪一步</dt><dd>接在你的原廠編譯工具前面。Onebit 重新規劃計算與記憶體；<span class="nb">工具和晶片都不用改。</span></dd></div>
       <div class="gain"><dt>你得到什麼</dt><dd>同一顆晶片，支援更大的模型。</dd></div>
     </dl>
     <dl class="rcp p-module">
-      <div><dt>你現在遇到什麼</dt><dd>客戶要求更高的解析度、更大的模型，放不進模組上現有的晶片。</dd></div>
-      <div><dt>Onebit 接在你的哪一步</dt><dd>接在客戶的模型和你模組上的晶片之間。你交模型檔、目標晶片、準確度與速度的底線，我們交回指定模型與晶片的部署方案。</dd></div>
+      <div><dt>你現在遇到什麼</dt><dd>客戶要更高的解析度、更大的模型，<span class="nb">現有晶片放不進。</span></dd></div>
+      <div><dt>Onebit 接在你的哪一步</dt><dd>接在客戶的模型和你的晶片之間。你交模型檔、目標晶片、準確度與速度的底線，<span class="nb">我們交回部署方案。</span></dd></div>
       <div class="gain"><dt>你得到什麼</dt><dd>不必為了一個案子換更高階的模組。</dd></div>
     </dl>
     <dl class="rcp p-device">
-      <div><dt>你現在遇到什麼</dt><dd>同一台設備要多做一項辨識，硬體已經定版，新的模型放不進去。</dd></div>
-      <div><dt>Onebit 接在你的哪一步</dt><dd>接在新模型部署到設備之前。模型不改、權重不改、解析度不縮，我們交回指定模型與晶片的部署方案，以及和原模型的輸出比對。</dd></div>
+      <div><dt>你現在遇到什麼</dt><dd>要多做一項辨識，硬體已定版，<span class="nb">新模型放不進去。</span></dd></div>
+      <div><dt>Onebit 接在你的哪一步</dt><dd>接在新模型部署到設備之前。模型、權重、解析度都不改；我們交回部署方案，<span class="nb">以及和原模型的輸出比對。</span></dd></div>
       <div class="gain"><dt>你得到什麼</dt><dd>在現有硬體上多跑一個功能。</dd></div>
     </dl>
     <dl class="rcp p-brand">
-      <div><dt>你現在遇到什麼</dt><dd>成本、耗電和記憶體都有上限，想用的模型放不進選好的晶片。</dd></div>
-      <div><dt>Onebit 接在你的哪一步</dt><dd>接在選定晶片的時候。告訴我們模型與目標晶片，我們先回覆記憶體最高點在哪裡、是否低於預算，再處理並交付量測報告。</dd></div>
+      <div><dt>你現在遇到什麼</dt><dd>成本、耗電和記憶體都有上限，<span class="nb">想用的模型放不進晶片。</span></dd></div>
+      <div><dt>Onebit 接在你的哪一步</dt><dd>接在選定晶片的時候。我們先回覆記憶體最高點、是否低於預算，<span class="nb">再交付量測報告。</span></dd></div>
       <div class="gain"><dt>你得到什麼</dt><dd>用便宜一級的晶片量產。</dd></div>
     </dl>
   </div>
@@ -466,15 +468,15 @@
     </div>
   </div>
   <div class="q-ft">
-    <p><b>小物體辨識相對提升 59%。</b>小物體是畫面裡很小的目標，例如遠處的人、車；數字是 COCO 驗證集 4,800 張圖的 mAP50-95，滿分 100。差異來自輸入解析度；Onebit 不改變模型本身的準確度。</p>
-    <p class="q-sm">比較的是模型的中間工作記憶體；若系統需要完整保留相機影像，需要另外的記憶體。</p>
+    <p><b>小物體辨識相對提升 59%。</b>COCO 驗證集 4,800 張圖的 mAP50-95。差異來自輸入解析度；Onebit 不改變模型本身的準確度。</p>
+    <p class="q-sm">只比較模型的工作記憶體；完整保留相機影像<span class="nb">需要另外的記憶體。</span></p>
   </div>
 </section>
 
 <section class="q-scn q-s2" id="m13-2">
   <div class="q-hd">
     <h2 class="q-num"><s>3,205</s><i aria-label="變成">→</i><b class="q-cnt" data-from="3205" data-to="1525" data-dp="0">1,525</b><small>KiB</small></h2>
-    <p class="q-sub">YOLOv8n 640 × 640 的工作記憶體配置降低至約 1,525 KiB，減少約 52%，並通過 1,536 KiB 限制下的聯合模擬驗證。</p>
+    <p class="q-sub"><span class="nb">YOLOv8n 640 × 640：</span><span class="nb">降低約 52%，</span><span class="nb">通過 1,536 KiB 限制下的聯合模擬。</span></p>
   </div>
   <div class="q-vz q-tank" role="img" aria-label="同一把尺上比較：原廠工具 3,205 KiB，超過 1,536 KiB 預算；Onebit 約 1,525 KiB，在 1,536 KiB 預算內，聯合模擬通過。">
     <p class="q-cap">放在同一把尺上看（單位 KiB）</p>
@@ -487,10 +489,10 @@
   </div>
   <div class="q-ft">
     <ul class="q-facts">
-      <li><b>約 52%</b><span>工作記憶體配置從 3,205 降低至約 1,525 KiB，並通過 1,536 KiB 限制下的聯合模擬驗證</span></li>
+      <li><b>約 52%</b><span><span class="nb">3,205 → 約 1,525 KiB；</span><span class="nb">通過 1,536 KiB 限制下的聯合模擬</span></span></li>
       <li><b>相同</b><span>乘加運算次數與原模型相同</span></li>
     </ul>
-    <p class="q-sm">比較的是模型的中間工作記憶體；若系統需要完整保留相機影像，需要另外的記憶體。</p>
+    <p class="q-sm">只比較模型的工作記憶體；完整保留相機影像<span class="nb">需要另外的記憶體。</span></p>
   </div>
 </section>
 
@@ -503,25 +505,25 @@
     <div class="q-sx">
       <div class="q-rail" aria-hidden="true"><i class="q-tok"></i></div>
       <ol class="q-lays">
-        <li><button type="button" class="q-lay"><span class="n">應用</span><span class="e" lang="en">AI Application</span><span class="o">客戶</span><span class="d">產品真正要做的事，例如智慧門鈴、工業攝影機、機器人、AI 眼鏡上的辨識功能。</span></button></li>
-        <li><button type="button" class="q-lay"><span class="n">模型與訓練</span><span class="e" lang="en">AI Algorithm</span><span class="o">客戶或模型廠商</span><span class="d">用資料訓練出來、負責辨識的那個 AI 模型；訓練與驗證都在這一層完成。</span></button></li>
-        <li><button type="button" class="q-lay"><span class="n">模型壓縮</span><span class="e" lang="en">Model Optimization</span><span class="o">依需求搭配</span><span class="d">把模型本身變小的方法：量化、剪枝、蒸餾。會動到模型，通常要重新訓練。</span></button></li>
-        <li><button type="button" class="q-lay core"><span class="n">編譯器</span><span class="e" lang="en">AI Compiler</span><span class="o">Onebit</span><span class="d">把模型翻譯成這顆晶片能執行的指令，並決定計算的順序和記憶體怎麼用。</span></button></li>
-        <li><button type="button" class="q-lay core"><span class="n">執行系統</span><span class="e" lang="en">AI Runtime</span><span class="o">Onebit</span><span class="d">模型在晶片上跑的時候，負責管理執行過程、調度硬體的那一套程式。</span></button></li>
-        <li><button type="button" class="q-lay"><span class="n">核心運算</span><span class="e" lang="en">Kernel Optimization</span><span class="o">依需求搭配</span><span class="d">卷積、矩陣乘法這些最底層的計算，寫得好不好決定了執行的快慢。</span></button></li>
-        <li><button type="button" class="q-lay"><span class="n">驅動與韌體</span><span class="e" lang="en">Driver / Firmware</span><span class="o">晶片廠與設備商</span><span class="d">讓軟體能指揮晶片的底層程式，負責搬移資料與控制硬體。</span></button></li>
-        <li><button type="button" class="q-lay"><span class="n">硬體</span><span class="e" lang="en">Hardware</span><span class="o">晶片廠</span><span class="d">晶片本身：神經網路加速器、處理器，以及大小固定的工作記憶體。</span></button></li>
+        <li><button type="button" class="q-lay"><span class="n">應用</span><span class="e" lang="en">AI Application</span><span class="o">客戶</span><span class="d">產品要做的事，例如門鈴、攝影機、機器人上的辨識。</span></button></li>
+        <li><button type="button" class="q-lay"><span class="n">模型與訓練</span><span class="e" lang="en">AI Algorithm</span><span class="o">客戶或模型廠商</span><span class="d">用資料訓練出來、負責辨識的 AI 模型。</span></button></li>
+        <li><button type="button" class="q-lay"><span class="n">模型壓縮</span><span class="e" lang="en">Model Optimization</span><span class="o">依需求搭配</span><span class="d">量化、剪枝、蒸餾。會動到模型，通常要重新訓練。</span></button></li>
+        <li><button type="button" class="q-lay core"><span class="n">編譯器</span><span class="e" lang="en">AI Compiler</span><span class="o">Onebit</span><span class="d">把模型翻成這顆晶片的指令，決定計算順序和記憶體用法。</span></button></li>
+        <li><button type="button" class="q-lay core"><span class="n">執行系統</span><span class="e" lang="en">AI Runtime</span><span class="o">Onebit</span><span class="d">模型在晶片上跑的時候，管理執行過程、調度硬體。</span></button></li>
+        <li><button type="button" class="q-lay"><span class="n">核心運算</span><span class="e" lang="en">Kernel Optimization</span><span class="o">依需求搭配</span><span class="d">卷積、矩陣乘法這些最底層的計算。</span></button></li>
+        <li><button type="button" class="q-lay"><span class="n">驅動與韌體</span><span class="e" lang="en">Driver / Firmware</span><span class="o">晶片廠與設備商</span><span class="d">搬移資料、控制硬體的底層程式。</span></button></li>
+        <li><button type="button" class="q-lay"><span class="n">硬體</span><span class="e" lang="en">Hardware</span><span class="o">晶片廠</span><span class="d">加速器、處理器，和大小固定的工作記憶體。</span></button></li>
       </ol>
     </div>
     <p class="q-call">Onebit 在這兩層決定模型怎麼在這顆晶片上算</p>
     <div class="q-panel" aria-live="polite">
       <p class="q-ppos"><span>由上往下第 <b data-p="pos">4</b> 層，共 8 層</span><span>負責的是 <b data-p="own">Onebit</b></span></p>
       <p class="q-pname"><b data-p="name">編譯器</b><span data-p="en" lang="en">AI Compiler</span></p>
-      <p class="q-pdesc" data-p="desc">把模型翻譯成這顆晶片能執行的指令，並決定計算的順序和記憶體怎麼用。</p>
+      <p class="q-pdesc" data-p="desc">把模型翻成這顆晶片的指令，決定計算順序和記憶體用法。</p>
     </div>
   </div>
   <div class="q-ft">
-    <p>工具接在晶片原廠的編譯器前面，原廠工具和晶片都不用改。你交模型進來，拿回指定模型與晶片的部署方案。</p>
+    <p>接在原廠編譯器前面，原廠工具和晶片都不用改。交模型進來，拿回部署方案。</p>
   </div>
 </section>
 
@@ -551,8 +553,8 @@
     <div class="m13-chip yes r5"><i class="m13-fit"><svg width="32" height="57" viewBox="0 0 32 57" aria-hidden="true"><defs><pattern id="m13p2h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#F3F5F8"/><line x1="0" y1="0" x2="0" y2="5" stroke="#5B6573" stroke-width="1.3"/></pattern><pattern id="m13p2w" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#EAF0FE"/><line x1="0" y1="0" x2="0" y2="5" stroke="#2B62F0" stroke-width="2"/></pattern></defs><rect class="m13-solid" style="--s:2.10" x="4" y="29.17" width="24" height="23.83" fill="#2B62F0"/><rect x="4" y="29" width="24" height="24" fill="none" stroke="#0B0E13" stroke-width="1.5"/><path d="M1 47h2 M29 47h2 M10 54v2M1 41h2 M29 41h2 M16 54v2M1 35h2 M29 35h2 M22 54v2" stroke="#0B0E13" stroke-width="1.5" fill="none"/></svg></i><p><b>預算內</b><span>預算 <span class="nb">1,536 KiB</span>，<span class="nb">聯合模擬通過</span></span></p></div>
   </div>
   <div class="q-ft">
-    <p>Onebit 接在原廠工具的前面。同一個模型、同一套原廠工具、同一顆晶片，工作記憶體配置降低至約 1,525 KiB，減少約 52%，並通過 1,536 KiB 限制下的聯合模擬驗證；解析度維持 640 × 640。</p>
-    <p class="q-sm">1 KiB 是 1,024 位元組。1,536 KiB 是參考配置留給模型的工作記憶體預算，韌體與影像緩衝另外預留。</p>
+    <p>Onebit 接在同一套原廠工具前面，配置降低至約 1,525 KiB，減少約 52%，通過 1,536 KiB 限制下的聯合模擬；解析度維持 640 × 640。</p>
+    <p class="q-sm">1 KiB 是 1,024 位元組。1,536 KiB 是留給模型的預算，<span class="nb">韌體與影像緩衝另外預留。</span></p>
   </div>
 </section>
 
@@ -563,24 +565,24 @@
   <div class="q-vz m13-proc">
     <div class="m13-r1">
       <p class="g first">客戶完成</p>
-      <div class="m13-st c"><i class="no">1</i><p class="h"><b>模型訓練</b><span lang="en">Model Training</span></p><p>客戶用自己的資料訓練出模型。</p></div>
+      <div class="m13-st c"><i class="no">1</i><p class="h"><b>模型訓練</b><span lang="en">Model Training</span></p><p>用客戶自己的資料訓練。</p></div>
       <p class="g">依需求搭配<span>第 2 步可以直接到第 4 步</span></p>
-      <div class="m13-st e b1"><i class="no">2</i><p class="h"><b>模型與硬體分析</b><span lang="en">Model Analysis</span></p><p>找出記憶體最高點在哪裡、哪些運算晶片不支援。</p></div>
-      <div class="m13-st e b2"><i class="no">3</i><p class="h"><b>模型結構壓縮</b><span lang="en">Model Compression</span></p><p>剪掉不重要的部分讓模型變小，通常要重新訓練。</p></div>
-      <div class="m13-st e b3"><i class="ah" aria-hidden="true"></i><i class="no">4</i><p class="h"><b>數值量化</b><span lang="en">Quantization</span></p><p>把模型裡的數值換成 8 位元整數，讓晶片算得動。</p></div>
+      <div class="m13-st e b1"><i class="no">2</i><p class="h"><b>模型與硬體分析</b><span lang="en">Model Analysis</span></p><p>找出記憶體最高點和晶片不支援的運算。</p></div>
+      <div class="m13-st e b2"><i class="no">3</i><p class="h"><b>模型結構壓縮</b><span lang="en">Model Compression</span></p><p>剪小模型，通常要重新訓練。</p></div>
+      <div class="m13-st e b3"><i class="ah" aria-hidden="true"></i><i class="no">4</i><p class="h"><b>數值量化</b><span lang="en">Quantization</span></p><p>把數值換成 8 位元整數。</p></div>
     </div>
     <div class="m13-r2">
       <p class="g m">第 5 到第 8 步是 Onebit 的主力</p>
-      <div class="m13-st m"><i class="no">5</i><p class="h"><b>計算圖最佳化</b><span lang="en">Graph Optimization</span></p><p>合併運算，改寫晶片不支援的運算。</p></div>
-      <div class="m13-st m"><i class="no">6</i><p class="h"><b>硬體編譯與記憶體規劃</b><span lang="en">Hardware Compilation</span></p><p>決定模型在這顆晶片上怎麼算、記憶體怎麼用。</p></div>
-      <div class="m13-st m"><i class="no">7</i><p class="h"><b>執行環境整合</b><span lang="en">Runtime Integration</span></p><p>接上相機輸入、後處理與裝置上的其他程式。</p></div>
-      <div class="m13-st m"><i class="no">8</i><p class="h"><b>裝置部署與驗證</b><span lang="en">Deployment &amp; Validation</span></p><p>比對輸出、量測記憶體，確認和原模型一致。</p></div>
+      <div class="m13-st m"><i class="no">5</i><p class="h"><b>計算圖最佳化</b><span lang="en">Graph Optimization</span></p><p>合併運算，改寫不支援的運算。</p></div>
+      <div class="m13-st m"><i class="no">6</i><p class="h"><b>硬體編譯與記憶體規劃</b><span lang="en">Hardware Compilation</span></p><p>規劃這顆晶片上的計算與記憶體。</p></div>
+      <div class="m13-st m"><i class="no">7</i><p class="h"><b>執行環境整合</b><span lang="en">Runtime Integration</span></p><p>接上相機輸入與後處理。</p></div>
+      <div class="m13-st m"><i class="no">8</i><p class="h"><b>裝置部署與驗證</b><span lang="en">Deployment &amp; Validation</span></p><p>比對輸出、量測記憶體。</p></div>
       <i class="m13-end"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><pattern id="m13p3h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#F3F5F8"/><line x1="0" y1="0" x2="0" y2="5" stroke="#5B6573" stroke-width="1.3"/></pattern><pattern id="m13p3w" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#EAF0FE"/><line x1="0" y1="0" x2="0" y2="5" stroke="#2B62F0" stroke-width="2"/></pattern></defs><path d="M15 0v4" stroke="#2B62F0" stroke-width="1.5"/><rect x="5" y="5" width="20" height="20" fill="#fff" stroke="#0B0E13" stroke-width="1.5"/><path d="M10 25v4M15 25v4M20 25v4M1 10h4M1 15h4M1 20h4M25 10h4M25 15h4M25 20h4M10 1v4M20 1v4" stroke="#0B0E13" stroke-width="1.5" fill="none"/><rect class="m13-solid" style="--s:0" x="9" y="9.09" width="12" height="11.91" fill="#2B62F0"/><rect x="9" y="9" width="12" height="12" fill="none" stroke="#0B0E13" stroke-width="1.5"/></svg></i>
     </div>
   </div>
   <div class="q-ft">
-    <p>不是每個案子都要走完全部八步。第 2 到第 4 步依需求搭配，分析完也可以跳過壓縮，直接做量化。</p>
-    <p>藍色的四步是 Onebit 的主力，對應剖面圖裡的編譯器與執行系統兩層：模型到這裡已經定案，剩下的問題是它怎麼在這顆晶片上算。</p>
+    <p>不是每個案子都要走完八步。第 2 到第 4 步依需求搭配，可以跳過壓縮直接量化。</p>
+    <p>藍色四步是 Onebit 的主力：模型已經定案，剩下的是它怎麼在這顆晶片上算。</p>
   </div>
 </section>
 
@@ -593,14 +595,14 @@
     <p class="m13-mg"><span>物件偵測</span></p>
     <div class="m13-one">
       <p class="m13-ms"><svg viewBox="0 64 104 83" aria-hidden="true"><defs><pattern id="m13p4h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#F3F5F8"/><line x1="0" y1="0" x2="0" y2="5" stroke="#5B6573" stroke-width="1.3"/></pattern><pattern id="m13p4w" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#EAF0FE"/><line x1="0" y1="0" x2="0" y2="5" stroke="#2B62F0" stroke-width="2"/></pattern></defs><g style="--i:0"><rect x="6" y="108" width="32" height="32" fill="#C8CFD9"/><rect x="6" y="73.23" width="32" height="34.77" fill="url(#m13p4h)" stroke="#5B6573" stroke-width="1" stroke-dasharray="3 2"/><rect class="m13-solid" style="--s:2.10" x="6" y="108.23" width="32" height="31.77" fill="#2B62F0"/><rect x="6" y="108" width="32" height="32" fill="none" stroke="#0B0E13" stroke-width="1.5"/><path d="M1 132h4 M39 132h4 M14 141v4M1 124h4 M39 124h4 M22 141v4M1 116h4 M39 116h4 M30 141v4" stroke="#0B0E13" stroke-width="1.5" fill="none"/><text x="47" y="83.23" font-family="Inter Tight,Noto Sans TC,sans-serif" font-size="11.5" font-weight="600" fill="#5B6573">3,205</text><text class="m13-late" x="47" y="120.23" font-family="Inter Tight,Noto Sans TC,sans-serif" font-size="12.5" font-weight="700" fill="#2B62F0">1,525</text></g><path d="M0 108H104" stroke="#0B0E13" stroke-width="1" stroke-dasharray="2 3" fill="none"/><text x="104" y="103" text-anchor="end" font-family="Inter Tight,Noto Sans TC,sans-serif" font-size="10.5" font-weight="700" fill="#0B0E13">預算 1,536</text></svg></p>
-      <div class="m13-mt"><div><p class="n">YOLOv8n</p><p class="r"><b>降低約 52%</b>4,800 張 CPU 參考測試影像，模型輸出逐位元相同</p></div></div>
+      <div class="m13-mt"><div><p class="n">YOLOv8n</p><p class="r"><b>降低約 52%</b>4,800 張 CPU 參考測試影像，輸出逐位元相同</p></div></div>
     </div>
     <ul class="m13-legend">
       <li class="a">原廠工具 Arm Vela 5.3.0</li>
       <li class="b">經 Onebit 處理後</li>
-      <li class="l">直線是模型工作記憶體預算 1,536 KiB</li>
+      <li class="l">直線：預算 1,536 KiB</li>
     </ul>
-    <p class="m13-ap">其他已初步評估的公開模型：YOLOv5nu、YOLOv8s（物件偵測）、YOLOv8n-pose（人體姿勢）、YOLOv8n-seg（影像分割）、MobileNetV2（影像分類）。這些模型的記憶體數字將在<span class="nb">重新計算後公布。</span></p>
+    <p class="m13-ap">其他已初步評估的公開模型：YOLOv5nu、YOLOv8s、YOLOv8n-pose、YOLOv8n-seg、MobileNetV2。記憶體數字將在<span class="nb">重新計算後公布。</span></p>
   </div>
 </section>
 
@@ -617,7 +619,7 @@
     <div class="r acc"><p class="k">小物體</p><div class="na">—</div><div><i class="bar" style="--w:11.15%"></i><b>11.15</b></div><div class="hi"><i class="bar" style="--w:17.76%"></i><b>17.76</b></div></div>
   </div>
   <div class="q-ft">
-    <p class="q-sm">準確度是 COCO 驗證集 4,800 張圖的 mAP50-95，滿分 100，越高代表框得越準；「小物體」只計畫面中面積很小的目標，例如遠處的人、車。同一記憶體預算下，小物體辨識 11.15 → 17.76 AP，相對提升 59%；整體 31.67 → 36.16 mAP。416 × 416 與 640 × 640 用同一份權重、相同的量化與評估流程。差異來自輸入解析度；Onebit 不改變模型本身<span class="nb">的準確度。</span></p>
+    <p class="q-sm">準確度是 COCO 驗證集 4,800 張圖的 mAP50-95，滿分 100。<span class="nb">小物體辨識 11.15 → 17.76 AP，</span>相對提升 59%；<span class="nb">整體 31.67 → 36.16 mAP。</span>兩種解析度用同一份權重、相同的量化與評估流程。差異來自輸入解析度；Onebit 不改變模型本身<span class="nb">的準確度。</span></p>
     <p><a class="m13-go" href="benchmarks.html">看實測數字</a></p>
   </div>
 </section>
@@ -638,23 +640,23 @@
     <div class="m13-ob"><img src="assets/onebit_logo.svg" alt="Onebit"><span>服務中間這四站</span></div>
     <div class="q-rps" aria-live="polite">
       <dl class="q-rp" data-role="chip">
-        <div><dt>你現在遇到什麼</dt><dd>加速器的算力夠，客戶的模型卻放不進晶片的工作記憶體。</dd></div>
-        <div><dt>Onebit 接在你的哪一步</dt><dd>接在你的原廠編譯工具前面。客戶的模型先經過 Onebit 重新規劃計算與記憶體，再交給你原本的工具；工具和晶片都不用改。</dd></div>
+        <div><dt>你現在遇到什麼</dt><dd>算力夠，客戶的模型卻放不進工作記憶體。</dd></div>
+        <div><dt>Onebit 接在你的哪一步</dt><dd>接在你的原廠編譯工具前面。Onebit 重新規劃計算與記憶體；<span class="nb">工具和晶片都不用改。</span></dd></div>
         <div class="gain"><dt>你得到什麼</dt><dd>同一顆晶片，支援更大的模型。</dd></div>
       </dl>
       <dl class="q-rp on" data-role="module">
-        <div><dt>你現在遇到什麼</dt><dd>客戶要求更高的解析度、更大的模型，放不進模組上現有的晶片。</dd></div>
-        <div><dt>Onebit 接在你的哪一步</dt><dd>接在客戶的模型和你模組上的晶片之間。你交模型檔、目標晶片、準確度與速度的底線，我們交回指定模型與晶片的部署方案。</dd></div>
+        <div><dt>你現在遇到什麼</dt><dd>客戶要更高的解析度、更大的模型，<span class="nb">現有晶片放不進。</span></dd></div>
+        <div><dt>Onebit 接在你的哪一步</dt><dd>接在客戶的模型和你的晶片之間。你交模型檔、目標晶片、準確度與速度的底線，<span class="nb">我們交回部署方案。</span></dd></div>
         <div class="gain"><dt>你得到什麼</dt><dd>不必為了一個案子換更高階的模組。</dd></div>
       </dl>
       <dl class="q-rp" data-role="device">
-        <div><dt>你現在遇到什麼</dt><dd>同一台設備要多做一項辨識，硬體已經定版，新的模型放不進去。</dd></div>
-        <div><dt>Onebit 接在你的哪一步</dt><dd>接在新模型部署到設備之前。模型不改、權重不改、解析度不縮，我們交回指定模型與晶片的部署方案，以及和原模型的輸出比對。</dd></div>
+        <div><dt>你現在遇到什麼</dt><dd>要多做一項辨識，硬體已定版，<span class="nb">新模型放不進去。</span></dd></div>
+        <div><dt>Onebit 接在你的哪一步</dt><dd>接在新模型部署到設備之前。模型、權重、解析度都不改；我們交回部署方案，<span class="nb">以及和原模型的輸出比對。</span></dd></div>
         <div class="gain"><dt>你得到什麼</dt><dd>在現有硬體上多跑一個功能。</dd></div>
       </dl>
       <dl class="q-rp" data-role="brand">
-        <div><dt>你現在遇到什麼</dt><dd>成本、耗電和記憶體都有上限，想用的模型放不進選好的晶片。</dd></div>
-        <div><dt>Onebit 接在你的哪一步</dt><dd>接在選定晶片的時候。告訴我們模型與目標晶片，我們先回覆記憶體最高點在哪裡、是否低於預算，再處理並交付量測報告。</dd></div>
+        <div><dt>你現在遇到什麼</dt><dd>成本、耗電和記憶體都有上限，<span class="nb">想用的模型放不進晶片。</span></dd></div>
+        <div><dt>Onebit 接在你的哪一步</dt><dd>接在選定晶片的時候。我們先回覆記憶體最高點、是否低於預算，<span class="nb">再交付量測報告。</span></dd></div>
         <div class="gain"><dt>你得到什麼</dt><dd>用便宜一級的晶片量產。</dd></div>
       </dl>
     </div>
@@ -684,6 +686,7 @@
 <script src="main.js"></script>
 <script src="rc.js"></script>
 <script src="nav.js"></script>
+<script src="navdemo.js" data-v="B"></script>
 <script src="m13.js"></script>
 </body>
 </html>
