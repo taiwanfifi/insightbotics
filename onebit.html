@@ -97,6 +97,13 @@
 
 <div class="pp-detail"></div>
 
+<section class="pp-wrap pp-sec" id="d-trend">
+  <h2><span class="nb">AI 能做的事越來越多，</span><span class="nb">晶片裡的記憶體仍然有限</span></h2>
+  <p class="sub">從人員偵測、姿態估計到影像分割，越來越多 AI 應用開始在小型晶片上執行。更高的解析度與更複雜的任務，可能需要更多工作記憶體，而晶片內建記憶體受到面積、成本與功耗限制。Onebit 的目標，是讓客戶沿用既有晶片，支援更高要求的 <span class="nb">AI 模型。</span></p>
+  <p class="note">產業資料來源：<a href="https://www.st.com/resource/en/product_presentation/microcontrollers-stm32n6-series-overview.pdf" target="_blank" rel="noopener">ST STM32N6 Series Overview</a>；Arm Research <a href="https://arxiv.org/abs/2010.11267" target="_blank" rel="noopener">Neural Network Architectures for Deploying TinyML Applications on Commodity Microcontrollers</a>。</p>
+  <div class="pp-rule"></div>
+</section>
+
 <section class="pp-wrap pp-sec" id="d-compare">
   <h2><span class="nb">沒有 Onebit 時，</span><span class="nb">只好把畫面縮小</span></h2>
   <p class="sub">原廠編譯工具算出 YOLOv8n 640 × 640 執行時最高要用 3,205 KiB；參考配置留給模型的預算只有 1,536 KiB，只好縮到 416 × 416。Onebit 接在原廠工具前面，同一個模型、同一套工具、同一顆晶片，依編譯器報告與執行規劃估計，工作記憶體需求約 1,500 KiB；實際位址配置與實體晶片尚未驗證。</span></p>
@@ -170,6 +177,15 @@
   </div>
 </section>
 
+<section class="pp-wrap pp-sec" id="d-time">
+  <h2><span class="nb">降低記憶體需求，</span><span class="nb">也必須考量執行時間的代價</span></h2>
+  <p class="sub">在小型晶片上執行更高解析度的 AI 模型，需要在記憶體、辨識精度與反應時間之間<span class="nb">取得平衡。</span></p>
+  <p class="sub">依編譯器與模擬器的初步估計，降低記憶體需求可能增加執行時間；完整執行時間仍須在實體晶片<span class="nb">上量測。</span></p>
+  <p class="sub">公開研究也顯示，這項時間代價會因模型與硬體而有很大差異。我們已分析額外時間的主要來源，目標是讓智慧感測與視覺偵測裝置在保留辨識精度的同時，符合產品的反應<span class="nb">時間要求。</span></p>
+  <p class="note">測試模型為 YOLOv8n INT8，目標為 Arm Ethos-U55-64 參考配置，假設時脈 400 MHz。受限記憶體執行、實機延遲與耗電仍待確認。</p>
+  <div class="pp-rule"></div>
+</section>
+
 <section class="pp-wrap pp-sec" id="d-who">
   <h2>產業鏈裡的四個角色</h2>
   <div class="pp-cards" style="--n:4">
@@ -192,7 +208,7 @@
         <div><dt>準確度</dt><dd>416 × 416 與 640 × 640 用同一份 YOLOv8n 權重、相同的量化與評估流程，量 mAP50-95（滿分 100）。COCO val2017 共 5,000 張，其中 200 張用於量化校正，其餘 4,800 張用於評估，兩者不重複。差異來自輸入解析度；Onebit 不改變模型本身的準確度。在 TFLite 參考解譯器上評估，<span class="nb">非實體開發板。</span></dd></div>
         <div><dt>原廠上限</dt><dd>原廠編譯器 Arm Vela 5.3.0 測試 48 種設定，448 × 448 最少也要 1,568 KiB，<span class="nb">仍超過 1,536 KiB 預算。</span></dd></div>
         <div><dt>計算範圍</dt><dd>原廠數字是 Arm Vela 編譯器報告的模型工作記憶體峰值；Onebit 數字是依編譯器報告與執行規劃估計的工作記憶體需求。兩者都不含完整的輸入影像與<span class="nb">輸出資料。</span></dd></div>
-        <div><dt>速度與代價</dt><dd>降低記憶體需求可能增加資料傳輸與執行時間，實際代價將依晶片與記憶體配置驗證。速度還沒有量，所以不寫速度。</dd></div>
+        <div><dt>速度與代價</dt><dd>降低記憶體需求可能增加資料傳輸與執行時間，實際代價將依晶片與記憶體配置驗證。實體晶片上的速度尚未量測。</dd></div>
         <div><dt>適用範圍</dt><dd>以卷積為主的影像模型（物件偵測、人體姿勢、影像分割、影像分類的公開模型都已處理）。含注意力區塊的模型（例如 YOLO11n）目前<span class="nb">省不到記憶體。</span></dd></div>
       </dl>
     </div>
