@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>語音轉錄｜群悦資通 Insightbotics</title>
-<meta name="description" content="已交付政府機關的大規模客服電話轉寫系統。模型小，可以用 NVIDIA RTX PRO 6000 大量批次轉錄，成本遠低於大型語音模型方案。">
+<meta name="description" content="一般版完整保留原始內容；去識別化版將姓名、電話等個人資料以標記取代。兩個版本分別加密。">
 <script>document.documentElement.className+=' js'+(location.search.indexOf('static')>-1?' static':'');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="nav.css">
 <link rel="stylesheet" href="p_product.css">
+<link rel="stylesheet" href="p_speech_b.css">
 </head>
 <body>
 
@@ -65,62 +66,123 @@
 </header>
 <div class="scrim" id="scrim"></div>
 
-<main class="art pp">
+<main class="art pp sb">
 
-<header class="pp-wrap pp-head">
-  <p class="kind">語音<span lang="en">Speech Transcription</span></p>
-  <h1><span class="nb">從聲音到文字，</span><span class="nb">讓語音成為可以處理的資料</span></h1>
-  <p class="def">具備從零訓練繁體中文語音模型的經驗，針對台灣口音與<span class="nb">電話音質。</span></p>
-  <p class="lead">已交付政府機關的大規模客服電話轉寫系統。模型小，可以用 NVIDIA RTX PRO 6000 大量批次轉錄，成本遠低於大型語音<span class="nb">模型方案。</span></p>
-  <div class="pp-acts"><a class="btn" href="mailto:william@insightbotics.com">寫信給我們</a><a class="btn ghost" href="#flow">看系統流程</a></div>
+<header class="pp-wrap s5-head">
+  <div class="s5-top">
+    <div>
+      <p class="kind">語音<span lang="en">Speech Transcription</span></p>
+      <h1><span>同一通錄音，</span><span>產出兩份逐字稿</span></h1>
+      <p class="lead">一般版完整保留原始內容；去識別化版將姓名、電話等個人資料以標記取代。兩個版本<span class="nb">分別加密。</span></p>
+    </div>
+    <div class="pp-acts" style="margin-top:0"><a class="btn" href="mailto:william@insightbotics.com">寫信給我們</a><a class="btn ghost" href="#who">存取控管</a></div>
+  </div>
+
+  <div class="s5-cmp" role="group" aria-label="逐字稿對照：一般版與去識別化版">
+    <input type="radio" name="s5v" id="s5-a">
+    <input type="radio" name="s5v" id="s5-b" checked>
+    <p class="sbar"><b>示範對話</b><span>客服電話，逐句附時間戳</span><span class="cnt">去識別化版取代 4 處個人資料</span></p>
+    <div class="s5-sw"><label for="s5-a">一般版</label><label for="s5-b">去識別化版</label></div>
+    <ol class="s5-rows">
+      <li class="hd"><span>時間</span><span class="a">一般版</span><span class="b">去識別化版</span></li>
+      <li style="--i:0"><time>00:00.0–00:05.2</time><span class="a">您好，這裡是客服中心，很高興為您服務。</span><span class="b">您好，這裡是客服中心，很高興為您服務。</span></li>
+      <li style="--i:1"><time>00:05.8–00:12.5</time><span class="a">你好，我想問一下上個月申請的案件，現在進度到哪裡了？</span><span class="b">你好，我想問一下上個月申請的案件，現在進度到哪裡了？</span></li>
+      <li style="--i:2"><time>00:13.1–00:17.4</time><span class="a">好的，請問您的大名和聯絡電話？</span><span class="b">好的，請問您的大名和聯絡電話？</span></li>
+      <li class="hit" style="--i:3"><time>00:18.0–00:23.4</time><span class="a">我叫<span class="pii">王小明</span>，電話是<span class="pii">0912345678</span>。</span><span class="b">我叫<span class="tag">[姓名]</span>，電話是<span class="tag">[電話]</span>。</span></li>
+      <li class="hit" style="--i:4"><time>00:24.0–00:31.5</time><span class="a"><span class="pii">王小明</span>先生您好，幫您查到了，案件上週已經收件，目前在審核中。</span><span class="b"><span class="tag">[姓名]</span>先生您好，幫您查到了，案件上週已經收件，目前在審核中。</span></li>
+      <li style="--i:5"><time>00:32.1–00:36.4</time><span class="a">那大概還要多久？我這邊有點急。</span><span class="b">那大概還要多久？我這邊有點急。</span></li>
+      <li style="--i:6"><time>00:37.0–00:44.5</time><span class="a">一般是七個工作天，審核完成會用簡訊通知您，也可以上網查進度。</span><span class="b">一般是七個工作天，審核完成會用簡訊通知您，也可以上網查進度。</span></li>
+      <li class="hit" style="--i:7"><time>00:45.1–00:50.7</time><span class="a">通知會傳到<span class="pii">0912345678</span>這支手機嗎？</span><span class="b">通知會傳到<span class="tag">[電話]</span>這支手機嗎？</span></li>
+      <li style="--i:8"><time>00:51.3–00:57.5</time><span class="a">是的，如果要改成別的號碼，現在可以直接幫您更新。</span><span class="b">是的，如果要改成別的號碼，現在可以直接幫您更新。</span></li>
+      <li style="--i:9"><time>00:58.1–01:02.2</time><span class="a">不用了，這支就可以，謝謝你。</span><span class="b">不用了，這支就可以，謝謝你。</span></li>
+      <li style="--i:10"><time>01:02.8–01:07.6</time><span class="a">不客氣，還有其他需要協助的地方嗎？</span><span class="b">不客氣，還有其他需要協助的地方嗎？</span></li>
+      <li style="--i:11"><time>01:08.2–01:10.9</time><span class="a">沒有了，謝謝。</span><span class="b">沒有了，謝謝。</span></li>
+      <li style="--i:12"><time>01:11.5–01:16.1</time><span class="a">感謝您的來電，祝您有美好的一天。</span><span class="b">感謝您的來電，祝您有美好的一天。</span></li>
+    </ol>
+  </div>
+  <p class="s5-leg"><span><span class="pii">王小明</span>　一般版中的個人資料</span><span><span class="tag">[姓名]</span>　去識別化版的取代標記</span><span>示範資料，姓名與電話<span class="nb">均為虛構。</span></span></p>
 </header>
 
-<section class="pp-wrap pp-sec">
-  <h2>語音的三項應用</h2>
-  <div class="pp-cards" style="--n:3">
-    <div class="pp-card on"><p class="k">語音</p><h3>語音轉錄</h3><p>繁體中文語音辨識與大規模轉寫，針對台灣口音與<span class="nb">電話音質。</span></p></div>
-    <a class="pp-card" href="interpretation.html"><p class="k">語音</p><h3>多國語音即時口譯 Bir<span class="nb">dHour</span></h3><p>即時口譯會議，手機或電腦都能進，每個人聽自己的語言，支援 10 種語言。</p><span class="go">看介紹</span></a>
-    <a class="pp-card" href="voice-agent.html"><p class="k">語音</p><h3>語<span class="nb">音即時客服</span></h3><p>以語音辨識與語音互動做即時客服：客人直接開口說需求，系統聽懂之後用<span class="nb">語音回應。</span></p><span class="go">看介紹</span></a>
+<section class="pp-wrap pp-sec" id="who">
+  <h2>存取控管：僅金鑰持有者可解密</h2>
+  <p class="sub">各單位建立專屬金鑰組。上傳時指定金鑰組，該批次結果即僅限該組的金鑰持有者解密；系統營運方同樣無法<span class="nb">讀取內容。</span></p>
+  <div class="s5-who">
+    <table class="s5-mx">
+      <caption>示意：以「業務一科」「客服中心」兩組金鑰組為例（示範名稱）。金鑰組上限 10 組。</caption>
+      <thead>
+        <tr><th rowspan="2" class="corner">持有金鑰 ↓<br>解密對象 →</th><th colspan="2">加密對象：業務一科</th><th colspan="2">加密對象：客服中心</th></tr>
+        <tr><th>一般版</th><th>去識別<wbr>化版</th><th>一般版</th><th>去識別<wbr>化版</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>業務一科<small>一般版金鑰</small></th><td class="y">可解密</td><td class="fn">—</td><td class="fn">—</td><td class="fn">—</td></tr>
+        <tr><th>業務一科<small>去識別化版金鑰</small></th><td class="fn">—</td><td class="y">可解密</td><td class="fn">—</td><td class="fn">—</td></tr>
+        <tr><th>客服中心<small>一般版金鑰</small></th><td class="fn">—</td><td class="fn">—</td><td class="y">可解密</td><td class="fn">—</td></tr>
+        <tr><th>客服中心<small>去識別化版金鑰</small></th><td class="fn">—</td><td class="fn">—</td><td class="fn">—</td><td class="y">可解密</td></tr>
+      </tbody>
+    </table>
+    <ul class="s5-pts">
+      <li><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="3.5"/><path d="M10.6 12.4L19 4M15.5 7.5l2.3 2.3M17.6 5.4l1.6 1.6"/></svg><div><b>每組金鑰組含兩個金鑰檔</b><span>分別對應一般版與去識別化版。金鑰於使用者端的瀏覽<span class="nb">器內產生。</span></span></div></li>
+      <li><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/><path d="M12 14v2.5"/></svg><div><b>伺服器僅保存公鑰</b><span>金鑰檔僅能下載一次，由使用單位自行保管；系統營運方同樣無法<span class="nb">讀取內容。</span></span></div></li>
+      <li><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h6l2 2.5h9v10.5h-17z"/></svg><div><b>一個批次對應一組金鑰組</b><span>結果清單中，各批次名稱旁標示其<span class="nb">加密對象。</span></span></div></li>
+      <li><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v5M12 17.3v.4"/></svg><div><b>金鑰檔遺失後無法復原</b><span>以該金鑰組加密的結果即無法解密。系統不提供找回機制，此為刻<span class="nb">意的設計。</span></span></div></li>
+    </ul>
   </div>
-</section>
-
-<section class="pp-wrap pp-sec">
-  <h2>技術關鍵字</h2>
-  <ul class="pp-stack"><li>從零訓練</li><li>繁體中文</li><li>台灣口音</li><li>電話音質</li><li>加密上傳</li><li>自動切段</li><li>去識別化</li><li>原文與去識別版分開封裝</li><li>依工作量自動增減運算機器</li><li>NVIDIA RTX PRO 6000</li></ul>
-</section>
-
-<section class="pp-wrap pp-sec">
-  <h2>重點</h2>
-  <div class="pp-cards" style="--n:3">
-    <div class="pp-card pp-num"><p class="k">模型研發</p><p class="hw">從零訓練的繁體中文語音辨識模型</p><p class="big"><b>從零訓練</b></p><p class="res">自有語音模型</p><p>針對台灣口音與電話<span class="nb">音質訓練。</span></p></div>
-    <div class="pp-card pp-num"><p class="k">實績</p><p class="hw">大規模客服電話轉寫系統</p><p class="big"><b>已交付</b></p><p class="res">政府機關</p><p>加密上傳、自動切段、辨識、去識別化，原文與去識別版<span class="nb">分開封裝。</span></p></div>
-    <div class="pp-card pp-num"><p class="k">運算</p><p class="hw">大量批次轉錄</p><p class="big"><b>RTX PRO 6000</b></p><p class="res">NVIDIA</p><p>成本遠低於大型語音模型方案；依工作量自動增減<span class="nb">運算機器。</span></p></div>
+  <div class="s5-shots">
+    <figure class="sb-shot">
+      <p class="sbar"><b>產品畫面</b>設定頁：金鑰組</p>
+      <div class="im sb-d"><img src="img_speech/b_05_keys_t.png" width="594" height="187" alt="設定頁的金鑰組清單：預設、業務一科、客服中心，各有核對碼" loading="lazy"></div>
+      <div class="im nat sb-m"><img src="img_speech/b_m_05_keys.png" width="290" height="182" alt="金鑰組清單的名稱與核對碼" loading="lazy"></div>
+      <figcaption>每組金鑰組附核對碼，供上傳時確認加密對象。畫面為<span class="nb">示範資料。</span></figcaption>
+    </figure>
+    <figure class="sb-shot">
+      <p class="sbar"><b>產品畫面</b>下載兩個金鑰檔</p>
+      <div class="im sb-d"><img src="img_speech/b_06b_files.png" width="578" height="300" alt="下載兩個金鑰檔的對話框" loading="lazy"></div>
+      <div class="im nat sb-m"><img src="img_speech/b_m_06b_files.png" width="258" height="140" alt="兩個金鑰檔的檔名" loading="lazy"></div>
+      <figcaption>金鑰檔於建立金鑰組時下載，僅限一次。畫面為<span class="nb">示範資料。</span></figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="pp-wrap pp-sec" id="flow">
-  <h2>已交付的系統怎麼運作</h2>
-  <p class="sub">每一通錄音加密上傳後，系統自動切段、辨識，再做去識別化；原文與去識別版分開封裝，需要看原文的人和只需要看去識別版的人，拿到的是不<span class="nb">同的檔案。</span></p>
-  <figure class="art-fig" style="padding:0;margin:24px 0 0;max-width:none">
-  <figcaption><b>客服電話轉寫系統的流程</b>一通錄音從上傳到交付，經過五個步驟</figcaption>
-  <div class="ab-flow">
-    <div class="node"><b>加密上傳</b><span>錄音檔加密後才送進系統</span></div>
-    <i class="arr"></i>
-    <div class="node"><b>自動切段</b><span>把長錄音切成可辨識的片段</span></div>
-    <i class="arr"></i>
-    <div class="node"><b>辨識</b><span>繁體中文語音辨識模型</span></div>
-    <i class="arr"></i>
-    <div class="node"><b>去識別化</b><span>產生去除個人資料的版本</span></div>
-    <i class="arr"></i>
-    <div class="node chip yes"><b>分開封裝</b><span>原文與去識別版各自封裝</span></div>
-  </div>
-</figure>
-  <p class="pp-note">系統依工作量自動增減運算機器：錄音多的時候加機器，少的時候減下來，不必為了尖峰長期保留整批<span class="nb">運算資源。</span></p>
+  <h2>處理流程</h2>
+  <p class="sub">本服務採批次處理：錄音整批上傳，逐字稿<span class="nb">整批取回。</span></p>
+  <ol class="s5-flow">
+    <li><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h6l2 2.5h9v10.5h-17z"/></svg><span class="fn">第 1 步</span><b>選取資料夾</b><span class="fd">可選取整個資料夾或個別檔案；非錄音檔<span class="nb">自動略過。</span></span></li>
+    <li><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1"/><path d="M2.5 19.5h19"/><rect x="9.5" y="10" width="5" height="3.5"/><path d="M10.5 10V8.8a1.5 1.5 0 0 1 3 0V10"/></svg><span class="fn">第 2 步</span><b>端點加密後上傳</b><span class="fd">檔案於瀏覽器內完成加密；連線中斷時<span class="nb">自動重試。</span></span></li>
+    <li><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5a4 4 0 0 1-.6-7.95 5.5 5.5 0 0 1 10.7-1.1A4.5 4.5 0 0 1 17 18.5z"/><path d="M10 14v1.5M12 12.5v3M14 14v1.5"/></svg><span class="fn">第 3 步</span><b>雲端辨識</b><span class="fd">收到錄音後自動啟動運算資源，作業完成後<span class="nb">自動釋放。</span></span></li>
+    <li><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17H6z"/><path d="M9 8h6"/><path d="M10.2 11.5H9v4.5h1.2M13.8 11.5H15v4.5h-1.2"/></svg><span class="fn">第 4 步</span><b>產出兩個版本</b><span class="fd">一般版與去識別化版，完成後<span class="nb">立即加密。</span></span></li>
+    <li><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 6.8-1.2"/><path d="M12 14v2.5"/></svg><span class="fn">第 5 步</span><b>載入金鑰檔解密</b><span class="fd">於使用者端解密，可逐通檢視或<span class="nb">整批下載。</span></span></li>
+  </ol>
+  <figure class="sb-shot" style="margin-top:28px">
+    <p class="sbar"><b>產品畫面</b>上傳頁</p>
+    <div class="im sb-d"><img src="img_speech/b_04b_upload.png" width="2082" height="848" alt="上傳頁：左邊列出資料夾裡的錄音，右邊選結果加密給誰並按加密上傳" loading="lazy"></div>
+    <div class="im nat sb-m"><img src="img_speech/b_m_04b_folder.png" width="375" height="375" alt="上傳頁列出資料夾裡的錄音檔" loading="lazy"><img src="img_speech/b_m_04b_select.png" width="400" height="72" alt="結果加密給：業務一科與它的核對碼" loading="lazy"><img src="img_speech/b_m_04b_send.png" width="285" height="147" alt="九通錄音，按鈕寫著加密並上傳這個資料夾" loading="lazy"></div>
+    <figcaption>第 1、2 步於同一頁面完成：選取資料夾、指定結果的加密對象，再執行加密上傳。畫面為<span class="nb">示範資料。</span></figcaption>
+  </figure>
+</section>
+
+<section class="pp-wrap pp-sec" id="spec">
+  <h2>規格</h2>
+  <dl class="sb-spec">
+    <div><dt>支援格式</dt><dd><div class="fmt"><span>wav</span><span>mp3</span><span>m4a</span><span>mp4</span><span>amr</span><span>aac</span><span>flac</span><span>ogg</span><span>opus</span><span>wma</span><span>3gp</span><span>webm</span></div></dd></div>
+    <div><dt>上傳</dt><dd>整個資料夾或個別檔案；非錄音檔自動略過。連線中斷時自動重試，並自中<span class="nb">斷處續傳。</span></dd></div>
+    <div><dt>處理方式</dt><dd>批次處理。收到錄音後自動啟動運算資源，作業完成後自動釋放<span class="nb">運算資源。</span></dd></div>
+    <div><dt>產出</dt><dd>一般版：含時間戳與標點的逐字稿。去識別化版：姓名、電話等個人資料以 [姓名]、[電話] 等<span class="nb">標記取代。</span></dd></div>
+    <div><dt>檢視與下載</dt><dd>於瀏覽器載入兩個金鑰檔後，可逐通檢視兩個版本的全文；可下載「解密後 zip」「加密檔 zip」「批次統計.csv」。</dd></div>
+    <div><dt>金鑰組</dt><dd>依單位或個人建立，上限 10 組；每組含兩把金鑰與一個核對碼；一個批次對應一<span class="nb">組金鑰組。</span></dd></div>
+    <div><dt>存取控管</dt><dd>僅名單內的帳號可登入。伺服器僅保存公鑰，結果僅金鑰持有者可解密，系統營運方同樣無法<span class="nb">讀取內容。</span></dd></div>
+    <div><dt>資料保存</dt><dd>原始錄音於處理完成後自動刪除，保存規則可於設定頁調整，亦可手動選取刪除。辨識結果可<span class="nb">整批刪除。</span></dd></div>
+    <div class="warn"><dt>限制</dt><dd>金鑰檔遺失後無法復原：以該金鑰組加密的結果即<span class="nb">無法解密。</span></dd></div>
+  </dl>
+</section>
+
+<section class="pp-wrap sb-team">
+  <p>團隊具備從零訓練繁體中文語音模<span class="nb">型的經驗。</span></p>
 </section>
 
 <section class="pp-wrap pp-cta">
   <div class="pp-cta-in">
-    <div><h2>想談語音轉錄或語音應用</h2><p>寫信告訴我們你的錄音類<span class="nb">型與數量。</span></p></div>
+    <div><h2>洽詢語音轉錄</h2><p>請來信說明錄音類<span class="nb">型與數量。</span></p></div>
     <a class="btn" href="mailto:william@insightbotics.com">寫信給我們</a>
   </div>
 </section>
@@ -147,5 +209,6 @@
 <script src="main.js"></script>
 <script src="rc.js"></script>
 <script src="nav.js"></script>
+<script src="p_speech_b.js"></script>
 </body>
 </html>
