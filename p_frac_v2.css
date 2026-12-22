@@ -2,3 +2,9 @@
 .fs-head h1.fs-one span{display:inline}
 .fs-head h1.fs-one span[lang="en"]{margin-left:.25em;white-space:nowrap}
 @media (max-width:760px){.fs-head h1.fs-one span{display:block}.fs-head h1.fs-one span[lang="en"]{margin-left:0}}
+/* 三欄卡片下方的細線連成一條（原本每欄各一段，中間斷開） */
+@media (min-width:1000px){
+  .fs-caps > div,.fs-cases > div{position:relative;border-bottom:0}
+  .fs-caps > div::after,.fs-cases > div::after{content:"";position:absolute;left:0;right:-36px;bottom:0;height:1px;background:var(--line)}
+  .fs-caps:not(.c2) > div:nth-child(3n)::after,.fs-cases > div:nth-child(3n)::after,.fs-caps.c2 > div:nth-child(2n)::after{right:0}
+}
