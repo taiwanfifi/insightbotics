@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="foot.css">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="m13.css">
 </head>
 <body>
 
@@ -480,6 +481,247 @@
 
 
 
+<!-- m13：手機專用的八個畫面（桌機以 hidden 藏起來，m13.css 只在 760px 以下顯示） -->
+<div class="m13" id="m13" hidden>
+
+<section class="q-scn q-s1" id="m13-1">
+  <div class="q-hd">
+    <p class="q-kind">AI 編譯器與推論系統<span lang="en">AI Compiler &amp; Inference Systems</span></p>
+    <h2 class="q-h1"><span>讓同一顆晶片，</span><span>支援更高解析度的</span><span>AI 視覺模型</span></h2>
+    <p class="q-ld"><b>不換晶片，也能看得更準。</b><span>模型不改、權重不改、解析度不縮</span></p>
+  </div>
+  <div class="q-vz">
+    <p class="q-cap">同一顆晶片、<span class="nb">同一個 1,536 KiB 記憶體預算，</span><span class="nb">YOLOv8n 物件偵測</span></p>
+    <div class="q-res">
+      <div class="q-rz a">
+        <div class="q-sqw"><i class="q-sq"></i></div>
+        <p class="q-who">只用原廠工具</p>
+        <p class="q-rs">416 × 416</p>
+        <p class="q-big"><small>小物體</small><b>11.15</b></p>
+        <p class="q-ov">整體 31.67</p>
+        <p class="q-ov">最高記憶體 1,357 KiB</p>
+      </div>
+      <div class="q-rz b">
+        <div class="q-sqw"><i class="q-sq"><u></u></i></div>
+        <p class="q-who">加上 Onebit</p>
+        <p class="q-rs">640 × 640</p>
+        <p class="q-big"><small>小物體</small><b class="q-cnt" data-from="11.15" data-to="17.76" data-dp="2">17.76</b></p>
+        <p class="q-ov">整體 36.16</p>
+        <p class="q-ov">最高記憶體 1,500 KiB</p>
+      </div>
+    </div>
+  </div>
+  <div class="q-ft">
+    <p><b>小物體辨識相對提升 59%。</b>小物體是畫面裡很小的目標，例如遠處的人、車；數字是 COCO 驗證集 4,800 張圖的 mAP50-95，滿分 100。</p>
+    <p class="q-sm">比較的是模型的中間工作記憶體；若系統需要完整保留相機影像，需要另外的記憶體。</p>
+  </div>
+</section>
+
+<section class="q-scn q-s2" id="m13-2">
+  <div class="q-hd">
+    <h2 class="q-num"><s>3,205</s><i aria-label="變成">→</i><b class="q-cnt" data-from="3205" data-to="1500" data-dp="0">1,500</b><small>KiB</small></h2>
+    <p class="q-sub">YOLOv8n 640 × 640 執行時最高要用的記憶體，降低 53%。原本超過 1,536 KiB 的預算，<span class="nb">現在放得進。</span></p>
+  </div>
+  <div class="q-vz q-tank" role="img" aria-label="同一把尺上比較：原廠工具 3,205 KiB，超過 1,536 KiB 預算；Onebit 1,500 KiB，在 1,536 KiB 以內。">
+    <p class="q-cap">放在同一把尺上看（單位 KiB）</p>
+    <div class="q-plot">
+      <i class="q-lim"><em>預算 1,536</em></i>
+      <div class="q-colm a" style="--h:100%"><b>3,205</b><i></i></div>
+      <div class="q-colm b" style="--h:46.80%"><b>1,500</b><i></i></div>
+    </div>
+    <div class="q-axis"><p>原廠工具<em>放不進</em></p><p class="b">Onebit<em>放得進</em></p></div>
+  </div>
+  <div class="q-ft">
+    <ul class="q-facts">
+      <li><b>降低 53%</b><span>最高記憶體，從 3,205 降到 1,500 KiB，4,800 張測試影像，模型輸出逐位元相同</span></li>
+      <li><b>不增加</b><span>演算法乘加次數</span></li>
+    </ul>
+    <p class="q-sm">比較的是模型的中間工作記憶體；若系統需要完整保留相機影像，需要另外的記憶體。</p>
+  </div>
+</section>
+
+<section class="q-scn q-s3" id="m13-3">
+  <div class="q-hd">
+    <h2><span class="nb">一個 AI 產品的剖面：</span><span class="nb">從應用到硬體共八層</span></h2>
+  </div>
+  <div class="q-vz q-stack">
+    <p class="q-colhead"><span>模型從這裡下來</span><span>這一層由誰負責</span></p>
+    <div class="q-sx">
+      <div class="q-rail" aria-hidden="true"><i class="q-tok"></i></div>
+      <ol class="q-lays">
+        <li><button type="button" class="q-lay"><span class="n">應用</span><span class="e" lang="en">AI Application</span><span class="o">客戶</span><span class="d">產品真正要做的事，例如智慧門鈴、工業攝影機、機器人、AI 眼鏡上的辨識功能。</span></button></li>
+        <li><button type="button" class="q-lay"><span class="n">模型與訓練</span><span class="e" lang="en">AI Algorithm</span><span class="o">客戶或模型廠商</span><span class="d">用資料訓練出來、負責辨識的那個 AI 模型；訓練與驗證都在這一層完成。</span></button></li>
+        <li><button type="button" class="q-lay"><span class="n">模型壓縮</span><span class="e" lang="en">Model Optimization</span><span class="o">依需求搭配</span><span class="d">把模型本身變小的方法：量化、剪枝、蒸餾。會動到模型，通常要重新訓練。</span></button></li>
+        <li><button type="button" class="q-lay core"><span class="n">編譯器</span><span class="e" lang="en">AI Compiler</span><span class="o">Onebit</span><span class="d">把模型翻譯成這顆晶片能執行的指令，並決定計算的順序和記憶體怎麼用。</span></button></li>
+        <li><button type="button" class="q-lay core"><span class="n">執行系統</span><span class="e" lang="en">AI Runtime</span><span class="o">Onebit</span><span class="d">模型在晶片上跑的時候，負責管理執行過程、調度硬體的那一套程式。</span></button></li>
+        <li><button type="button" class="q-lay"><span class="n">核心運算</span><span class="e" lang="en">Kernel Optimization</span><span class="o">依需求搭配</span><span class="d">卷積、矩陣乘法這些最底層的計算，寫得好不好決定了執行的快慢。</span></button></li>
+        <li><button type="button" class="q-lay"><span class="n">驅動與韌體</span><span class="e" lang="en">Driver / Firmware</span><span class="o">晶片廠與設備商</span><span class="d">讓軟體能指揮晶片的底層程式，負責搬移資料與控制硬體。</span></button></li>
+        <li><button type="button" class="q-lay"><span class="n">硬體</span><span class="e" lang="en">Hardware</span><span class="o">晶片廠</span><span class="d">晶片本身：神經網路加速器、處理器，以及大小固定的工作記憶體。</span></button></li>
+      </ol>
+    </div>
+    <p class="q-call">Onebit 在這兩層決定模型怎麼在這顆晶片上算</p>
+    <div class="q-panel" aria-live="polite">
+      <p class="q-ppos"><span>由上往下第 <b data-p="pos">4</b> 層，共 8 層</span><span>負責的是 <b data-p="own">Onebit</b></span></p>
+      <p class="q-pname"><b data-p="name">編譯器</b><span data-p="en" lang="en">AI Compiler</span></p>
+      <p class="q-pdesc" data-p="desc">把模型翻譯成這顆晶片能執行的指令，並決定計算的順序和記憶體怎麼用。</p>
+    </div>
+  </div>
+  <div class="q-ft">
+    <p>工具接在晶片原廠的編譯器前面，原廠工具和晶片都不用改。你交模型進來，拿回可以直接燒進晶片的檔案。</p>
+  </div>
+</section>
+
+<section class="q-scn q-s4" id="m13-4">
+  <div class="q-hd">
+    <h2><span class="nb">沒有 Onebit 時，</span><span class="nb">只好把畫面縮小</span></h2>
+  </div>
+  <div class="q-vz q-ab">
+    <p class="q-tag">沒有 Onebit</p>
+    <div class="q-nd r1"><b>客戶的模型</b><span>YOLOv8n，<span class="nb">輸入 640 × 640 像素</span></span></div>
+    <i class="q-ar long r2"></i>
+    <div class="q-nd r3"><b>原廠編譯工具</b><span>Arm Vela 5.3.0</span></div>
+    <i class="q-ar r3"></i>
+    <div class="q-nd num r4"><b>需要 <strong>3,205</strong> KiB</b><span>執行時最高要用的記憶體</span></div>
+    <i class="q-ar x r4"><u>✕</u></i>
+    <div class="m13-chip no r5"><i class="m13-fit"><svg width="32" height="57" viewBox="0 0 32 57" aria-hidden="true"><defs><pattern id="m13p1h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#F3F5F8"/><line x1="0" y1="0" x2="0" y2="5" stroke="#5B6573" stroke-width="1.3"/></pattern><pattern id="m13p1w" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#EAF0FE"/><line x1="0" y1="0" x2="0" y2="5" stroke="#2B62F0" stroke-width="2"/></pattern></defs><rect x="4" y="29" width="24" height="24" fill="#C8CFD9"/><rect x="4" y="2.92" width="24" height="26.08" fill="url(#m13p1h)" stroke="#5B6573" stroke-width="1" stroke-dasharray="3 2"/><rect x="4" y="29" width="24" height="24" fill="none" stroke="#0B0E13" stroke-width="1.5"/><path d="M1 47h2 M29 47h2 M10 54v2M1 41h2 M29 41h2 M16 54v2M1 35h2 M29 35h2 M22 54v2" stroke="#0B0E13" stroke-width="1.5" fill="none"/></svg></i><p><b>放不進</b><span>超過 <span class="nb">1,536 KiB</span> 預算，<span class="nb">只好縮到 416</span></span></p></div>
+
+    <p class="q-tag b">加上 Onebit</p>
+    <div class="q-nd r1"><b>客戶的模型</b><span>同一個模型，不改</span></div>
+    <i class="q-ar r1"></i>
+    <div class="q-nd ob r2"><b>Onebit</b><span>分析，規劃計算與記憶體</span></div>
+    <i class="q-ar r2"></i>
+    <div class="q-nd r3"><b>原廠編譯工具</b><span>同一套，不用改</span></div>
+    <i class="q-ar r3"></i>
+    <div class="q-nd num r4"><b>需要 <strong>1,500</strong> KiB</b><span>降低 53%</span></div>
+    <i class="q-ar r4"></i>
+    <div class="m13-chip yes r5"><i class="m13-fit"><svg width="32" height="57" viewBox="0 0 32 57" aria-hidden="true"><defs><pattern id="m13p2h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#F3F5F8"/><line x1="0" y1="0" x2="0" y2="5" stroke="#5B6573" stroke-width="1.3"/></pattern><pattern id="m13p2w" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#EAF0FE"/><line x1="0" y1="0" x2="0" y2="5" stroke="#2B62F0" stroke-width="2"/></pattern></defs><rect class="m13-solid" style="--s:2.14" x="4" y="29.56" width="24" height="23.44" fill="#2B62F0"/><rect x="4" y="29" width="24" height="24" fill="none" stroke="#0B0E13" stroke-width="1.5"/><path d="M1 47h2 M29 47h2 M10 54v2M1 41h2 M29 41h2 M16 54v2M1 35h2 M29 35h2 M22 54v2" stroke="#0B0E13" stroke-width="1.5" fill="none"/></svg></i><p><b>放得進</b><span>在 <span class="nb">1,536 KiB</span> 預算內，<span class="nb">維持 640</span></span></p></div>
+  </div>
+  <div class="q-ft">
+    <p>Onebit 接在原廠工具的前面。同一個模型、同一套原廠工具、同一顆晶片，最高記憶體變成 1,500 KiB，放得進去，畫面維持 <span class="nb">640 × 640。</span></p>
+    <p class="q-sm">1 KiB 是 1,024 位元組。1,536 KiB 是參考配置留給模型的工作記憶體預算，韌體與影像緩衝另外預留。</p>
+  </div>
+</section>
+
+<section class="q-scn q-s5" id="m13-5">
+  <div class="q-hd">
+    <h2><span class="nb">從訓練完成到</span><span class="nb">在晶片上執行</span></h2>
+  </div>
+  <div class="q-vz m13-proc">
+    <div class="m13-r1">
+      <p class="g first">客戶完成</p>
+      <div class="m13-st c"><i class="no">1</i><p class="h"><b>模型訓練</b><span lang="en">Model Training</span></p><p>客戶用自己的資料訓練出模型。</p></div>
+      <p class="g">依需求搭配<span>第 2 步可以直接到第 4 步</span></p>
+      <div class="m13-st e b1"><i class="no">2</i><p class="h"><b>模型與硬體分析</b><span lang="en">Model Analysis</span></p><p>找出記憶體最高點在哪裡、哪些運算晶片不支援。</p></div>
+      <div class="m13-st e b2"><i class="no">3</i><p class="h"><b>模型結構壓縮</b><span lang="en">Model Compression</span></p><p>剪掉不重要的部分讓模型變小，通常要重新訓練。</p></div>
+      <div class="m13-st e b3"><i class="ah" aria-hidden="true"></i><i class="no">4</i><p class="h"><b>數值量化</b><span lang="en">Quantization</span></p><p>把模型裡的數值換成 8 位元整數，讓晶片算得動。</p></div>
+    </div>
+    <div class="m13-r2">
+      <p class="g m">第 5 到第 8 步是 Onebit 的主力</p>
+      <div class="m13-st m"><i class="no">5</i><p class="h"><b>計算圖最佳化</b><span lang="en">Graph Optimization</span></p><p>合併運算，改寫晶片不支援的運算。</p></div>
+      <div class="m13-st m"><i class="no">6</i><p class="h"><b>硬體編譯與記憶體規劃</b><span lang="en">Hardware Compilation</span></p><p>決定模型在這顆晶片上怎麼算、記憶體怎麼用。</p></div>
+      <div class="m13-st m"><i class="no">7</i><p class="h"><b>執行環境整合</b><span lang="en">Runtime Integration</span></p><p>接上相機輸入、後處理與裝置上的其他程式。</p></div>
+      <div class="m13-st m"><i class="no">8</i><p class="h"><b>裝置部署與驗證</b><span lang="en">Deployment &amp; Validation</span></p><p>比對輸出、量測記憶體，確認和原模型一致。</p></div>
+      <i class="m13-end"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><pattern id="m13p3h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#F3F5F8"/><line x1="0" y1="0" x2="0" y2="5" stroke="#5B6573" stroke-width="1.3"/></pattern><pattern id="m13p3w" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#EAF0FE"/><line x1="0" y1="0" x2="0" y2="5" stroke="#2B62F0" stroke-width="2"/></pattern></defs><path d="M15 0v4" stroke="#2B62F0" stroke-width="1.5"/><rect x="5" y="5" width="20" height="20" fill="#fff" stroke="#0B0E13" stroke-width="1.5"/><path d="M10 25v4M15 25v4M20 25v4M1 10h4M1 15h4M1 20h4M25 10h4M25 15h4M25 20h4M10 1v4M20 1v4" stroke="#0B0E13" stroke-width="1.5" fill="none"/><rect class="m13-solid" style="--s:0" x="9" y="9.28" width="12" height="11.72" fill="#2B62F0"/><rect x="9" y="9" width="12" height="12" fill="none" stroke="#0B0E13" stroke-width="1.5"/></svg></i>
+    </div>
+  </div>
+  <div class="q-ft">
+    <p>不是每個案子都要走完全部八步。第 2 到第 4 步依需求搭配，分析完也可以跳過壓縮，直接做量化。</p>
+    <p>藍色的四步是 Onebit 的主力，對應剖面圖裡的編譯器與執行系統兩層：模型到這裡已經定案，剩下的問題是它怎麼在這顆晶片上算。</p>
+  </div>
+</section>
+
+<section class="q-scn q-s6" id="m13-6">
+  <div class="q-hd">
+    <h2>六個公開模型的最高記憶體</h2>
+    <p class="q-sub">MobileNetV2 輸入 448 × 448，其餘 <span class="nb">640 × 640 像素；</span><span class="nb">單位 KiB</span></p>
+  </div>
+  <div class="q-vz m13-models">
+    <p class="m13-mg"><span>物件偵測</span></p>
+    <p class="m13-ms"><svg viewBox="0 0 358 147" aria-hidden="true"><defs><pattern id="m13p4h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#F3F5F8"/><line x1="0" y1="0" x2="0" y2="5" stroke="#5B6573" stroke-width="1.3"/></pattern><pattern id="m13p4w" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#EAF0FE"/><line x1="0" y1="0" x2="0" y2="5" stroke="#2B62F0" stroke-width="2"/></pattern></defs><g style="--i:0"><rect x="6" y="108" width="32" height="32" fill="#C8CFD9"/><rect x="6" y="73.23" width="32" height="34.77" fill="url(#m13p4h)" stroke="#5B6573" stroke-width="1" stroke-dasharray="3 2"/><rect class="m13-solid" style="--s:2.14" x="6" y="108.75" width="32" height="31.25" fill="#2B62F0"/><rect x="6" y="108" width="32" height="32" fill="none" stroke="#0B0E13" stroke-width="1.5"/><path d="M1 132h4 M39 132h4 M14 141v4M1 124h4 M39 124h4 M22 141v4M1 116h4 M39 116h4 M30 141v4" stroke="#0B0E13" stroke-width="1.5" fill="none"/><text x="47" y="83.23" font-family="Inter Tight,Noto Sans TC,sans-serif" font-size="11.5" font-weight="600" fill="#5B6573">3,205</text><text class="m13-late" x="47" y="120.75" font-family="Inter Tight,Noto Sans TC,sans-serif" font-size="12.5" font-weight="700" fill="#2B62F0">1,500</text></g><g style="--i:1"><rect x="125.33" y="108" width="32" height="32" fill="#C8CFD9"/><rect x="125.33" y="73.23" width="32" height="34.77" fill="url(#m13p4h)" stroke="#5B6573" stroke-width="1" stroke-dasharray="3 2"/><rect class="m13-solid" style="--s:3.17" x="125.33" y="118.96" width="32" height="21.04" fill="#2B62F0"/><rect x="125.33" y="108" width="32" height="32" fill="none" stroke="#0B0E13" stroke-width="1.5"/><path d="M120.33 132h4 M158.33 132h4 M133.33 141v4M120.33 124h4 M158.33 124h4 M141.33 141v4M120.33 116h4 M158.33 116h4 M149.33 141v4" stroke="#0B0E13" stroke-width="1.5" fill="none"/><text x="166.33" y="83.23" font-family="Inter Tight,Noto Sans TC,sans-serif" font-size="11.5" font-weight="600" fill="#5B6573">3,205</text><text class="m13-late" x="166.33" y="130.96" font-family="Inter Tight,Noto Sans TC,sans-serif" font-size="12.5" font-weight="700" fill="#2B62F0">1,010</text></g><g style="--i:2"><rect x="244.67" y="108" width="32" height="32" fill="#C8CFD9"/><rect x="244.67" y="6.33" width="32" height="101.67" fill="url(#m13p4h)" stroke="#5B6573" stroke-width="1" stroke-dasharray="3 2"/><rect class="m13-solid" style="--s:2.39" x="244.67" y="84.17" width="32" height="55.83" fill="#2B62F0"/><rect x="244.67" y="84.17" width="32" height="23.83" class="m13-late" fill="url(#m13p4w)" stroke="#2B62F0" stroke-width="1" stroke-dasharray="3 2"/><rect x="244.67" y="108" width="32" height="32" fill="none" stroke="#0B0E13" stroke-width="1.5"/><path d="M239.67 132h4 M277.67 132h4 M252.67 141v4M239.67 124h4 M277.67 124h4 M260.67 141v4M239.67 116h4 M277.67 116h4 M268.67 141v4" stroke="#0B0E13" stroke-width="1.5" fill="none"/><text x="285.67" y="16.33" font-family="Inter Tight,Noto Sans TC,sans-serif" font-size="11.5" font-weight="600" fill="#5B6573">6,416</text><text class="m13-late" x="285.67" y="96.17" font-family="Inter Tight,Noto Sans TC,sans-serif" font-size="12.5" font-weight="700" fill="#2B62F0">2,680</text></g><path d="M0 108H358" stroke="#0B0E13" stroke-width="1" stroke-dasharray="2 3" fill="none"/><text x="358" y="119" text-anchor="end" font-family="Inter Tight,Noto Sans TC,sans-serif" font-size="10.5" font-weight="700" fill="#0B0E13">預算 1,536</text></svg></p>
+    <div class="m13-mt">
+      <div><p class="n">YOLOv8n</p><p class="r"><b>降低 53%</b>4,800 張測試影像，模型輸出逐位元相同</p></div>
+      <div><p class="n">YOLOv5nu</p><p class="r"><b>少 68%</b>2 張測試圖輸出相同</p></div>
+      <div><p class="n">YOLOv8s</p><p class="r"><b>少 58%</b>2 張測試圖輸出相同</p></div>
+    </div>
+    <p class="m13-ap">另一組設定最高降低 61%（1,245 KiB），以標準參考程式比對 40 張測試圖輸出相同，尚未在模擬器上執行。</p>
+    <p class="m13-mg"><span class="w2">人體姿勢與影像分割</span><span>影像分類</span></p>
+    <p class="m13-ms"><svg viewBox="0 0 358 110" aria-hidden="true"><defs><pattern id="m13p5h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#F3F5F8"/><line x1="0" y1="0" x2="0" y2="5" stroke="#5B6573" stroke-width="1.3"/></pattern><pattern id="m13p5w" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#EAF0FE"/><line x1="0" y1="0" x2="0" y2="5" stroke="#2B62F0" stroke-width="2"/></pattern></defs><g style="--i:0"><rect class="m13-solid" style="--s:0" x="6" y="71.42" width="32" height="31.58" fill="#2B62F0"/><rect x="6" y="71" width="32" height="32" fill="none" stroke="#0B0E13" stroke-width="1.5"/><path d="M1 95h4 M39 95h4 M14 104v4M1 87h4 M39 87h4 M22 104v4M1 79h4 M39 79h4 M30 104v4" stroke="#0B0E13" stroke-width="1.5" fill="none"/><text class="m13-late" x="47" y="83.42" font-family="Inter Tight,Noto Sans TC,sans-serif" font-size="12.5" font-weight="700" fill="#2B62F0">1,516</text></g><g style="--i:1"><rect x="125.33" y="71" width="32" height="32" fill="#C8CFD9"/><rect x="125.33" y="6.25" width="32" height="64.75" fill="url(#m13p5h)" stroke="#5B6573" stroke-width="1" stroke-dasharray="3 2"/><rect class="m13-solid" style="--s:3.06" x="125.33" y="71.33" width="32" height="31.67" fill="#2B62F0"/><rect x="125.33" y="71" width="32" height="32" fill="none" stroke="#0B0E13" stroke-width="1.5"/><path d="M120.33 95h4 M158.33 95h4 M133.33 104v4M120.33 87h4 M158.33 87h4 M141.33 104v4M120.33 79h4 M158.33 79h4 M149.33 104v4" stroke="#0B0E13" stroke-width="1.5" fill="none"/><text x="166.33" y="16.25" font-family="Inter Tight,Noto Sans TC,sans-serif" font-size="11.5" font-weight="600" fill="#5B6573">4,644</text><text class="m13-late" x="166.33" y="83.33" font-family="Inter Tight,Noto Sans TC,sans-serif" font-size="12.5" font-weight="700" fill="#2B62F0">1,520</text></g><g style="--i:2"><rect x="244.67" y="78.06" width="32" height="24.94" fill="#C8CFD9"/><rect class="m13-solid" style="--s:2.36" x="244.67" y="92.42" width="32" height="10.58" fill="#2B62F0"/><rect x="244.67" y="71" width="32" height="32" fill="none" stroke="#0B0E13" stroke-width="1.5"/><path d="M239.67 95h4 M277.67 95h4 M252.67 104v4M239.67 87h4 M277.67 87h4 M260.67 104v4M239.67 79h4 M277.67 79h4 M268.67 104v4" stroke="#0B0E13" stroke-width="1.5" fill="none"/><text x="285.67" y="88.06" font-family="Inter Tight,Noto Sans TC,sans-serif" font-size="11.5" font-weight="600" fill="#5B6573">1,197</text><text class="m13-late" x="285.67" y="104.42" font-family="Inter Tight,Noto Sans TC,sans-serif" font-size="12.5" font-weight="700" fill="#2B62F0">508</text></g><path d="M0 71H358" stroke="#0B0E13" stroke-width="1" stroke-dasharray="2 3" fill="none"/><text x="358" y="67" text-anchor="end" font-family="Inter Tight,Noto Sans TC,sans-serif" font-size="10.5" font-weight="700" fill="#0B0E13">預算 1,536</text></svg></p>
+    <div class="m13-mt">
+      <div><p class="n">YOLOv8n-pose<small>人體姿勢</small></p><p class="t">只列 Onebit 數字</p><p class="r"><b>放得進預算</b>輸出與原模型逐位元相同</p></div>
+      <div><p class="n">YOLOv8n-seg<small>影像分割</small></p><p class="r"><b>少 67%</b>輸出與原模型逐位元相同</p></div>
+      <div><p class="n">MobileNetV2<small>影像分類</small></p><p class="r"><b>少 58%</b>輸出與原模型逐位元相同</p></div>
+    </div>
+    <ul class="m13-legend">
+      <li class="a">原廠工具 Arm Vela 5.3.0</li>
+      <li class="b">經 Onebit 處理後</li>
+      <li class="l">直線是模型工作記憶體預算 1,536 KiB</li>
+    </ul>
+  </div>
+  <div class="q-ft">
+    <p class="q-sm">YOLOv8s 是比較大的模型，處理後 2,680 KiB 仍超過 1,536 KiB 預算，需要記憶體更大的晶片。</p>
+    <p class="q-sm">MobileNetV2 原本 1,197 KiB 就放得進 <span class="nb">1,536 KiB</span> 預算，省下的記憶體可以留給其他功能。</p>
+  </div>
+</section>
+
+<section class="q-scn q-s7" id="m13-7">
+  <div class="q-hd">
+    <h2><span class="nb">過去的做法是縮小畫面，</span><span class="nb">代價是準確度</span></h2>
+    <p class="q-sub">同一個 YOLOv8n，同一個 1,536 KiB 預算</p>
+  </div>
+  <div class="q-vz m13-trade">
+    <div class="r res"><p class="k">輸入解析度</p><div><i class="sq" style="--s:1"></i><b>640 × 640</b><small>原廠工具</small></div><div><i class="sq" style="--s:0.65"></i><b>416 × 416</b><small>縮小畫面</small></div><div class="hi"><i class="sq" style="--s:1"></i><b>640 × 640</b><small>Onebit</small></div></div>
+    <div class="r mem"><p class="k">最高記憶體</p><div><i class="m13-fit"><svg width="46" height="86" viewBox="0 0 46 86" aria-hidden="true"><defs><pattern id="m13p6h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#F3F5F8"/><line x1="0" y1="0" x2="0" y2="5" stroke="#5B6573" stroke-width="1.3"/></pattern><pattern id="m13p6w" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#EAF0FE"/><line x1="0" y1="0" x2="0" y2="5" stroke="#2B62F0" stroke-width="2"/></pattern></defs><rect x="4" y="44" width="38" height="38" fill="#C8CFD9"/><rect x="4" y="2.71" width="38" height="41.29" fill="url(#m13p6h)" stroke="#5B6573" stroke-width="1" stroke-dasharray="3 2"/><rect x="4" y="44" width="38" height="38" fill="none" stroke="#0B0E13" stroke-width="1.5"/><path d="M1 72.5h2 M43 72.5h2 M13.5 83v2M1 63h2 M43 63h2 M23 83v2M1 53.5h2 M43 53.5h2 M32.5 83v2" stroke="#0B0E13" stroke-width="1.5" fill="none"/></svg></i><p><b>3,205</b> KiB</p></div><div><i class="m13-fit"><svg width="46" height="86" viewBox="0 0 46 86" aria-hidden="true"><defs><pattern id="m13p7h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#F3F5F8"/><line x1="0" y1="0" x2="0" y2="5" stroke="#5B6573" stroke-width="1.3"/></pattern><pattern id="m13p7w" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#EAF0FE"/><line x1="0" y1="0" x2="0" y2="5" stroke="#2B62F0" stroke-width="2"/></pattern></defs><rect x="4" y="48.43" width="38" height="33.57" fill="#C8CFD9"/><rect x="4" y="44" width="38" height="38" fill="none" stroke="#0B0E13" stroke-width="1.5"/><path d="M1 72.5h2 M43 72.5h2 M13.5 83v2M1 63h2 M43 63h2 M23 83v2M1 53.5h2 M43 53.5h2 M32.5 83v2" stroke="#0B0E13" stroke-width="1.5" fill="none"/></svg></i><p><b>1,357</b> KiB</p></div><div class="hi"><i class="m13-fit"><svg width="46" height="86" viewBox="0 0 46 86" aria-hidden="true"><defs><pattern id="m13p8h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#F3F5F8"/><line x1="0" y1="0" x2="0" y2="5" stroke="#5B6573" stroke-width="1.3"/></pattern><pattern id="m13p8w" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#EAF0FE"/><line x1="0" y1="0" x2="0" y2="5" stroke="#2B62F0" stroke-width="2"/></pattern></defs><rect class="m13-solid" style="--s:2.14" x="4" y="44.89" width="38" height="37.11" fill="#2B62F0"/><rect x="4" y="44" width="38" height="38" fill="none" stroke="#0B0E13" stroke-width="1.5"/><path d="M1 72.5h2 M43 72.5h2 M13.5 83v2M1 63h2 M43 63h2 M23 83v2M1 53.5h2 M43 53.5h2 M32.5 83v2" stroke="#0B0E13" stroke-width="1.5" fill="none"/></svg></i><p><b>1,500</b> KiB</p></div></div>
+    <div class="r fit"><p class="k">1,536 KiB 預算</p><div class="no">放不進</div><div>放得進</div><div class="hi">放得進</div></div>
+    <div class="r acc"><p class="k">整體</p><div class="na">—</div><div><i class="bar" style="--w:31.67%"></i><b>31.67</b></div><div class="hi"><i class="bar" style="--w:36.16%"></i><b>36.16</b></div></div>
+    <div class="r acc"><p class="k">小物體</p><div class="na">—</div><div><i class="bar" style="--w:11.15%"></i><b>11.15</b></div><div class="hi"><i class="bar" style="--w:17.76%"></i><b>17.76</b></div></div>
+  </div>
+  <div class="q-ft">
+    <p class="q-sm">準確度是 COCO 驗證集 4,800 張圖的 mAP50-95，滿分 100，越高代表框得越準；「小物體」只計畫面中面積很小的目標，例如遠處的人、車。同一記憶體預算下，小物體辨識 11.15 → 17.76 AP，相對提升 59%；整體 31.67 → 36.16 mAP。</p>
+    <p><a class="m13-go" href="benchmarks.html">看實測數字</a></p>
+  </div>
+</section>
+
+<section class="q-scn q-s8" id="m13-8">
+  <div class="q-hd">
+    <h2><span class="nb">一顆晶片變成產品要經過六站。</span><span class="nb">你在哪一站？</span></h2>
+  </div>
+  <div class="q-vz q-who8">
+    <div class="m13-grid">
+      <div class="q-stn end"><i class="m13-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="5" rx=".8"/><rect x="3.5" y="15.5" width="6" height="5" rx=".8"/><rect x="14.5" y="15.5" width="6" height="5" rx=".8"/><path d="M12 8.5V12M6.5 15.5V12h11v3.5"/></svg></i><b>晶片架構公司</b><span class="en" lang="en">Architecture</span><span class="d"><span>設計加速器</span><span>與處理器的架構</span></span></div>
+      <button type="button" class="q-stn srv" data-role="chip" aria-pressed="false"><i class="m13-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect class="a" x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></svg></i><b>晶片設計公司</b><span class="en" lang="en">Chip design</span><span class="d"><span>讓同一顆晶片</span><span>支援更大的模型</span></span></button>
+      <button type="button" class="q-stn srv on" data-role="module" aria-pressed="true"><i class="m13-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><rect class="a" x="9" y="10.5" width="6" height="5" rx=".8"/><path d="M6.5 8.2h.01M9.25 8.2h.01M12 8.2h.01M14.75 8.2h.01M17.5 8.2h.01M6 12v3M18 12v3"/></svg></i><b>模組與開發板廠商</b><span class="en" lang="en">Module &amp; board</span><span class="d"><span>不必為一個案子</span><span>換更高階的模組</span></span></button>
+      <button type="button" class="q-stn srv" data-role="device" aria-pressed="false"><i class="m13-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5v-9l4.75 3v-3l4.75 3V5.5h4v15M2.5 20.5h19"/><path class="a" d="M7 17.5h.01M10.5 17.5h.01M15.5 9v2.5"/></svg></i><b>設備製造商</b><span class="en" lang="en">Device maker</span><span class="d"><span>在現有硬體上</span><span>多跑一個功能</span></span></button>
+      <button type="button" class="q-stn srv" data-role="brand" aria-pressed="false"><i class="m13-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l7.5 4v9l-7.5 4-7.5-4v-9z"/><path class="a" d="M4.5 7.5l7.5 4 7.5-4M12 11.5v9"/></svg></i><b>產品品牌</b><span class="en" lang="en">Product brand</span><span class="d"><span>用便宜一級的</span><span>晶片量產</span></span></button>
+      <div class="q-stn end"><i class="m13-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c0-3 2.4-5 5.5-5s5.5 2 5.5 5"/><path class="a" d="M15.5 5.3a3 3 0 0 1 0 5.4M17 14.8c2.1.6 3.5 2.3 3.5 4.7"/></svg></i><b>企業與消費者</b><span class="en" lang="en">End users</span><span class="d"><span>買到的是門鈴、</span><span>攝影機、穿戴裝置</span></span></div>
+    </div>
+    <div class="m13-ob"><img src="assets/onebit_logo.svg" alt="Onebit"><span>服務中間這四站</span></div>
+    <div class="q-rps" aria-live="polite">
+      <dl class="q-rp" data-role="chip">
+        <div><dt>你現在遇到什麼</dt><dd>加速器的算力夠，客戶的模型卻放不進晶片的工作記憶體。</dd></div>
+        <div><dt>Onebit 接在你的哪一步</dt><dd>接在你的原廠編譯工具前面。客戶的模型先經過 Onebit 重新規劃計算與記憶體，再交給你原本的工具；工具和晶片都不用改。</dd></div>
+        <div class="gain"><dt>你得到什麼</dt><dd>同一顆晶片，支援更大的模型。</dd></div>
+      </dl>
+      <dl class="q-rp on" data-role="module">
+        <div><dt>你現在遇到什麼</dt><dd>客戶要求更高的解析度、更大的模型，放不進模組上現有的晶片。</dd></div>
+        <div><dt>Onebit 接在你的哪一步</dt><dd>接在客戶的模型和你模組上的晶片之間。你交模型檔、目標晶片、準確度與速度的底線，我們交回可以直接燒進那顆晶片的檔案。</dd></div>
+        <div class="gain"><dt>你得到什麼</dt><dd>不必為了一個案子換更高階的模組。</dd></div>
+      </dl>
+      <dl class="q-rp" data-role="device">
+        <div><dt>你現在遇到什麼</dt><dd>同一台設備要多做一項辨識，硬體已經定版，新的模型放不進去。</dd></div>
+        <div><dt>Onebit 接在你的哪一步</dt><dd>接在新模型燒進設備之前。模型不改、權重不改、解析度不縮，我們交回可燒錄的檔案，以及和原模型的輸出比對。</dd></div>
+        <div class="gain"><dt>你得到什麼</dt><dd>在現有硬體上多跑一個功能。</dd></div>
+      </dl>
+      <dl class="q-rp" data-role="brand">
+        <div><dt>你現在遇到什麼</dt><dd>成本、耗電和記憶體都有上限，想用的模型放不進選好的晶片。</dd></div>
+        <div><dt>Onebit 接在你的哪一步</dt><dd>接在選定晶片的時候。告訴我們模型與目標晶片，我們先回覆記憶體最高點在哪裡、放不放得進，再處理並交付量測報告。</dd></div>
+        <div class="gain"><dt>你得到什麼</dt><dd>用便宜一級的晶片量產。</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</div>
+
 </main>
 
 <footer class="nf">
@@ -501,5 +743,6 @@
 <script src="main.js"></script>
 <script src="rc.js"></script>
 <script src="nav.js"></script>
+<script src="m13.js"></script>
 </body>
 </html>
