@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>碎形盾極速加密系統 FracShield｜群悦資通 Insightbotics</title>
+<meta name="description" content="把檔案加密後拆成碎片分開存放；未達指定片數，即使持有金鑰也無法還原。">
+<script>document.documentElement.className+=' js'+(location.search.indexOf('static')>-1?' static':'');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="rc.css">
+<link rel="stylesheet" href="foot.css">
+<link rel="stylesheet" href="article.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="p_frac.css">
+<link rel="stylesheet" href="p_frac_v2.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-row">
+    <a class="pill brand" href="index.html"><img src="assets/onebit_logo.svg" alt="Onebit"><span>群悦資通 Insightbotics</span></a>
+    <nav class="pill menu" aria-label="主選單">
+      <button class="mi" type="button" data-m="platform" aria-expanded="false" aria-controls="mega">技術平台<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mi" type="button" data-m="tech" aria-expanded="false" aria-controls="mega">實測<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mi" type="button" data-m="apps" aria-expanded="false" aria-controls="mega">應用<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mi" type="button" data-m="company" aria-expanded="false" aria-controls="mega">公司<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </nav>
+    <button class="pill burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="sheet"><span></span></button>
+
+    <div class="mega" id="mega" role="region" aria-label="選單內容">
+      <div class="mega-in">
+        <span class="caret"></span>
+        <div class="mpanes">
+          <div class="mp" data-p="platform">
+            <p class="mp-h">技術平台</p>
+            <div class="ml"><a href="onebit.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></svg></span><b>Onebit</b><small>讓原尺寸模型，放進記憶體有限的晶片</small></a><a href="compiler.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7.5L3.5 12 8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.5 5.5l-3 13"/></svg></span><b>AI 編譯器</b><small>把模型翻成晶片的指令</small></a><a href="runtime.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20M10.5 8.3v4.4l3.8-2.2z"/></svg></span><b>AI 執行系統</b><small>模型在晶片上執行時的管理</small></a><a href="quantization.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="5" rx="1.2"/><rect x="3.5" y="14" width="7" height="5" rx="1.2"/><path d="M12 10v2.5M7 12.5h0M7 12.5v1.5"/></svg></span><b>模型量化</b><small>把數值換成晶片算得動的格式</small></a></div>
+          </div>
+          <div class="mp" data-p="tech">
+            <p class="mp-h">實測</p>
+            <div class="ml"><a href="bench-yolov8n.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/></svg></span><b>物件偵測 YOLOv8n</b><small>3,205 → 1,500 KiB，降低 53%</small></a><a href="bench-pose.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><path d="M12 7v6M12 9l-4 3M12 9l4 3M12 13l-3 6.5M12 13l3 6.5"/></svg></span><b>人體姿勢 YOLOv8n-pose</b><small>處理後 1,516 KiB，放得進預算</small></a><a href="bench-seg.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7.5 16.5c0-3 2-5.5 5-5.5s4.5 2.5 4.5 5.5z"/></svg></span><b>影像分割 YOLOv8n-seg</b><small>4,644 → 1,520 KiB，少 67%</small></a><a href="bench-mobilenetv2.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3-8.7 8.7z"/><circle cx="8" cy="8" r="1.4"/></svg></span><b>影像分類 MobileNetV2</b><small>1,197 → 508 KiB，少 58%</small></a><a href="benchmarks.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17M6.5 17V11M11 17V6M15.5 17v-4M20 17V8.5"/></svg></span><b>量測條件</b><small>六個公開模型，數字和怎麼量的</small></a></div>
+          </div>
+          <div class="mp" data-p="apps">
+            <div class="mgroups"><div><p class="mp-h">語音</p><div class="ml"><a href="speech.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/></svg></span><b>語音轉錄</b><small>繁體中文語音辨識與大規模轉寫</small></a><a href="interpretation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z"/></svg></span><b>多國語音即時口譯 BirdHour</b><small>每個人聽自己的語言</small></a><a href="voice-agent.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13v-1a7.5 7.5 0 0 1 15 0v1"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/><path d="M18.5 19c0 1-1.5 1.8-4.5 1.8"/></svg></span><b>語音即時客服</b><small>以語音互動做即時客服</small></a></div></div><div><p class="mp-h">視覺</p><div class="ml"><a href="vision.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="12" rx="2.5"/><circle cx="12" cy="12.5" r="3.3"/><path d="M8.5 6.5l1.2-2h4.6l1.2 2"/></svg></span><b>邊緣視覺</b><small>AI 視覺在設備裡直接運行</small></a></div><p class="mp-h">資安</p><div class="ml"><a href="fracshield.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7.5 3v5.3c0 4.4-3.1 7.6-7.5 8.7-4.4-1.1-7.5-4.3-7.5-8.7V6.5z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><b>碎形盾 FracShield</b><small>加密後拆成碎片，片數不足無法還原</small></a></div><p class="mp-h">長照溝通</p><div class="ml"><a href="eye.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><b>邊緣眼動溝通</b><small>用眼睛表達需求</small></a></div></div></div>
+          </div>
+          <div class="mp" data-p="company">
+            <p class="mp-h">公司</p>
+            <div class="ml"><a href="about.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5V7l7.5-3.5L19.5 7v13.5M3 20.5h18M9 20.5v-5h6v5M8.5 10h1.5M14 10h1.5"/></svg></span><b>關於群悦資通</b><small>從底層出發，讓 AI 真正走進現實</small></a><a href="mailto:william@insightbotics.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span><b>聯絡我們</b><small>william@insightbotics.com</small></a></div>
+          </div>
+        </div>
+        <a class="mcard" href="benchmarks.html"><img src="assets/onebit_logo_white.svg" alt="Onebit"><h3><span class="nv-nb">Onebit：</span><span class="nv-nb">同一顆晶片，</span><span class="nv-nb">跑更大的模型</span></h3><p class="big"><s>3,205</s><i>→</i>1,500<small>KiB</small></p><p><span class="nv-nb">YOLOv8n 640 × 640</span> 執行時的最高記憶體<span class="nv-nb">降低 53%，</span><span class="nv-nb">放進 1,536 KiB 預算。</span></p><p class="sc">比較的是模型的中間工作記憶體；若系統需要完整保留相機影像，需要另外的記憶體。</p><span class="go">看實測數字</span></a>
+      </div>
+    </div>
+
+    <div class="sheet" id="sheet">
+      <details><summary>技術平台</summary><div class="ml"><a href="onebit.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></svg></span><b>Onebit</b><small>讓原尺寸模型，放進記憶體有限的晶片</small></a><a href="compiler.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7.5L3.5 12 8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.5 5.5l-3 13"/></svg></span><b>AI 編譯器</b><small>把模型翻成晶片的指令</small></a><a href="runtime.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20M10.5 8.3v4.4l3.8-2.2z"/></svg></span><b>AI 執行系統</b><small>模型在晶片上執行時的管理</small></a><a href="quantization.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="5" rx="1.2"/><rect x="3.5" y="14" width="7" height="5" rx="1.2"/><path d="M12 10v2.5M7 12.5h0M7 12.5v1.5"/></svg></span><b>模型量化</b><small>把數值換成晶片算得動的格式</small></a></div></details>
+      <details><summary>實測</summary><div class="ml"><a href="bench-yolov8n.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/></svg></span><b>物件偵測 YOLOv8n</b><small>3,205 → 1,500 KiB，降低 53%</small></a><a href="bench-pose.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><path d="M12 7v6M12 9l-4 3M12 9l4 3M12 13l-3 6.5M12 13l3 6.5"/></svg></span><b>人體姿勢 YOLOv8n-pose</b><small>處理後 1,516 KiB，放得進預算</small></a><a href="bench-seg.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7.5 16.5c0-3 2-5.5 5-5.5s4.5 2.5 4.5 5.5z"/></svg></span><b>影像分割 YOLOv8n-seg</b><small>4,644 → 1,520 KiB，少 67%</small></a><a href="bench-mobilenetv2.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3-8.7 8.7z"/><circle cx="8" cy="8" r="1.4"/></svg></span><b>影像分類 MobileNetV2</b><small>1,197 → 508 KiB，少 58%</small></a><a href="benchmarks.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17M6.5 17V11M11 17V6M15.5 17v-4M20 17V8.5"/></svg></span><b>量測條件</b><small>六個公開模型，數字和怎麼量的</small></a></div></details>
+      <details><summary>應用</summary><div class="mgroups"><div><p class="mp-h">語音</p><div class="ml"><a href="speech.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/></svg></span><b>語音轉錄</b><small>繁體中文語音辨識與大規模轉寫</small></a><a href="interpretation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z"/></svg></span><b>多國語音即時口譯 BirdHour</b><small>每個人聽自己的語言</small></a><a href="voice-agent.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13v-1a7.5 7.5 0 0 1 15 0v1"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/><path d="M18.5 19c0 1-1.5 1.8-4.5 1.8"/></svg></span><b>語音即時客服</b><small>以語音互動做即時客服</small></a></div></div><div><p class="mp-h">視覺</p><div class="ml"><a href="vision.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="12" rx="2.5"/><circle cx="12" cy="12.5" r="3.3"/><path d="M8.5 6.5l1.2-2h4.6l1.2 2"/></svg></span><b>邊緣視覺</b><small>AI 視覺在設備裡直接運行</small></a></div><p class="mp-h">資安</p><div class="ml"><a href="fracshield.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7.5 3v5.3c0 4.4-3.1 7.6-7.5 8.7-4.4-1.1-7.5-4.3-7.5-8.7V6.5z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><b>碎形盾 FracShield</b><small>加密後拆成碎片，片數不足無法還原</small></a></div><p class="mp-h">長照溝通</p><div class="ml"><a href="eye.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><b>邊緣眼動溝通</b><small>用眼睛表達需求</small></a></div></div></div></details>
+      <details><summary>公司</summary><div class="ml"><a href="about.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5V7l7.5-3.5L19.5 7v13.5M3 20.5h18M9 20.5v-5h6v5M8.5 10h1.5M14 10h1.5"/></svg></span><b>關於群悦資通</b><small>從底層出發，讓 AI 真正走進現實</small></a><a href="mailto:william@insightbotics.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span><b>聯絡我們</b><small>william@insightbotics.com</small></a></div></details>
+      <a class="mcard" href="benchmarks.html"><img src="assets/onebit_logo_white.svg" alt="Onebit"><h3><span class="nv-nb">Onebit：</span><span class="nv-nb">同一顆晶片，</span><span class="nv-nb">跑更大的模型</span></h3><p class="big"><s>3,205</s><i>→</i>1,500<small>KiB</small></p><p><span class="nv-nb">YOLOv8n 640 × 640</span> 執行時的最高記憶體<span class="nv-nb">降低 53%，</span><span class="nv-nb">放進 1,536 KiB 預算。</span></p><p class="sc">比較的是模型的中間工作記憶體；若系統需要完整保留相機影像，需要另外的記憶體。</p><span class="go">看實測數字</span></a>
+    </div>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<main class="art fs">
+
+<header class="fs-w fs-head">
+  <p class="kind">資安_檔案安全管理<span>共同供應契約公開徵求品項</span></p>
+  <h1 class="fs-one"><span>碎形盾極速加密系統</span> <span lang="en">FracShield</span></h1>
+  <p class="lead">把檔案加密後拆成碎片分開存放；<span class="nb">未達指定片數，</span><span class="nb">即使持有金鑰也無法還原。</span></p>
+  <dl class="fs-meta">
+    <div><dt>廠牌</dt><dd>群悦</dd></div>
+    <div><dt>原廠</dt><dd>群悦資通 <span class="nb">Insightbotics</span></dd></div>
+    <div><dt>產地</dt><dd>臺灣（原廠自行研發）</dd></div>
+    <div><dt>組別</dt><dd>16　<span class="nb">資安_檔案安全管理</span></dd></div>
+    <div><dt>單位</dt><dd>套</dd></div>
+    <div><dt>計費方式</dt><dd>永久授權</dd></div>
+    <div><dt>授權類別</dt><dd>PC、SVR</dd></div>
+    <div><dt>交貨方式</dt><dd>Lic</dd></div>
+  </dl>
+</header>
+
+<section class="fs-w fs-sec">
+  <h2>一把金鑰、一個檔案，被拿走就全部外洩</h2>
+  <p class="sub">備份檔、匯出檔、跨機關交換的檔案，離開原系統以後，通常只剩一層加密保護。加密檔和金鑰只要一起落到同一個人手上，內容就<span class="nb">全部打開。</span></p>
+  <p class="sub">碎形盾在離開系統前再加一層：加密後拆成碎片，分送不同的硬碟、機房或保管人。單一地點、單一保管人手上的東西，都不<span class="nb">足以還原。</span></p>
+  <div class="fs-cases">
+    <div><p class="who">資訊室</p><h3>異地備份放在別處，等於<span class="nb">多一份風險</span></h3><p>備份複本越多，外洩的機會越多。拆成碎片分處存放，任何一處被拿走都只是不完<span class="nb">整的碎片。</span></p></div>
+    <div><p class="who">承辦人員</p><h3>檔案要交出去，不確定加密<span class="nb">有沒有成功</span></h3><p>每次加密都會把碎片讀回、還原、與原檔比對，相同才顯示成功，不必自己再開<span class="nb">一次確認。</span></p></div>
+    <div><p class="who">系統廠商</p><h3>原系統已經加密，客戶還<span class="nb">要再加一層</span></h3><p>既有系統的輸出直接接進模組或命令列，不改原系統，原有金鑰留<span class="nb">在原系統。</span></p></div>
+  </div>
+</section>
+
+<section class="fs-w fs-sec">
+  <h2>運作方式</h2>
+  <p class="sub">既有系統照常輸出檔案。碎形盾把檔案分段加密，每一段都附驗證碼，加密後直接拆成碎片；碎片寫入後全部讀回、重組、解密並與原檔比對，相同才<span class="nb">回報成功。</span></p>
+  <div class="fs-flow" role="img" aria-label="碎形盾運作方式：既有系統照常輸出檔案，碎形盾以 AES-256-GCM 分段加密並拆成碎片，寫入後全部讀回檢查；金鑰由機關提供；碎片分送不同的硬碟、機房或保管人，預設五片到齊才能還原。">
+  <div class="fs-row">
+    <div class="fs-box"><b>既有系統</b><span>照常輸出檔案，或已由原系統加密的資料；<span class="nb">原有金鑰留在原系統</span></span></div>
+    <i class="fs-arr" aria-hidden="true"></i>
+    <div class="fs-box core"><b>碎形盾</b><span><span class="nb">AES-256-GCM</span> 分段加密，<span class="nb">每一段都附驗證碼</span></span><span>直接拆成碎片，寫入後全部讀回檢查</span></div>
+    <i class="fs-arr" aria-hidden="true"></i>
+    <div class="fs-box"><b>加密碎片</b><span>每片各自帶驗證資訊；<span class="nb">未達指定片數，</span><span class="nb">無法還原</span></span></div>
+  </div>
+  <div class="fs-key"><div><b>機關金鑰</b><span class="nb">由機關或上游系統提供，</span><span class="nb">本產品不產生、也不留存</span></div></div>
+  <ol class="fs-pieces" aria-hidden="true"><li>第 1 片</li><li>第 2 片</li><li>第 3 片</li><li>第 4 片</li><li>第 5 片</li></ol>
+  <p class="fs-cap"><b>預設 5 取 5：</b>五片分送不同的硬碟、機房或保管人，五片到齊、再加上機關金鑰，<span class="nb">才能還原。</span></p>
+</div>
+</section>
+
+<section class="fs-w fs-sec">
+  <h2>功能摘要</h2>
+  <div class="fs-caps">
+    <div><h3><i>01</i>未達片數無法還原</h3><p>預設 5 取 5。少於指定片數，即使持有機關金鑰，也無法還原<span class="nb">任何內容。</span></p></div>
+    <div><h3><i>02</i>可設定容許遺失</h3><p>n 可選 1、2、3、4、5、8、16；設定 k＜n 時，任 k 片<span class="nb">即可還原。</span></p></div>
+    <div><h3><i>03</i>一律讀回檢查</h3><p>碎片讀回還原、與原檔比對相同才回報成功，<span class="nb">無法關閉。</span></p></div>
+    <div><h3><i>04</i>竄改即拒絕</h3><p>每段、每片各附驗證碼；竄改、截斷、調換或混片，一律<span class="nb">拒絕還原。</span></p></div>
+    <div><h3><i>05</i>金鑰由機關掌握</h3><p>本產品不產生、也不留存金鑰；機關可用政策檔限定<span class="nb">使用人員。</span></p></div>
+    <div><h3><i>06</i>三種用法一套授權</h3><p>桌面程式、命令列工具 fracshield、程式模組 <span class="nb">fvouter。</span></p></div>
+  </div>
+</section>
+
+<section class="fs-w fs-sec" id="spec">
+  <h2>產品規格</h2>
+  <p class="sub">以下依共同供應契約品項<span class="nb">欄位排列。</span></p>
+  <h3 class="fs-grp">功能與需求</h3>
+  <table class="fs-spec"><colgroup><col class="l"><col></colgroup>
+    <tbody>
+<tr><th>產品名稱</th><td>碎形盾極速加密系統（FracShield <span class="nb">Turbo Encryption）v1.5</span></td></tr>
+<tr><th>產品功能規格</th><td><ol class="fs-num">
+  <li><b>加密並拆成碎片</b>：以 <span class="nb">AES-256-GCM</span> 分段加密，每一段都附驗證碼；加密後直接拆成 n 片，n 可選 1、2、3、4、5、8、16，預設 5 取 5（五片全部到齊才<span class="nb">能還原）。</span></li>
+  <li><b>未達片數無法還原</b>：每個檔案另有一把隨機產生的檔案鑰，以門檻方式拆入各碎片；資料金鑰由機關金鑰與檔案鑰以 <span class="nb">HKDF-SHA-256</span> 共同衍生。未達指定片數，即使持有機關金鑰，也無法還原檔案的<span class="nb">任何內容。</span></li>
+  <li><b>可設定容許遺失</b>：加密時可設定 k＜n，任 k 片即可還原，例如 5 取 4 可遺失 1 片。備援採系統式 <span class="nb">Reed–Solomon</span> 編碼，碎片總量為原檔大小 × n ÷ k；k＝n 時，碎片總量與<span class="nb">原檔相同。</span></li>
+  <li><b>完整性驗證</b>：加密內容每 <span class="nb">4 MB</span> 一段、碎片每 <span class="nb">64 KB</span> 一塊，各附驗證碼（GCM、<span class="nb">HMAC-SHA-256</span>），片頭與結尾另有驗證。遭竄改、截斷、調換或混入其他檔案的碎片，一律拒絕還原；任何一片都可以<span class="nb">單獨檢查。</span></li>
+  <li><b>一律讀回檢查</b>：碎片寫入並確認存入儲存設備後，全部讀回、重組、解密，與原檔比對相同才回報成功。桌面程式、命令列與模組都無法關閉或略過<span class="nb">這項檢查。</span></li>
+  <li><b>輸出全有或全無</b>：整組碎片通過檢查後才出現在指定位置；來源檔只讀取不修改，不覆寫既有檔案，失敗時不留下可用<span class="nb">的半成品。</span></li>
+  <li><b>資料夾整包處理</b>：整個資料夾打包成一組碎片，解密時還原為資料夾。解密時選任一片，即依碎片內的組識別碼找齊同組碎片，不靠檔名，可加入多個<span class="nb">尋找位置。</span></li>
+  <li><b>金鑰由機關掌握</b>：本產品不產生、也不留存金鑰；加密與解密使用同一把。32 位元組金鑰直接使用，16 位元組以上的其他長度以 <span class="nb">HKDF-SHA-256</span> 衍生，可用十六進位或 Base64 表示；不接受以使用者密碼直接<span class="nb">作為金鑰。</span></li>
+  <li><b>機關政策檔與開放模式</b>：未放入政策檔時為開放模式，本機所有使用者皆可使用，畫面標示「開放模式」。資訊單位以系統管理員身分放入政策檔後，只有准用清單上的人員可以使用桌面程式；政策檔格式錯誤或擁有者不是系統管理員時維持鎖定。附一鍵建立政策<span class="nb">檔的工具。</span></li>
+  <li><b>系統串接</b>：模組 fvouter 提供標準 C 介面（fvouter.h），可由 C++、C#、Java、Python 等呼叫；命令列工具 fracshield 提供 encrypt、decrypt、verify、info 等子指令，可直接接收上游程式的輸出，明文不寫入磁碟。成功回傳 0，驗證失敗、碎片不足、輸出已存在等情況各有<span class="nb">固定代碼。</span></li>
+</ol></td></tr>
+<tr><th>需求規格<small>作業系統、硬體、環境</small></th><td><ul class="fs-dash">
+  <li><b>作業系統</b>：Windows 64 位元（以 Windows 11 為準）提供桌面程式、命令列與模組；macOS 通用版（Apple 晶片與 Intel）提供桌面程式、命令列與模組；Linux x86-64（glibc 2.30 以上）提供命令<span class="nb">列與模組。</span></li>
+  <li><b>硬體</b>：一般桌上型電腦、筆記型電腦或伺服器即可，不需 GPU，不需新增專用伺服器。記憶體用量不隨檔案大小增加。磁碟可用空間需容納碎片（原檔大小 × n <span class="nb">÷ k）。</span></li>
+  <li><b>環境</b>：安裝與執行都不需網路，可用於離線環境；只依賴作業系統內建元件，不需另裝資料庫、容器或執行環境。Windows 桌面程式使用 Microsoft Edge WebView2（Windows 11 <span class="nb">內建）。</span></li>
+</ul></td></tr>
+<tr><th>與他牌同性質產品之獨特性</th><td><ol class="fs-num">
+  <li><b>不另建伺服器</b>：以單一模組檔、命令列工具與桌面程式，在機關現有的電腦與伺服器上執行，不需平台主機、儲存節點或<span class="nb">容器環境。</span></li>
+  <li><b>預設全片到齊才能還原</b>：加密與拆片一次完成；未達片數，即使持有機關金鑰，也無法還原<span class="nb">任何內容。</span></li>
+  <li><b>每次成功都經過讀回檢查</b>：回報成功前一定把碎片讀回還原並比對，這項檢查<span class="nb">無法關閉。</span></li>
+  <li><b>金鑰不經本產品保管</b>：不產生、不留存金鑰，機關沿用自己的金鑰<span class="nb">管理制度。</span></li>
+  <li><b>疊加在既有系統外面</b>：已由原系統加密的檔案可直接再加一層並拆片，不需改<span class="nb">動原系統。</span></li>
+  <li><b>一套授權含三種用法</b>：桌面程式、命令列工具與程式模組都在同一<span class="nb">套授權內。</span></li>
+</ol></td></tr>
+<tr><th>是否使用 AI 技術</th><td>否</td></tr>
+</tbody></table>
+<h3 class="fs-grp">交付與驗收</h3>
+<table class="fs-spec"><colgroup><col class="l"><col></colgroup><tbody>
+<tr><th>交付形式</th><td><ul class="fs-dash">
+  <li><b>套件（模組加命令列）</b>：Windows、Mac、Linux。供系統串接、批次與大量作業，由既有程式<span class="nb">直接呼叫。</span></li>
+  <li><b>桌面程式，安裝版</b>：Windows、Mac。供承辦人員操作，由資訊單位統一安裝，可搭配機關政策檔限定<span class="nb">使用人員。</span></li>
+  <li><b>桌面程式，免安裝版</b>：Windows、Mac。同一支程式，複製到電腦即可執行，適合試用與不便安裝軟<span class="nb">體的電腦。</span></li>
+</ul></td></tr>
+<tr><th>驗收交付文件</th><td><ol class="fs-num">
+  <li>軟體授權書</li>
+  <li>交付確認書</li>
+  <li>安裝與整合說明（Windows、Mac、Linux 各一份「開<span class="nb">始使用」）</span></li>
+</ol></td></tr>
+<tr><th>驗收交付軟體及數量</th><td><p>每套包含：</p>
+<ol class="fs-num">
+  <li>桌面程式：Windows 安裝版、免安裝版各 1 份；Mac 通用<span class="nb">版 1 份</span></li>
+  <li>命令列工具 fracshield：Windows、Mac、Linux <span class="nb">各 1 份</span></li>
+  <li>加密模組 fvouter（fvouter.dll、libfvouter.dylib、libfvouter.so）與標頭檔 fvouter.h：各系<span class="nb">統 1 份</span></li>
+  <li>範例程式（命令列、PowerShell、Python、Java、C++、C<span class="nb">#）1 份</span></li>
+  <li>驗收測試包 1 份（Windows，自動執行 19 項檢查，含缺片拒絕與<span class="nb">竄改拒絕）</span></li>
+  <li>機關政策檔範本與建立工<span class="nb">具 1 份</span></li>
+</ol></td></tr>
+<tr><th>授權類別</th><td>PC、SVR</td></tr>
+<tr><th>交貨方式</th><td>Lic（授權，電<span class="nb">子檔交付）</span></td></tr>
+</tbody></table>
+<h3 class="fs-grp">服務與更新</h3>
+<table class="fs-spec"><colgroup><col class="l"><col></colgroup><tbody>
+<tr><th>服務資料</th><td><ul class="fs-dash">
+  <li>含基本安裝服務</li>
+  <li>含 2 小時線<span class="nb">上教育訓練</span></li>
+  <li>週一至週五 9:00–17:00 免費線<span class="nb">上技術支援</span></li>
+  <li>特殊安裝、客製化或系統整合需求<span class="nb">，另案報價</span></li>
+</ul></td></tr>
+<tr><th>原廠安全性更新</th><td>自驗收日起 1 年；續購更新<span class="nb">維護者延續</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="fs-w fs-sec" id="purchase">
+  <h2>採購與授權</h2>
+  <dl class="fs-buy">
+  <div><dt>授權方式</dt><dd>永久授權</dd></div>
+  <div><dt>授權範圍</dt><dd>單一機關，含 50 個節點；每台安裝本產品的電腦或伺服器計 <span class="nb">1 節點</span></dd></div>
+  <div><dt>更新維護</dt><dd>含首年更新維護；次年起更<span class="nb">新維護另購</span></dd></div>
+  <div><dt>客製化與系統整合</dt><dd>另案報價</dd></div>
+  <div><dt>共同供應契約</dt><dd>參與數位發展部數位產業署「116 年第一次電腦軟體共同供應契約採購－套裝軟體」（案號 1160201<span class="nb">）公開徵求</span></dd></div>
+</dl>
+</section>
+
+<div class="fs-w fs-end"><p>採購洽詢：<a href="mailto:william@insightbotics.com">william@insightbotics.com</a>（請註明機關名稱與預計使用的電腦或伺<span class="nb">服器台數）</span></p></div>
+
+</main>
+
+
+<footer class="nf">
+ <div class="nf-in">
+  <div class="nf-brand">
+   <img src="assets/onebit_logo_white.svg" alt="Onebit">
+   <p>群悦資通 Insightbotics</p>
+   <a href="mailto:william@insightbotics.com">william@insightbotics.com</a>
+  </div>
+  <div class="nf-col"><h4>技術平台</h4><a href="onebit.html">Onebit</a><a href="compiler.html">AI 編譯器</a><a href="runtime.html">AI 執行系統</a><a href="quantization.html">模型量化</a></div>
+  <div class="nf-col"><h4>應用</h4><a href="speech.html">語音轉錄</a><a href="interpretation.html">多國語音即時口譯</a><a href="voice-agent.html">語音即時客服</a><a href="vision.html">邊緣視覺</a><a href="fracshield.html">碎形盾 FracShield</a><a href="eye.html">邊緣眼動溝通</a></div>
+  <div class="nf-col"><h4>實測</h4><a href="bench-yolov8n.html">物件偵測 YOLOv8n</a><a href="bench-pose.html">人體姿勢 YOLOv8n-pose</a><a href="bench-seg.html">影像分割 YOLOv8n-seg</a><a href="bench-mobilenetv2.html">影像分類 MobileNetV2</a><a href="benchmarks.html">量測條件</a></div>
+  <div class="nf-col"><h4>公司</h4><a href="about.html">關於群悦資通</a><a href="https://www.104.com.tw/company/1a2x6bms5y" target="_blank" rel="noopener">104 人力銀行（加入我們）</a><a href="mailto:william@insightbotics.com">聯絡我們</a></div>
+ </div>
+ <div class="nf-bot"><span>© 2026 群悦資通 Insightbotics</span></div>
+</footer>
+
+
+<script src="main.js"></script>
+<script src="rc.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

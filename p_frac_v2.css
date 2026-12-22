@@ -1,0 +1,4 @@
+/* 碎形盾 v2：標題中英同一排 */
+.fs-head h1.fs-one span{display:inline}
+.fs-head h1.fs-one span[lang="en"]{margin-left:.25em;white-space:nowrap}
+@media (max-width:760px){.fs-head h1.fs-one span{display:block}.fs-head h1.fs-one span[lang="en"]{margin-left:0}}

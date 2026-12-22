@@ -1,0 +1,11 @@
+.nf{background:#0A0A0A;color:#fff;margin-top:0}
+.nf-in{max-width:1440px;margin:0 auto;padding:72px 56px 64px;display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:40px}
+.nf-brand img{height:28px;width:auto}
+.nf-brand p{margin-top:14px;font-size:15px;color:#C8CCD3}
+.nf-brand a{display:inline-block;margin-top:8px;font-size:14px;color:#C8CCD3;text-decoration:none}
+.nf-col h4{font-size:13px;font-weight:500;letter-spacing:.12em;color:#8A9099;margin:0 0 18px}
+.nf-col a{display:block;font-size:15.5px;color:#fff;text-decoration:none;margin-bottom:12px}
+.nf a:hover{color:#9DB8FF}
+.nf-bot{border-top:1px solid #2A2D33;max-width:1440px;margin:0 auto;padding:26px 56px;font-size:13.5px;color:#8A9099}
+@media (max-width:900px){.nf-in{grid-template-columns:1fr 1fr;padding:48px 20px}.nf-brand{grid-column:1/-1}.nf-bot{padding:20px}}
+@media (max-width:600px){.nf-in{grid-template-columns:1fr}.nf-col a{text-wrap:balance}}

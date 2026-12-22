@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型量化｜群悦資通 Insightbotics</title>
+<meta name="description" content="量化動的是模型的數值；Onebit 不動模型，重新規劃計算與記憶體。兩者可以搭配。">
+<script>document.documentElement.className+=' js'+(location.search.indexOf('static')>-1?' static':'');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="rc.css">
+<link rel="stylesheet" href="foot.css">
+<link rel="stylesheet" href="article.css">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="art_blog.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-row">
+    <a class="pill brand" href="index.html"><img src="assets/onebit_logo.svg" alt="Onebit"><span>群悦資通 Insightbotics</span></a>
+    <nav class="pill menu" aria-label="主選單">
+      <button class="mi" type="button" data-m="platform" aria-expanded="false" aria-controls="mega">技術平台<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mi" type="button" data-m="tech" aria-expanded="false" aria-controls="mega">實測<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mi" type="button" data-m="apps" aria-expanded="false" aria-controls="mega">應用<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mi" type="button" data-m="company" aria-expanded="false" aria-controls="mega">公司<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </nav>
+    <button class="pill burger" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="sheet"><span></span></button>
+
+    <div class="mega" id="mega" role="region" aria-label="選單內容">
+      <div class="mega-in">
+        <span class="caret"></span>
+        <div class="mpanes">
+          <div class="mp" data-p="platform">
+            <p class="mp-h">技術平台</p>
+            <div class="ml"><a href="onebit.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></svg></span><b>Onebit</b><small>讓原尺寸模型，放進記憶體有限的晶片</small></a><a href="compiler.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7.5L3.5 12 8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.5 5.5l-3 13"/></svg></span><b>AI 編譯器</b><small>把模型翻成晶片的指令</small></a><a href="runtime.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20M10.5 8.3v4.4l3.8-2.2z"/></svg></span><b>AI 執行系統</b><small>模型在晶片上執行時的管理</small></a><a href="quantization.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="5" rx="1.2"/><rect x="3.5" y="14" width="7" height="5" rx="1.2"/><path d="M12 10v2.5M7 12.5h0M7 12.5v1.5"/></svg></span><b>模型量化</b><small>把數值換成晶片算得動的格式</small></a></div>
+          </div>
+          <div class="mp" data-p="tech">
+            <p class="mp-h">實測</p>
+            <div class="ml"><a href="bench-yolov8n.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/></svg></span><b>物件偵測 YOLOv8n</b><small>3,205 → 1,500 KiB，降低 53%</small></a><a href="bench-pose.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><path d="M12 7v6M12 9l-4 3M12 9l4 3M12 13l-3 6.5M12 13l3 6.5"/></svg></span><b>人體姿勢 YOLOv8n-pose</b><small>處理後 1,516 KiB，放得進預算</small></a><a href="bench-seg.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7.5 16.5c0-3 2-5.5 5-5.5s4.5 2.5 4.5 5.5z"/></svg></span><b>影像分割 YOLOv8n-seg</b><small>4,644 → 1,520 KiB，少 67%</small></a><a href="bench-mobilenetv2.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3-8.7 8.7z"/><circle cx="8" cy="8" r="1.4"/></svg></span><b>影像分類 MobileNetV2</b><small>1,197 → 508 KiB，少 58%</small></a><a href="benchmarks.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17M6.5 17V11M11 17V6M15.5 17v-4M20 17V8.5"/></svg></span><b>量測條件</b><small>六個公開模型，數字和怎麼量的</small></a></div>
+          </div>
+          <div class="mp" data-p="apps">
+            <div class="mgroups"><div><p class="mp-h">語音</p><div class="ml"><a href="speech.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/></svg></span><b>語音轉錄</b><small>繁體中文語音辨識與大規模轉寫</small></a><a href="interpretation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z"/></svg></span><b>多國語音即時口譯 BirdHour</b><small>每個人聽自己的語言</small></a><a href="voice-agent.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13v-1a7.5 7.5 0 0 1 15 0v1"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/><path d="M18.5 19c0 1-1.5 1.8-4.5 1.8"/></svg></span><b>語音即時客服</b><small>以語音互動做即時客服</small></a></div></div><div><p class="mp-h">視覺</p><div class="ml"><a href="vision.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="12" rx="2.5"/><circle cx="12" cy="12.5" r="3.3"/><path d="M8.5 6.5l1.2-2h4.6l1.2 2"/></svg></span><b>邊緣視覺</b><small>AI 視覺在設備裡直接運行</small></a></div><p class="mp-h">資安</p><div class="ml"><a href="fracshield.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7.5 3v5.3c0 4.4-3.1 7.6-7.5 8.7-4.4-1.1-7.5-4.3-7.5-8.7V6.5z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><b>碎形盾 FracShield</b><small>加密後拆成碎片，片數不足無法還原</small></a></div><p class="mp-h">長照溝通</p><div class="ml"><a href="eye.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><b>邊緣眼動溝通</b><small>用眼睛表達需求</small></a></div></div></div>
+          </div>
+          <div class="mp" data-p="company">
+            <p class="mp-h">公司</p>
+            <div class="ml"><a href="about.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5V7l7.5-3.5L19.5 7v13.5M3 20.5h18M9 20.5v-5h6v5M8.5 10h1.5M14 10h1.5"/></svg></span><b>關於群悦資通</b><small>從底層出發，讓 AI 真正走進現實</small></a><a href="mailto:william@insightbotics.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span><b>聯絡我們</b><small>william@insightbotics.com</small></a></div>
+          </div>
+        </div>
+        <a class="mcard" href="benchmarks.html"><img src="assets/onebit_logo_white.svg" alt="Onebit"><h3><span class="nv-nb">Onebit：</span><span class="nv-nb">同一顆晶片，</span><span class="nv-nb">跑更大的模型</span></h3><p class="big"><s>3,205</s><i>→</i>1,500<small>KiB</small></p><p><span class="nv-nb">YOLOv8n 640 × 640</span> 執行時的最高記憶體<span class="nv-nb">降低 53%，</span><span class="nv-nb">放進 1,536 KiB 預算。</span></p><p class="sc">比較的是模型的中間工作記憶體；若系統需要完整保留相機影像，需要另外的記憶體。</p><span class="go">看實測數字</span></a>
+      </div>
+    </div>
+
+    <div class="sheet" id="sheet">
+      <details><summary>技術平台</summary><div class="ml"><a href="onebit.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></svg></span><b>Onebit</b><small>讓原尺寸模型，放進記憶體有限的晶片</small></a><a href="compiler.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7.5L3.5 12 8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.5 5.5l-3 13"/></svg></span><b>AI 編譯器</b><small>把模型翻成晶片的指令</small></a><a href="runtime.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20M10.5 8.3v4.4l3.8-2.2z"/></svg></span><b>AI 執行系統</b><small>模型在晶片上執行時的管理</small></a><a href="quantization.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="5" rx="1.2"/><rect x="3.5" y="14" width="7" height="5" rx="1.2"/><path d="M12 10v2.5M7 12.5h0M7 12.5v1.5"/></svg></span><b>模型量化</b><small>把數值換成晶片算得動的格式</small></a></div></details>
+      <details><summary>實測</summary><div class="ml"><a href="bench-yolov8n.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/></svg></span><b>物件偵測 YOLOv8n</b><small>3,205 → 1,500 KiB，降低 53%</small></a><a href="bench-pose.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><path d="M12 7v6M12 9l-4 3M12 9l4 3M12 13l-3 6.5M12 13l3 6.5"/></svg></span><b>人體姿勢 YOLOv8n-pose</b><small>處理後 1,516 KiB，放得進預算</small></a><a href="bench-seg.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7.5 16.5c0-3 2-5.5 5-5.5s4.5 2.5 4.5 5.5z"/></svg></span><b>影像分割 YOLOv8n-seg</b><small>4,644 → 1,520 KiB，少 67%</small></a><a href="bench-mobilenetv2.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3-8.7 8.7z"/><circle cx="8" cy="8" r="1.4"/></svg></span><b>影像分類 MobileNetV2</b><small>1,197 → 508 KiB，少 58%</small></a><a href="benchmarks.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17M6.5 17V11M11 17V6M15.5 17v-4M20 17V8.5"/></svg></span><b>量測條件</b><small>六個公開模型，數字和怎麼量的</small></a></div></details>
+      <details><summary>應用</summary><div class="mgroups"><div><p class="mp-h">語音</p><div class="ml"><a href="speech.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/></svg></span><b>語音轉錄</b><small>繁體中文語音辨識與大規模轉寫</small></a><a href="interpretation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z"/></svg></span><b>多國語音即時口譯 BirdHour</b><small>每個人聽自己的語言</small></a><a href="voice-agent.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13v-1a7.5 7.5 0 0 1 15 0v1"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/><path d="M18.5 19c0 1-1.5 1.8-4.5 1.8"/></svg></span><b>語音即時客服</b><small>以語音互動做即時客服</small></a></div></div><div><p class="mp-h">視覺</p><div class="ml"><a href="vision.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="12" rx="2.5"/><circle cx="12" cy="12.5" r="3.3"/><path d="M8.5 6.5l1.2-2h4.6l1.2 2"/></svg></span><b>邊緣視覺</b><small>AI 視覺在設備裡直接運行</small></a></div><p class="mp-h">資安</p><div class="ml"><a href="fracshield.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7.5 3v5.3c0 4.4-3.1 7.6-7.5 8.7-4.4-1.1-7.5-4.3-7.5-8.7V6.5z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><b>碎形盾 FracShield</b><small>加密後拆成碎片，片數不足無法還原</small></a></div><p class="mp-h">長照溝通</p><div class="ml"><a href="eye.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><b>邊緣眼動溝通</b><small>用眼睛表達需求</small></a></div></div></div></details>
+      <details><summary>公司</summary><div class="ml"><a href="about.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5V7l7.5-3.5L19.5 7v13.5M3 20.5h18M9 20.5v-5h6v5M8.5 10h1.5M14 10h1.5"/></svg></span><b>關於群悦資通</b><small>從底層出發，讓 AI 真正走進現實</small></a><a href="mailto:william@insightbotics.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span><b>聯絡我們</b><small>william@insightbotics.com</small></a></div></details>
+      <a class="mcard" href="benchmarks.html"><img src="assets/onebit_logo_white.svg" alt="Onebit"><h3><span class="nv-nb">Onebit：</span><span class="nv-nb">同一顆晶片，</span><span class="nv-nb">跑更大的模型</span></h3><p class="big"><s>3,205</s><i>→</i>1,500<small>KiB</small></p><p><span class="nv-nb">YOLOv8n 640 × 640</span> 執行時的最高記憶體<span class="nv-nb">降低 53%，</span><span class="nv-nb">放進 1,536 KiB 預算。</span></p><p class="sc">比較的是模型的中間工作記憶體；若系統需要完整保留相機影像，需要另外的記憶體。</p><span class="go">看實測數字</span></a>
+    </div>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<main class="art tc">
+
+<header class="art-head">
+  <div class="tc-in">
+    <p class="kind">技術平台<span lang="en">Quantization</span></p>
+    <h1><span>模型量化：</span><span>把數值換成晶片算得動的格式</span></h1>
+    <p class="lead">量化動的是模型的數值；Onebit 不動模型，重新規劃計算與記憶體。兩者<span class="nb">可以搭配。</span></p>
+    <p class="art-meta"><span><b>群悦資通 Insightbotics</b></span><span><time datetime="2026-12-22">2026-12-22</time></span><span>閱讀時間約 <span class="num">4</span> 分鐘</span></p>
+  </div>
+</header>
+
+<div class="tc-wrap">
+  <aside class="tc-side">
+    <nav class="tc-nav" aria-label="本文目錄">
+      <p class="tc-h">本文目錄</p>
+      <ol>
+        <li><a href="#what">量化是什麼</a></li>
+        <li><a href="#why">為什麼邊緣晶片需要量化</a></li>
+        <li><a href="#error">誤差從哪裡來</a></li>
+        <li><a href="#where">在架構與流程裡的位置</a></li>
+        <li><a href="#onebit">量化和 Onebit 的關係</a></li>
+        <li><a href="#bench">本站實測用的模型</a></li>
+        <li><a href="#more">延伸閱讀</a></li>
+      </ol>
+      <p class="tc-mail">想討論你的模型，寫信到 <a href="mailto:william@insightbotics.com">william@insightbotics.com</a></p>
+    </nav>
+  </aside>
+
+  <div class="tc-main">
+    <div class="art-body">
+      <section id="what">
+        <h2>量化是什麼</h2>
+        <p>訓練好的模型裡有大量的數值：權重，以及每一層算出來的中間資料。訓練時，這些數值通常是帶小數的<span class="nb">浮點數。</span></p>
+        <p>量化就是把這些小數換成 <span class="nb">8 位元</span>整數等較省空間的格式。模型的結構不變，變的是數值<span class="nb">的格式。</span></p>
+      </section>
+
+      <section id="why">
+        <h2>為什麼邊緣晶片需要量化</h2>
+        <p>有兩個原因。第一，整數佔的空間比浮點數小。第二，許多邊緣晶片上的神經網路加速器只算整數。所以對這類晶片來說，量化往往是模型能不能跑的前提，而不只是讓模型變小<span class="nb">的選項。</span></p>
+      </section>
+
+      <section id="error">
+        <h2>誤差從哪裡來</h2>
+        <p>換成整數一定會有誤差：一段範圍內的小數，要用一組比例對應到有限的整數。比例怎麼定，決定誤差<span class="nb">有多大。</span></p>
+        <p>量化工具通常先用少量具代表性的資料，找出每一層數值的範圍，再決定這組比例。量化之後要重新量準確度，必要時再回頭調<span class="nb">整模型。</span></p>
+      </section>
+
+      <section id="where">
+        <h2>在架構與流程裡的位置</h2>
+        <p>在 <a href="architecture.html">AI 的八層架構</a>裡，量化屬於第 3 層「模型壓縮」，和剪枝、蒸餾一樣，都是把模型本身變小的方法，會動<span class="nb">到模型。</span></p>
+        <p>在<a href="pipeline.html">從訓練到晶片的部署流程</a>裡，量化是第 4 步。第 2 到第 4 步依需求搭配：先分析模型與硬體，需要的話再做結構壓縮，然後量化；分析完也可以跳過壓縮，直接從第 2 步到第 <span class="nb">4 步。</span></p>
+        <figure class="art-fig">
+          <figcaption><b>從訓練到晶片的部署流程</b>量化是第 4 步，第 5 到第 8 步是 Onebit 的主力</figcaption>
+          <figure class="fig-proc">
+    <div class="proc r1">
+      <p class="grp ga"><span>客戶完成</span></p>
+      <p class="grp gb"><span>依需求搭配</span></p>
+      <div class="bypass" aria-hidden="true"><span>第 2 步可以直接到第 4 步</span></div>
+      <ol>
+        <li class="st c"><i class="no">1</i><b>模型訓練</b><span lang="en">Model Training</span><p>客戶用自己的資料訓練出模型。</p></li>
+        <li class="st e"><i class="no">2</i><b>模型與硬體分析</b><span lang="en">Model Analysis</span><p>找出記憶體最高點在哪裡、哪些運算晶片不支援。</p></li>
+        <li class="st e"><i class="no">3</i><b>模型結構壓縮</b><span lang="en">Model Compression</span><p>剪掉不重要的部分讓模型變小，通常要重新訓練。</p></li>
+        <li class="st e"><i class="no">4</i><b>數值量化</b><span lang="en">Quantization</span><p>把模型裡的數值換成 8 位元整數，讓晶片算得動。</p></li>
+      </ol>
+    </div>
+
+    <div class="turn" aria-hidden="true"><i></i></div>
+
+    <div class="proc r2">
+      <ol start="5">
+        <li class="st m"><i class="no">5</i><b>計算圖最佳化</b><span lang="en">Graph Optimization</span><p>合併運算，改寫晶片不支援的運算。</p></li>
+        <li class="st m"><i class="no">6</i><b>硬體編譯與記憶體規劃</b><span lang="en">Hardware Compilation</span><p>決定模型在這顆晶片上怎麼算、記憶體怎麼用。</p></li>
+        <li class="st m"><i class="no">7</i><b>執行環境整合</b><span lang="en">Runtime Integration</span><p>接上相機輸入、後處理與裝置上的其他程式。</p></li>
+        <li class="st m"><i class="no">8</i><b>裝置部署與驗證</b><span lang="en">Deployment &amp; Validation</span><p>比對輸出、量測記憶體，確認和原模型一致。</p></li>
+      </ol>
+      <p class="grp gm"><span>第 5 到第 8 步是 Onebit 的主力</span></p>
+    </div>
+  </figure>
+        </figure>
+      </section>
+
+      <section id="onebit">
+        <h2>量化和 Onebit 的關係</h2>
+        <p>量化改變的是模型的數值，所以每做一次都要重新確認準確度。Onebit 接在量化之後的第 5 到第 8 步，模型的結構和權重都不改，只重新規劃計算與<span class="nb">記憶體。</span></p>
+        <p>兩者解決的是不同的問題：量化讓晶片算得動，Onebit 讓它放得進。所以它們可以搭配，先量化，再交給 <span class="nb">Onebit。</span></p>
+        <figure class="fig-trade">
+          <table>
+            <thead>
+              <tr><th scope="col"></th><th scope="col">模型量化</th><th scope="col">Onebit</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">在哪一步</th><td>第 4 步</td><td>第 5 到第 8 步</td></tr>
+              <tr><th scope="row">動到什麼</th><td>模型的數值</td><td>不動模型，規劃計算與記憶體</td></tr>
+              <tr><th scope="row">準確度</th><td>要重新量</td><td>輸出和交進來的模型逐位元相同</td></tr>
+              <tr><th scope="row">解決什麼</th><td>晶片算得動</td><td>模型放得進</td></tr>
+            </tbody>
+          </table>
+        </figure>
+      </section>
+
+      <section id="bench">
+        <h2>本站實測用的模型</h2>
+        <p>本站實測的模型，都是 <span class="nb">8 位元</span>整數量化後的模型，目標是 Arm Ethos-U55 神經網路加速器。<a href="benchmarks.html">實測數字與量測條件</a>裡的「輸出逐位元相同」，比對的對象就是這個量化後<span class="nb">的模型。</span></p>
+      </section>
+
+      <section id="more">
+        <h2>延伸閱讀</h2>
+        <nav class="art-more" aria-label="相關頁面">
+          <a href="onebit.html"><span><b>Onebit AI 編譯器與執行系統</b><span>它解決什麼問題、接在哪裡、你拿回什麼。</span></span></a>
+          <a href="compiler.html"><span><b>AI 編譯器</b><span>為什麼記憶體最高點決定模型放不放得進。</span></span></a>
+          <a href="architecture.html"><span><b>AI 的八層架構</b><span>量化屬於第 3 層「模型壓縮」。</span></span></a>
+        </nav>
+      </section>
+    </div>
+
+    <div class="art-end"><p>想討論你的模型怎麼量化、怎麼放進晶片，寫信到 <a href="mailto:william@insightbotics.com">william@insightbotics.com</a></p></div>
+  </div>
+</div>
+
+<script src="art_toc.js"></script>
+</main>
+
+
+<footer class="nf">
+ <div class="nf-in">
+  <div class="nf-brand">
+   <img src="assets/onebit_logo_white.svg" alt="Onebit">
+   <p>群悦資通 Insightbotics</p>
+   <a href="mailto:william@insightbotics.com">william@insightbotics.com</a>
+  </div>
+  <div class="nf-col"><h4>技術平台</h4><a href="onebit.html">Onebit</a><a href="compiler.html">AI 編譯器</a><a href="runtime.html">AI 執行系統</a><a href="quantization.html">模型量化</a></div>
+  <div class="nf-col"><h4>應用</h4><a href="speech.html">語音轉錄</a><a href="interpretation.html">多國語音即時口譯</a><a href="voice-agent.html">語音即時客服</a><a href="vision.html">邊緣視覺</a><a href="fracshield.html">碎形盾 FracShield</a><a href="eye.html">邊緣眼動溝通</a></div>
+  <div class="nf-col"><h4>實測</h4><a href="bench-yolov8n.html">物件偵測 YOLOv8n</a><a href="bench-pose.html">人體姿勢 YOLOv8n-pose</a><a href="bench-seg.html">影像分割 YOLOv8n-seg</a><a href="bench-mobilenetv2.html">影像分類 MobileNetV2</a><a href="benchmarks.html">量測條件</a></div>
+  <div class="nf-col"><h4>公司</h4><a href="about.html">關於群悦資通</a><a href="https://www.104.com.tw/company/1a2x6bms5y" target="_blank" rel="noopener">104 人力銀行（加入我們）</a><a href="mailto:william@insightbotics.com">聯絡我們</a></div>
+ </div>
+ <div class="nf-bot"><span>© 2026 群悦資通 Insightbotics</span></div>
+</footer>
+
+
+<script src="main.js"></script>
+<script src="rc.js"></script>
+<script src="nav.js"></script>
+</body>
+</html>

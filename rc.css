@@ -1,0 +1,141 @@
+:root{}
+.rc{--bg:#0A1A3F;--bg2:#0F2452;--blue:#2B62F0;--sky:#9DB8FF;--ink:#FFFFFF;--sub:#C4D0EE;--grey:#8FA0C8;--line:rgba(255,255,255,.26);--line2:rgba(255,255,255,.62);--w:1280px;background:var(--bg);color:var(--ink);font-family:"Space Grotesk","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.7}
+.rc-in{max-width:var(--w);margin:0 auto;padding:56px 40px 64px}
+.rc .roles{margin-top:0}
+.rc ol{list-style:none;margin:0;padding:0}
+.rc i,.rc em{font-style:normal}
+.rc dl,.rc dd{margin:0}
+.rc .nb{display:inline-block}
+.rc .rcst b{color:#fff}
+.rchf{--g:30px;display:grid;gap:var(--g)}
+.rchf>*{position:relative}
+.rchf>*+*::before{
+  content:"";position:absolute;top:50%;left:calc(-1*var(--g) + 4px);
+  width:calc(var(--g) - 8px);height:1px;background:var(--line2);
+}
+.rchf>*+*::after{
+  content:"";position:absolute;top:calc(50% - 3.5px);left:-14px;width:8px;height:8px;
+  border-top:1px solid var(--line2);border-right:1px solid var(--line2);transform:rotate(45deg);
+}
+.roles{display:flex;align-items:center;gap:24px;margin-top:30px}
+.roles>p{font-size:15px;color:var(--sub);flex:none}
+.role-btns{display:flex;gap:10px;flex:1;justify-content:flex-end}
+.role-btns input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.role-btns label{
+  cursor:pointer;font-size:15.5px;font-weight:500;line-height:1.3;
+  padding:11px 18px;border:1px solid var(--line2);border-radius:2px;
+  transition:background .2s,border-color .2s;white-space:nowrap;
+}
+.role-btns label:hover{border-color:#fff;background:rgba(255,255,255,.07)}
+.role-btns input:checked+label{background:var(--blue);border-color:var(--blue);font-weight:700}
+.role-btns input:focus-visible+label{outline:2px solid var(--sky);outline-offset:3px}
+
+.chain-wrap{position:relative;margin-top:22px}
+.rcchain{grid-template-columns:repeat(6,1fr)}
+.rcst .rcbox{
+  display:block;height:100%;padding:16px 14px 16px 16px;
+  border:1px solid var(--line2);border-radius:2px;position:relative;
+  transition:background .25s,border-color .25s;
+}
+.rcst b{display:block;font-size:17px;line-height:1.35;white-space:nowrap}
+.rcst .en{display:block;font-size:12.5px;color:var(--sky);margin-top:2px}
+.rcst .d{display:block;font-size:14px;line-height:1.55;color:var(--sub);margin-top:10px;text-wrap:balance}
+.rcst.end .rcbox{border-style:dashed;border-color:var(--line)}
+.rcst.end b{font-weight:500;color:var(--sub)}
+.rcst.end .en{color:var(--grey)}
+.rcst.srv .rcbox{cursor:pointer}
+.rcst.srv .rcbox:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+/* 從四站往下接到 Onebit 的細線 */
+.rcst.srv .rcbox::after{
+  content:"";position:absolute;left:50%;top:calc(100% + 1px);width:1px;height:24px;
+  background:var(--line2);transform:translateX(-50%);
+}
+.rail{position:relative;height:1px;margin-top:24px;left:calc(25% - var(--g)/4);width:calc(50% + var(--g)/2);--g:30px}
+.rail-line{position:absolute;left:0;right:0;top:0;height:1px;background:var(--line2)}
+.rail-on{position:absolute;top:-1px;height:3px;background:var(--sky);left:33.333%;right:50%;transition:left .25s,right .25s}
+.ob-node{
+  position:relative;width:max-content;margin:16px auto 0;
+  display:flex;align-items:center;gap:14px;
+  background:#fff;color:var(--bg);padding:9px 18px;border-radius:2px;
+  font-size:14.5px;font-weight:700;
+}
+.ob-node img{height:19px;width:auto}
+.ob-node::before,.ob-node::after{
+  content:"";position:absolute;left:50%;width:3px;margin-left:-1.5px;background:var(--sky);
+}
+.ob-node::before{bottom:100%;height:16px}
+.ob-node::after{top:100%;height:18px}
+
+/* 選到的那一站亮成藍色 */
+.rc:has(#r-chip:checked) .rcst-chip .rcbox,
+.rc:has(#r-module:checked) .rcst-module .rcbox,
+.rc:has(#r-device:checked) .rcst-device .rcbox,
+.rc:has(#r-brand:checked) .rcst-brand .rcbox{background:var(--blue);border-color:var(--blue)}
+.rc:has(#r-chip:checked) .rcst-chip :is(.en,.d),
+.rc:has(#r-module:checked) .rcst-module :is(.en,.d),
+.rc:has(#r-device:checked) .rcst-device :is(.en,.d),
+.rc:has(#r-brand:checked) .rcst-brand :is(.en,.d){color:#fff}
+.rc:has(#r-chip:checked) .rcst-chip .rcbox::after,
+.rc:has(#r-module:checked) .rcst-module .rcbox::after,
+.rc:has(#r-device:checked) .rcst-device .rcbox::after,
+.rc:has(#r-brand:checked) .rcst-brand .rcbox::after{width:3px;background:var(--sky)}
+.rc:has(#r-chip:checked) .rail-on{left:0;right:50%}
+.rc:has(#r-module:checked) .rail-on{left:33.333%;right:50%}
+.rc:has(#r-device:checked) .rail-on{left:50%;right:33.333%}
+.rc:has(#r-brand:checked) .rail-on{left:50%;right:0}
+
+/* 角色的三行 */
+.rcps{display:grid;margin-top:18px}
+.rcp{
+  grid-area:1/1;display:grid;grid-template-rows:auto 1fr auto;
+  border:1px solid var(--sky);border-radius:2px;background:var(--bg2);
+  visibility:hidden;opacity:0;transition:opacity .25s;
+}
+.rc:has(#r-chip:checked) .p-chip,
+.rc:has(#r-module:checked) .p-module,
+.rc:has(#r-device:checked) .p-device,
+.rc:has(#r-brand:checked) .p-brand{visibility:visible;opacity:1}
+.rcp>div{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:13px 26px;align-items:baseline}
+.rcp>div+div{border-top:1px solid var(--line)}
+.rcp dt{font-size:14.5px;color:var(--sky);font-weight:500}
+.rcp dd{font-size:16.5px;line-height:1.65}
+.rcp .gain{background:var(--blue);border-top-color:var(--blue)}
+.rcp .gain dt{color:#fff}
+.rcp .gain dd{font-size:20px;font-weight:700}
+
+@media (max-width:1180px){
+  .roles{flex-direction:column;align-items:flex-start;gap:12px}
+  .role-btns{justify-content:flex-start;flex-wrap:wrap}
+  .rcst b{white-space:normal;font-size:16px}
+}
+@media (max-width:760px){
+  .rc-in{padding:40px 20px 48px}
+  .roles{margin-top:22px}
+  .role-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .role-btns label{white-space:normal;text-align:center;padding:10px 8px;font-size:14.5px;display:flex;align-items:center;justify-content:center;text-wrap:balance}
+  .rchf{--g:26px;grid-template-columns:1fr !important}
+  .rchf>*+*::before{top:calc(-1*var(--g) + 4px);left:50%;width:1px;height:calc(var(--g) - 8px)}
+  .rchf>*+*::after{top:-14px;left:calc(50% - 4px);transform:rotate(135deg)}
+  .rcst .rcbox{padding:11px 14px 12px}
+  .rcst b{display:inline;font-size:16.5px}
+  .rcst .en{display:inline;margin-left:8px}
+  .rcst .d{margin-top:3px;font-size:14px;text-wrap:pretty}
+  .rcst.srv .rcbox::after,.rail{display:none}
+  .ob-node{margin-top:26px}
+  .ob-node::before{height:26px}
+  .rcp>div{grid-template-columns:1fr;gap:2px;padding:12px 16px}
+  .rcp dd{font-size:15.5px}
+  .rcp .gain dd{font-size:18px}
+}
+/* 淺色版：配合首頁的白底與細線（2026-12-22 使用者要求） */
+.rc{--bg:#FFFFFF;--bg2:#F5F7FB;--sky:#2B62F0;--ink:#0B0E13;--sub:#5B6573;--grey:#8A93A0;--line:#E3E7ED;--line2:#C8CFD9;background:#fff;color:#1B222C;border-top:1px solid #E3E7ED;font-family:inherit}
+.rc .rcst b{color:#0B0E13}
+.rc .role-btns label:hover{border-color:#2B62F0;background:#EAF0FE}
+.rc .role-btns input:checked+label{color:#fff}
+.rc .rcst.srv .rcbox:hover{border-color:#2B62F0;background:#EAF0FE}
+.rc .rcst.end b{color:#5B6573}
+.rc .ob-node{background:#fff;color:#0B0E13;border:1px solid #0B0E13}
+.rc:has(#r-chip:checked) .rcst-chip b,.rc:has(#r-module:checked) .rcst-module b,.rc:has(#r-device:checked) .rcst-device b,.rc:has(#r-brand:checked) .rcst-brand b{color:#fff}
+.rc .rcp{border-color:#C8CFD9;background:#F5F7FB}
+.rc .rcp dd{color:#1B222C}
+.rc .rcp .gain dt,.rc .rcp .gain dd{color:#fff}

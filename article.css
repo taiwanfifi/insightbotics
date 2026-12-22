@@ -1,0 +1,111 @@
+/* 內頁文章版型：沿用 style.css 的變數、字型、細線、直角，不加陰影 */
+.art{--col:720px;--wide:1080px}
+
+/* 文章頭：分類小字（沿用 .kind）→ 大標（沿用 h1）→ 一行導言（沿用 .lead） */
+.art-head,.art-body,.art-end{max-width:calc(var(--col) + 2*var(--pad));margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.art-head{padding-top:72px;padding-bottom:40px}
+.art-head h1{margin-top:14px}
+.art-head .lead{font-size:19px;line-height:1.7;margin-top:18px;color:var(--text)}
+.art-head::after{content:"";display:block;height:1px;background:var(--ink);margin-top:36px}
+.art-head + .sec,.art-head + .hero{border-top:0}
+.art-head + .sec{padding-top:24px}
+.art-head + .rc{margin-top:8px}
+
+/* 圖：比閱讀欄寬一些 */
+.art-fig{max-width:calc(var(--wide) + 2*var(--pad));margin:8px auto 40px;padding:0 var(--pad)}
+.art-body + .art-fig{margin-top:44px}
+.art-fig > figcaption{padding-bottom:12px;border-bottom:1px solid var(--ink);margin-bottom:22px}
+.art-fig.img img{width:100%;height:auto;border:1px solid var(--hair)}
+.art-fig.img figcaption{border-bottom:0;padding:12px 0 0;margin:0}
+.art-fig.narrow{max-width:calc(var(--col) + 2*var(--pad))}
+.art-fig .ab-flow.n4{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr)}
+.art-fig .same{margin-top:0}
+
+/* 閱讀欄 */
+.art-body{padding-bottom:8px}
+.art-body h2{font-size:27px;line-height:1.42;font-weight:900;color:var(--ink);margin-top:60px;text-wrap:balance}
+.art-body h3{font-size:18.5px;line-height:1.5;font-weight:700;color:var(--ink);margin-top:34px;text-wrap:balance}
+.art-body h3 span[lang="en"]{font-size:14px;font-weight:500;color:var(--mute);margin-left:10px}
+.art-body p{font-size:17px;line-height:1.9;margin-top:18px}
+.art-body h2 + p,.art-body h3 + p{margin-top:12px}
+.art-body p a,.art-body li a,.art-body dd a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.art-body p a:hover,.art-body li a:hover,.art-body dd a:hover{color:var(--blue-d)}
+.art-body .note{font-size:14.5px;line-height:1.75;color:var(--mute)}
+.art-body b{color:var(--ink)}
+
+/* 無序清單：小方塊 */
+.art-body .dots{margin-top:16px}
+.art-body .dots li{position:relative;padding-left:22px;font-size:17px;line-height:1.85;margin-top:10px}
+.art-body .dots li::before{content:"";position:absolute;left:2px;top:.74em;width:6px;height:6px;background:var(--blue)}
+
+/* 有順序的東西：編號列 */
+.art-body .steps{margin-top:22px;border-top:1px solid var(--ink)}
+.art-body .steps > li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:8px;padding:20px 0 22px;border-bottom:1px solid var(--line)}
+.art-body .steps > li > i{font-family:"Inter Tight",sans-serif;font-size:15px;font-weight:700;line-height:1.75;color:var(--mute)}
+.art-body .steps > li.m > i{color:var(--blue)}
+.art-body .steps h3{margin-top:0;font-size:18px}
+.art-body .steps .by{display:block;font-size:13.5px;color:var(--mute);margin-top:2px}
+.art-body .steps .by b{color:var(--ink);font-weight:700}
+.art-body .steps li.m .by b{color:var(--blue)}
+.art-body .steps p{font-size:16px;line-height:1.85;margin-top:8px}
+
+/* 沿用首頁的元件放進閱讀欄時的間距 */
+.art-body .facts{margin-top:24px}
+.art-body .cond{margin-top:28px}
+.art-body .cond h3{margin-top:0}
+.art-body .fig-trade{margin-top:28px}
+.art-body .fig-trade table{margin-top:10px}
+
+/* 連到其他頁 */
+.art-more{margin-top:20px;border-top:1px solid var(--ink)}
+.art-more a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text)}
+.art-more a b{display:block;font-size:17px;line-height:1.5;color:var(--ink)}
+.art-more a > span{display:block}
+.art-more a span span{display:block;font-size:14.5px;line-height:1.65;color:var(--mute);margin-top:2px;text-wrap:balance}
+.art-more a::after{content:"→";font-family:"Inter Tight",sans-serif;font-size:18px;color:var(--blue)}
+.art-more a[target="_blank"]::after{content:"↗"}
+.art-more a:hover b{color:var(--blue)}
+
+/* 外部連結按鈕（沿用 .btn） */
+.art-cta{margin-top:30px;padding:24px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.art-cta .btn{gap:10px}
+.art-cta .btn .ext{font-family:"Inter Tight",sans-serif;font-weight:500}
+.art-cta p{margin:0;font-size:14.5px;line-height:1.65;color:var(--mute);flex:1 1 220px}
+.art-head .art-cta{margin-top:28px}
+
+/* 文末聯絡 */
+.art-end{padding-top:0;padding-bottom:88px}
+.art-end p{margin-top:64px;padding-top:22px;border-top:1px solid var(--ink);font-size:16px;line-height:1.8;color:var(--text)}
+.art-end a{color:var(--blue);font-family:"Inter Tight",sans-serif;font-weight:600;text-decoration:none}
+.art-end a:hover{text-decoration:underline;text-underline-offset:4px}
+
+@media (max-width:999px){
+  .art-head{padding-top:40px;padding-bottom:28px}
+  .art-head .lead{font-size:16.5px}
+  .art-head::after{margin-top:26px}
+  .art-fig{margin-bottom:32px}
+  .art-fig .ab-flow.n4{grid-template-columns:minmax(0,1fr)}
+  .art-body h2{font-size:22.5px;margin-top:46px}
+  .art-body h3{font-size:17.5px}
+  .art-body p,.art-body .dots li{font-size:16px;line-height:1.85}
+  .art-body .steps > li{grid-template-columns:32px minmax(0,1fr)}
+  .art-body .steps p{font-size:15.5px}
+  .art-end{padding-bottom:64px}
+  .art-end p{margin-top:48px;font-size:15.5px}
+  .art-cta .btn{width:100%}
+}
+
+/* 句尾不拆行的小段；.lead span 在 style.css 是區塊，這裡改回行內 */
+.art .lead .nb{display:inline-block}
+.art-body > h2:first-child{margin-top:44px}
+.art-head + .art-body > h2:first-child{margin-top:8px}
+.art-fig > figcaption + .scale{margin-top:0;border-top:0;padding-top:4px}
+.art-head .lead{text-wrap:pretty}
+.art-fig + .art-body > h2:first-child,.sec + .art-body > h2:first-child,.hero + .art-body > h2:first-child,.rc + .art-body > h2:first-child{margin-top:64px}
+.art-head .art-cta{margin-top:26px;padding:0;border:0}
+.art-body .cond > dl:first-child{margin-top:-4px}
+.art-fig .same{border-top:0;padding-top:0}
+
+.logo-wall{list-style:none;margin:20px 0 8px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px 32px;align-items:center}
+.logo-wall img{width:100%;height:54px;object-fit:contain;filter:grayscale(1);opacity:.75}
+@media (max-width:760px){.logo-wall{grid-template-columns:repeat(2,1fr)}}

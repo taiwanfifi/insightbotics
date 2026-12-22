@@ -1,0 +1,155 @@
+/* 產品頁三版與實測頁共用：沿用 style.css 變數、細線、直角；不加陰影、漸層、圓角 */
+.pp{--w:1080px}
+.pp-wrap{max-width:calc(var(--w) + 2*var(--pad));margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+
+/* 頁首 */
+.pp-head{padding-top:72px;padding-bottom:48px}
+.pp-head h1{margin-top:14px;text-wrap:balance}
+.pp-head h1 span{display:inline}
+.pp-head .def{font-size:20px;line-height:1.65;font-weight:700;color:var(--ink);margin-top:20px;max-width:40em;text-wrap:balance}
+.pp-head .lead{font-size:17px;line-height:1.85;margin-top:12px;max-width:44em;text-wrap:pretty}
+.pp-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.pp-acts .btn.ghost{color:var(--ink)}
+
+/* 區段 */
+.pp-sec{padding-top:64px;padding-bottom:8px}
+.pp-sec > h2,.pp-h{font-size:30px;line-height:1.38;font-weight:900;color:var(--ink);text-wrap:balance}
+.pp-sec > .sub{font-size:16.5px;line-height:1.8;margin-top:10px;max-width:46em;color:var(--text);text-wrap:pretty}
+.pp-sec > .note,.pp-note{font-size:13.5px;line-height:1.7;color:var(--mute);margin-top:14px;max-width:60em;text-wrap:pretty}
+.pp-note a,.pp-sec .note a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.pp-rule{border-top:1px solid var(--ink);margin-top:24px}
+
+/* 卡片網格：細線分隔，直角 */
+.pp-cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:24px}
+.pp-card{display:flex;flex-direction:column;background:#fff;padding:22px 22px 24px;text-decoration:none;color:var(--text)}
+.pp-card .k{font-size:13px;font-weight:700;color:var(--blue);line-height:1.5}
+.pp-card .k span[lang]{font-weight:500;color:var(--mute);margin-left:8px;font-family:"Inter Tight",sans-serif}
+.pp-card h3{font-size:18px;line-height:1.5;font-weight:700;color:var(--ink);margin-top:6px;text-wrap:balance}
+.pp-card p{font-size:15px;line-height:1.75;margin-top:8px;text-wrap:pretty}
+.pp-card .go{margin-top:auto;padding-top:14px;font-size:14px;font-weight:700;color:var(--blue)}
+.pp-card .go::after{content:" →";font-family:"Inter Tight",sans-serif}
+a.pp-card:hover h3{color:var(--blue)}
+.pp-card.on{background:var(--blue-l)}
+
+/* 數字卡 */
+.pp-num .k{font-family:"Inter Tight","Noto Sans TC",sans-serif;font-size:17px;color:var(--ink)}
+.pp-num .hw{font-size:13px;color:var(--mute);line-height:1.55;margin-top:2px}
+.pp-num .big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:18px;font-family:"Inter Tight",sans-serif;font-variant-numeric:tabular-nums;line-height:1.1}
+.pp-num .big s{font-size:24px;font-weight:600;color:var(--before);text-decoration-thickness:2px}
+.pp-num .big i{font-size:20px;color:var(--mute)}
+.pp-num .big b{font-size:40px;font-weight:700;color:var(--blue)}
+.pp-num .big small{font-size:15px;font-weight:600;color:var(--mute)}
+.pp-num .big .only{font-family:"Noto Sans TC",sans-serif;font-size:13px;font-weight:500;color:var(--mute);flex-basis:100%}
+.pp-num .res{font-size:16px;font-weight:700;color:var(--ink);margin-top:12px}
+.pp-num .res + p{margin-top:4px;font-size:14px;color:var(--text)}
+
+/* 關鍵字 */
+.pp-stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pp-stack li{border:1px solid var(--line);padding:5px 12px;font-size:14px;line-height:1.5;color:var(--ink);white-space:nowrap}
+.pp-stack li[lang="en"],.pp-stack li .en{font-family:"Inter Tight",sans-serif;font-weight:500}
+
+/* 舊做法 vs 新做法 */
+.pp-vs{width:100%;border-collapse:collapse;margin-top:24px;border-top:1px solid var(--ink);font-size:15.5px}
+.pp-vs th,.pp-vs td{padding:14px 14px 14px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.65}
+.pp-vs thead th{font-size:13.5px;font-weight:700;color:var(--mute);padding-top:10px;padding-bottom:10px}
+.pp-vs thead th.new{color:var(--blue-d)}
+.pp-vs tbody th{width:18%;font-weight:700;color:var(--ink)}
+.pp-vs td.old{width:38%;color:var(--mute)}
+.pp-vs td.new,.pp-vs thead th.new{background:var(--blue-l);padding-left:14px}
+.pp-vs td.new{color:var(--ink)}
+.pp-vs td b{font-family:"Inter Tight",sans-serif;font-variant-numeric:tabular-nums}
+.pp-vs td.new b{color:var(--blue-d)}
+
+/* FAQ */
+.pp-faq{margin-top:22px;border-top:1px solid var(--ink)}
+.pp-faq details{border-bottom:1px solid var(--line)}
+.pp-faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 20px;gap:16px;align-items:baseline;padding:18px 0;font-size:17px;line-height:1.55;font-weight:700;color:var(--ink);text-wrap:balance}
+.pp-faq summary::-webkit-details-marker{display:none}
+.pp-faq summary::after{content:"+";font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:500;line-height:1;color:var(--blue);text-align:right}
+.pp-faq details[open] summary::after{content:"−"}
+.pp-faq summary:hover{color:var(--blue)}
+.pp-faq details > p{font-size:16px;line-height:1.85;padding:0 36px 20px 0;margin-top:-4px;text-wrap:pretty}
+.pp-faq details > p + p{margin-top:8px}
+
+/* 三個重點 */
+.pp-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:36px;border-top:1px solid var(--ink)}
+.pp-three li{padding-top:16px}
+.pp-three b{display:block;font-size:19px;line-height:1.45;color:var(--ink)}
+.pp-three span{display:block;font-size:15px;line-height:1.75;margin-top:6px;text-wrap:pretty}
+
+/* 一屏摘要 */
+.pp-top{padding-top:44px;padding-bottom:0}
+.pp-top h1{font-size:38px;margin-top:10px;text-wrap:balance}
+.pp-top .lead{font-size:16.5px;margin-top:10px;max-width:50em;text-wrap:pretty}
+.pp-top .pp-cards{margin-top:24px}
+.pp-sum{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 48px;margin-top:28px;align-items:start}
+.pp-sum dl{border-top:1px solid var(--ink)}
+.pp-sum dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.pp-sum dt{font-size:14px;font-weight:700;color:var(--ink);line-height:1.65}
+.pp-sum dd{font-size:15px;line-height:1.65;text-wrap:pretty}
+.pp-jump{border-top:1px solid var(--ink)}
+.pp-jump p{font-size:13px;color:var(--mute);padding-top:10px}
+.pp-jump a{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink);text-decoration:none}
+.pp-jump a::after{content:"↓";font-family:"Inter Tight",sans-serif;color:var(--blue)}
+.pp-jump a:hover{color:var(--blue)}
+.pp-jump a.btn{display:flex;justify-content:center;margin-top:18px;width:100%;padding:0 24px;color:#fff;border-bottom:1.5px solid var(--blue)}
+.pp-jump a.btn::after{content:none}
+.pp-jump a.btn:hover{color:#fff}
+.pp-detail{margin-top:64px;border-top:1px solid var(--hair)}
+
+/* 聯絡 */
+.pp-cta{margin-top:72px;margin-bottom:88px}
+.pp-cta-in{border-top:1px solid var(--ink);padding-top:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end}
+.pp-cta h2{font-size:26px;line-height:1.45;font-weight:900;color:var(--ink);text-wrap:balance}
+.pp-cta p{font-size:16px;line-height:1.8;margin-top:8px;text-wrap:pretty}
+.pp-cta .mail{font-family:"Inter Tight",sans-serif;font-weight:600;color:var(--blue);text-decoration:none}
+
+/* 實測頁：模型切換列 */
+.bn-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-top:28px}
+.bn-tabs a{padding:12px 14px 12px 0;text-decoration:none;color:var(--text);font-size:14px;line-height:1.45}
+.bn-tabs a b{display:block;font-family:"Inter Tight","Noto Sans TC",sans-serif;font-size:15.5px;color:var(--ink)}
+.bn-tabs a:hover b{color:var(--blue)}
+.bn-tabs a[aria-current="page"]{border-bottom:3px solid var(--blue);margin-bottom:-1px}
+.bn-tabs a[aria-current="page"] b{color:var(--blue)}
+.bn-fig{margin-top:8px}
+.bn-fig .mgrid{margin-top:14px}
+.bn-512{margin-top:22px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);font-size:16.5px;line-height:1.8;color:var(--ink);font-weight:700;text-wrap:pretty}
+
+.pp .art-body .fignote{font-size:14px;line-height:1.75;color:var(--mute);margin-top:14px}
+.pp .art-body .fig-trade .fignote{margin-top:12px}
+
+@media (max-width:999px){
+  .pp-head{padding-top:40px;padding-bottom:32px}
+  .pp-head .def{font-size:17.5px}
+  .pp-head .lead{font-size:16px}
+  .pp-sec{padding-top:48px}
+  .pp-sec > h2,.pp-h{font-size:23px}
+  .pp-cards{grid-template-columns:minmax(0,1fr)}
+  .pp-card{padding:18px 18px 20px}
+  .pp-num .big b{font-size:34px}
+  .pp-three{grid-template-columns:minmax(0,1fr);border-top:0}
+  .pp-three li{border-top:1px solid var(--ink);padding:14px 0 18px}
+  .pp-vs{font-size:14.5px}
+  .pp-vs thead{display:none}
+  .pp-vs tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+  .pp-vs tbody th{grid-column:1/-1;width:auto;border-bottom:0;padding:12px 0 4px}
+  .pp-vs td{border-bottom:0;padding:6px 10px 12px 0}
+  .pp-vs td.old,.pp-vs td.new{width:auto}
+  .pp-vs td.new{padding-left:10px}
+  .pp-vs td::before{display:block;font-size:12px;font-weight:700;color:var(--mute)}
+  .pp-vs td.old::before{content:attr(data-h)}
+  .pp-vs td.new::before{content:attr(data-h);color:var(--blue-d)}
+  .pp-faq summary{font-size:16px}
+  .pp-faq details > p{font-size:15.5px;padding-right:0}
+  .pp-top{padding-top:32px}
+  .pp-top h1{font-size:28px}
+  .pp-sum{grid-template-columns:minmax(0,1fr);gap:28px}
+  .pp-sum dl div{grid-template-columns:minmax(0,1fr);gap:2px}
+  .pp-cta{margin-top:56px;margin-bottom:64px}
+  .pp-cta-in{grid-template-columns:minmax(0,1fr)}
+  .pp-cta .btn{width:100%}
+  .pp-cta h2{font-size:21px}
+  .bn-tabs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .bn-tabs a{border-bottom:1px solid var(--hair);padding-right:10px}
+  .bn-512{font-size:15.5px}
+}

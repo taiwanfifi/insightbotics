@@ -1,0 +1,158 @@
+/* 碎形盾產品頁 fracshield_f1／f2／f3 專用。沿用 style.css 的變數：白底、細線、直角、品牌藍，不加陰影、漸層、圓角 */
+.fs{--wide:1080px}
+.fs-w{max-width:calc(var(--wide) + 2*var(--pad));margin:0 auto;padding:0 var(--pad)}
+.fs-head{padding-top:72px;padding-bottom:0}
+.fs-head h1{margin-top:14px}
+.fs-head .lead{font-size:19px;line-height:1.7;margin-top:18px;color:var(--text);max-width:760px;text-wrap:pretty}
+.fs-head .lead .nb{display:inline-block}
+.fs-head .art-cta{margin-top:26px;padding:0;border:0}
+
+/* 段落 */
+.fs-sec{padding-top:64px}
+.fs-sec > h2,.fs-h2{font-size:27px;line-height:1.42;font-weight:900;color:var(--ink);text-wrap:balance}
+.fs-sec > h2 small{display:block;font-size:14px;font-weight:700;color:var(--blue);margin-bottom:6px}
+.fs-sec > .sub{font-size:16.5px;line-height:1.85;margin-top:12px;max-width:760px}
+.fs-sec > .sub + .sub{margin-top:12px}
+.fs-rule{height:1px;background:var(--ink);margin-top:36px}
+.fs-note{font-size:14px;line-height:1.75;color:var(--mute);margin-top:14px}
+.fs b{color:var(--ink)}
+
+/* 原理圖（HTML 畫） */
+.fs-flow{margin-top:26px;border:1px solid var(--hair);padding:28px 28px 24px}
+.fs-row{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.25fr) 40px minmax(0,1fr);align-items:stretch}
+.fs-box{border:1px solid var(--line);background:#fff;padding:16px 18px 18px}
+.fs-box b{display:block;font-size:18px;line-height:1.4;color:var(--ink)}
+.fs-box span{display:block;font-size:14px;line-height:1.65;color:var(--mute);margin-top:6px}
+.fs-box span span{display:inline-block;margin-top:0;color:inherit}
+.fs-box.core{border:1.5px solid var(--blue);background:var(--blue-l)}
+.fs-box.core b{color:var(--blue-d)}
+.fs-box.core span{color:var(--text)}
+.fs-arr{display:flex;align-items:center;justify-content:center;font-family:"Inter Tight",sans-serif;font-size:22px;color:var(--ink)}
+.fs-arr::before{content:"→"}
+.fs-key{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.25fr) 40px minmax(0,1fr);margin-top:0}
+.fs-key > div{grid-column:3;position:relative;margin-top:26px;border:1px dashed var(--ink);padding:10px 14px;font-size:14px;line-height:1.6;text-align:center}
+.fs-key > div::before{content:"↑";position:absolute;left:50%;top:-25px;transform:translateX(-50%);font-family:"Inter Tight",sans-serif;font-size:18px;line-height:1}
+.fs-key > div b{display:block;font-size:15px}
+.fs-pieces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.fs-pieces li{background:var(--blue);color:#fff;text-align:center;font-weight:700;font-size:15px;line-height:1;padding:13px 4px}
+.fs-pieces li.off{background:#fff;color:var(--mute);border:1px dashed var(--line)}
+.fs-flow .fs-cap{margin-top:14px;font-size:14.5px;line-height:1.7;color:var(--text)}
+.fs-flow .fs-cap b{color:var(--ink)}
+
+/* 規格表（共契欄位） */
+.fs-spec{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:22px;border-top:1px solid var(--ink)}
+.fs-spec th,.fs-spec td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.fs-spec col.l{width:220px}
+.fs-spec th{padding:16px 24px 16px 0;font-size:15px;line-height:1.7;font-weight:700;color:var(--ink)}
+.fs-spec th small{display:block;font-size:12.5px;font-weight:500;color:var(--mute)}
+.fs-spec td{padding:16px 0;font-size:15.5px;line-height:1.8}
+.fs-spec td p + p{margin-top:8px}
+.fs-spec td .k{font-weight:700;color:var(--ink)}
+.fs-grp{margin-top:30px;font-size:13.5px;line-height:1.5;font-weight:700;color:var(--blue)}
+.fs-grp + .fs-spec{margin-top:8px}
+.fs-num{counter-reset:n}
+.fs-num > li{counter-increment:n;position:relative;padding-left:28px}
+.fs-num > li + li{margin-top:8px}
+.fs-num > li::before{content:counter(n) ".";position:absolute;left:0;top:0;font-family:"Inter Tight",sans-serif;font-weight:700;color:var(--blue)}
+.fs-dash > li{position:relative;padding-left:18px}
+.fs-dash > li + li{margin-top:4px}
+.fs-dash > li::before{content:"";position:absolute;left:2px;top:.8em;width:6px;height:6px;background:var(--blue)}
+
+/* 摘要欄（品名下方的欄位格） */
+.fs-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:22px;border-top:1px solid var(--ink)}
+.fs-meta > div{padding:14px 18px 14px 0;border-bottom:1px solid var(--line)}
+.fs-meta dt{font-size:13px;font-weight:500;color:var(--mute);line-height:1.5}
+.fs-meta dd{font-size:15.5px;font-weight:700;color:var(--ink);line-height:1.6;margin-top:2px}
+
+/* 能力格 */
+.fs-caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:36px;margin-top:22px;border-top:1px solid var(--ink)}
+.fs-caps.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fs-caps > div{padding:20px 0 22px;border-bottom:1px solid var(--line)}
+.fs-caps h3{font-size:17.5px;line-height:1.5;font-weight:700;color:var(--ink);text-wrap:balance}
+.fs-caps h3 i{display:block;font-family:"Inter Tight",sans-serif;font-size:13px;font-weight:700;color:var(--blue);margin-bottom:4px}
+.fs-caps p{font-size:15px;line-height:1.8;margin-top:6px}
+
+/* 問題、情境 */
+.fs-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:36px;margin-top:22px;border-top:1px solid var(--ink)}
+.fs-cases > div{padding:20px 0 22px;border-bottom:1px solid var(--line)}
+.fs-cases .who{font-size:13.5px;font-weight:700;color:var(--blue)}
+.fs-cases h3{font-size:18px;line-height:1.5;font-weight:700;color:var(--ink);margin-top:6px;text-wrap:balance}
+.fs-cases p{font-size:15px;line-height:1.8;margin-top:8px}
+
+/* 新舊對照 */
+.fs-vs{width:100%;border-collapse:collapse;margin-top:22px;border-top:1px solid var(--ink);font-size:15px}
+.fs-vs th,.fs-vs td{text-align:left;vertical-align:top;padding:14px 20px 14px 0;border-bottom:1px solid var(--line);line-height:1.7}
+.fs-vs thead th{font-size:13px;font-weight:500;color:var(--mute);padding-top:10px;padding-bottom:10px}
+.fs-vs tbody th{font-weight:700;color:var(--ink);width:150px}
+.fs-vs td.us{color:var(--ink);font-weight:500}
+.fs-vs thead th.us{color:var(--blue);font-weight:700}
+
+/* 步驟（f3 故事） */
+.fs-story{margin-top:22px;border-top:1px solid var(--ink)}
+.fs-story > li{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:8px;padding:20px 0 22px;border-bottom:1px solid var(--line)}
+.fs-story > li > i{font-family:"Inter Tight",sans-serif;font-size:15px;font-weight:700;line-height:1.7;color:var(--blue)}
+.fs-story h3{font-size:18px;line-height:1.55;font-weight:700;color:var(--ink);text-wrap:balance}
+.fs-story p{font-size:15.5px;line-height:1.85;margin-top:6px}
+
+/* 指令範例 */
+.fs-code{margin-top:14px;padding:14px 16px;background:var(--pale);border-left:2px solid var(--blue);font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:13.5px;line-height:1.75;color:var(--ink);overflow-x:auto;white-space:pre}
+
+/* 常見問題 */
+.fs-faq{margin-top:22px;border-top:1px solid var(--ink)}
+.fs-faq details{border-bottom:1px solid var(--line)}
+.fs-faq summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 24px;align-items:baseline;padding:18px 0;font-size:17.5px;line-height:1.5;font-weight:700;color:var(--ink)}
+.fs-faq summary::-webkit-details-marker{display:none}
+.fs-faq summary::after{content:"+";font-family:"Inter Tight",sans-serif;font-size:22px;font-weight:500;color:var(--blue);text-align:right}
+.fs-faq details[open] summary::after{content:"−"}
+.fs-faq .a{padding:0 0 20px;max-width:780px}
+.fs-faq .a p{font-size:15.5px;line-height:1.85}
+.fs-faq .a p + p,.fs-faq .a ul{margin-top:8px}
+.fs-faq .a li{font-size:15.5px;line-height:1.8}
+
+/* 採購與授權 */
+.fs-buy{margin-top:22px;border-top:1px solid var(--ink)}
+.fs-buy > div{display:grid;grid-template-columns:196px minmax(0,1fr);column-gap:24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.fs-buy dt{font-size:15px;font-weight:700;color:var(--ink);line-height:1.7}
+.fs-buy dd{font-size:15.5px;line-height:1.8}
+
+.fs-end{padding-top:0;padding-bottom:88px}
+.fs-end p{margin-top:64px;padding-top:22px;border-top:1px solid var(--ink);font-size:16px;line-height:1.8}
+.fs-end a{color:var(--blue);font-family:"Inter Tight",sans-serif;font-weight:600;text-decoration:none}
+.fs-end a:hover{text-decoration:underline;text-underline-offset:4px}
+.fs a.in{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+@media (max-width:999px){
+  .fs-head{padding-top:40px}
+  .fs-head .lead{font-size:16.5px}
+  .fs-sec{padding-top:48px}
+  .fs-sec > h2,.fs-h2{font-size:22.5px}
+  .fs-sec > .sub{font-size:15.5px}
+  .fs-flow{padding:18px 16px 16px}
+  .fs-row{grid-template-columns:minmax(0,1fr)}
+  .fs-arr{height:30px}
+  .fs-arr::before{content:"↓"}
+  .fs-key{grid-template-columns:minmax(0,1fr)}
+  .fs-key > div{grid-column:1;margin-top:14px}
+  .fs-key > div::before{display:none}
+  .fs-pieces{gap:6px;margin-top:18px}
+  .fs-pieces li{font-size:13px;padding:11px 2px}
+  .fs-spec,.fs-spec tbody,.fs-spec tr{display:block;width:100%}
+  .fs-spec colgroup{display:none}
+  .fs-spec th,.fs-spec td{display:block;width:auto}
+  .fs-spec th{padding:14px 0 0;border-bottom:0}
+  .fs-spec td{padding:4px 0 14px;font-size:15px}
+  .fs-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fs-caps,.fs-caps.c2,.fs-cases{grid-template-columns:minmax(0,1fr)}
+  .fs-vs thead{display:none}
+  .fs-vs,.fs-vs tbody,.fs-vs tr,.fs-vs th,.fs-vs td{display:block;width:auto}
+  .fs-vs tr{padding:12px 0;border-bottom:1px solid var(--line)}
+  .fs-vs tbody th,.fs-vs td{border:0;padding:2px 0}
+  .fs-vs td::before{content:attr(data-l) "：";color:var(--mute);font-weight:500}
+  .fs-vs td.us::before{color:var(--blue);font-weight:700}
+  .fs-code{white-space:pre-wrap;word-break:break-all}
+  .fs-story > li{grid-template-columns:40px minmax(0,1fr)}
+  .fs-buy > div{grid-template-columns:minmax(0,1fr);row-gap:2px}
+  .fs-faq summary{font-size:16.5px}
+  .fs-end{padding-bottom:64px}
+  .fs-end p{margin-top:48px;font-size:15.5px}
+}
