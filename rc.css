@@ -139,3 +139,6 @@
 .rc .rcp{border-color:#C8CFD9;background:#F5F7FB}
 .rc .rcp dd{color:#1B222C}
 .rc .rcp .gain dt,.rc .rcp .gain dd{color:#fff}
+
+/* focus-noscroll：點角色或站別時，隱藏的單選鈕取得焦點不應讓頁面捲動 */
+.role-btns input{position:fixed;top:50%;left:0}
