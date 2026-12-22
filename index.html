@@ -99,8 +99,8 @@
 
     <div class="same" aria-label="同一個記憶體預算下的準確度對照">
       <p class="same-t">同一顆晶片、同一個 1,536 KiB 記憶體預算，YOLOv8n 物件偵測</p>
-      <div class="same-row"><span class="who">只用原廠工具</span><span class="res">416 × 416</span><span class="sv"><i class="sb" style="--w:27.88%"></i><b>11.15</b></span><span class="ov">整體 31.67</span></div>
-      <div class="same-row ob"><span class="who">加上 Onebit</span><span class="res">640 × 640</span><span class="sv"><i class="sb" style="--w:44.4%"></i><b>17.76</b></span><span class="ov">整體 36.16</span></div>
+      <div class="same-row"><span class="who">只用原廠工具</span><span class="res">416 × 416</span><span class="sv"><i class="sb" style="--w:27.88%"></i><b>11.15</b></span></div>
+      <div class="same-row ob"><span class="who">加上 Onebit</span><span class="res">640 × 640</span><span class="sv"><i class="sb" style="--w:44.4%"></i><b>17.76</b></span></div>
       <p class="same-c"><b>小物體辨識相對提升 59%。</b>小物體是畫面裡很小的目標，例如遠處的人、車；數字是 COCO 驗證集 4,800 張圖的 mAP50-95，滿分 100。差異來自輸入解析度；Onebit 不改變模型本身的準確度。</p>
       <p class="scope">比較的是模型的中間工作記憶體；若系統需要完整保留相機影像，需要另外的記憶體。</p>
     </div>
@@ -454,7 +454,6 @@
         <p class="q-who">只用原廠工具</p>
         <p class="q-rs">416 × 416</p>
         <p class="q-big"><small>小物體</small><b>11.15</b></p>
-        <p class="q-ov">整體 31.67</p>
         <p class="q-ov">工作記憶體 1,357 KiB</p>
       </div>
       <div class="q-rz b">
@@ -462,7 +461,6 @@
         <p class="q-who">加上 Onebit</p>
         <p class="q-rs">640 × 640</p>
         <p class="q-big"><small>小物體</small><b class="q-cnt" data-from="11.15" data-to="17.76" data-dp="2">17.76</b></p>
-        <p class="q-ov">整體 36.16</p>
         <p class="q-ov">工作記憶體約 1,525 KiB</p>
       </div>
     </div>
