@@ -1,0 +1,59 @@
+/* English-only adjustments for en/index.html. Loaded last; the shared stylesheets in ../ are untouched. */
+
+/* Type: Inter Tight for everything (the Chinese site already uses it for Latin and digits) */
+:root{--f:"Inter Tight","Helvetica Neue",Arial,sans-serif}
+#nav{--f:"Inter Tight","Helvetica Neue",Arial,sans-serif;--n:"Inter Tight","Helvetica Neue",Arial,sans-serif}
+.mname small{font-family:inherit}
+h1{letter-spacing:-.02em;line-height:1.12}
+.sec-text h2,.q-hd h2{letter-spacing:-.015em;line-height:1.25}
+.nf-col h4{letter-spacing:.02em}
+#nav .ml small,#nav .mcard p{text-wrap:balance}
+
+/* Latin text needs less leading than Chinese */
+body{line-height:1.6}
+.lead{line-height:1.6}
+.sec-text p{line-height:1.65}
+.panel-desc{line-height:1.6}
+.rcp dd{line-height:1.55}
+.cond dd{line-height:1.6}
+
+/* The secondary English sub-labels are gone, the main label is English now */
+.slab .e,.q-lay .e,.panel-name span,.q-pname span{display:none}
+
+/* Hero */
+.sx-flow .t{letter-spacing:.02em}
+.same-row{grid-template-columns:118px 88px minmax(0,1fr) auto}
+.scale-box{--lab:88px}
+.facts li{grid-template-columns:176px minmax(0,1fr)}
+.facts b{font-size:20px}
+
+@media (max-width:999px){
+  .own em::before{content:"Owner: "}
+  .scale-box{--lab:84px}
+  .same-row{grid-template-columns:minmax(0,1fr) auto}
+  .facts li{grid-template-columns:150px minmax(0,1fr)}
+  .facts b{font-size:18px}
+}
+
+/* Phone scenes */
+@media (max-width:760px){
+  .q-hd .q-h1{line-height:1.14}
+  .q-facts li{grid-template-columns:92px minmax(0,1fr)}
+  .q-stn .d{text-wrap:balance}
+  .m13-trade .r{grid-template-columns:74px repeat(3,minmax(0,1fr))}
+  .m13-trade .fit>*{font-size:12.5px}
+}
+
+/* Role chain and phone scenes: let longer English labels wrap inside their boxes */
+.rcst b{white-space:normal;text-wrap:balance}
+@media (max-width:760px){
+  .q-rz .q-ov{white-space:nowrap;font-size:11.5px}
+  .q-stn b{white-space:normal;text-wrap:balance}
+  .m13-ms svg text[text-anchor="end"]{font-size:9.5px}
+}
+
+/* Narrow desktop: keep room for the accuracy bar */
+@media (min-width:1000px) and (max-width:1180px){
+  .same-row{grid-template-columns:82px 84px minmax(0,1fr) auto}
+  .same-row .who{line-height:1.3;text-wrap:balance}
+}

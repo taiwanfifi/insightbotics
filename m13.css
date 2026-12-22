@@ -52,7 +52,7 @@ main>section.hero,main>section.sec,main>section.rc{display:none}
 .q-rz.b .q-big b{color:var(--blue)}
 .q-ov{font-size:12px;line-height:1.5;color:var(--mute)}
 
-/* ── 02 3,205 → 1,500 與預算線 ── */
+/* ── 02 3,205 → 1,525 與預算線 ── */
 .q-num{display:flex;align-items:baseline;gap:10px;font-family:"Inter Tight",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .q-hd .q-num{line-height:1;letter-spacing:-.01em}
 .q-num s{font-size:30px;font-weight:500;color:#9AA4B2}
@@ -167,7 +167,7 @@ main>section.hero,main>section.sec,main>section.rc{display:none}
 .m13-r2 .g::before,.m13-r2 .m13-st::after{background:var(--blue)}
 .m13-end{display:block;height:30px;margin-left:12px;line-height:0}
 
-/* ── 06 模型的最高記憶體（m9 的晶片方框：兩排各三顆） ── */
+/* ── 06 模型的工作記憶體（m9 的晶片方框：兩排各三顆） ── */
 .m13-mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:5px;border-top:1px solid var(--ink);font-size:12px;line-height:1.5;font-weight:700;color:var(--blue)}
 .m13-mg .w2{grid-column:span 2}
 .m13-ms{display:block;margin-top:2px}
@@ -268,7 +268,7 @@ button.q-stn{cursor:pointer}
 .m13-on .q-s1.in .q-rz.b .q-sq{transition:width .9s cubic-bezier(.2,.7,.2,1) .3s,height .9s cubic-bezier(.2,.7,.2,1) .3s}
 
 .m13-on .q-s2:not(.in) .q-colm.a i{transform:scaleY(0)}
-.m13-on .q-s2:not(.in) .q-colm.b i{transform:scaleY(2.1367);opacity:0}
+.m13-on .q-s2:not(.in) .q-colm.b i{transform:scaleY(2.1016);opacity:0}
 .m13-on .q-s2:not(.in) .q-colm b,.m13-on .q-s2:not(.in) .q-axis em{opacity:0}
 .m13-on .q-s2.in .q-colm.a i{transition:transform .7s cubic-bezier(.3,.7,.2,1) .15s}
 .m13-on .q-s2.in .q-colm.b i{transition:opacity .2s .75s,transform 1s cubic-bezier(.5,0,.2,1) 1s}

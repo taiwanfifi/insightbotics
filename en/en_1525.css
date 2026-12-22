@@ -1,0 +1,43 @@
+/* For the three candidate-based English pages (index_full_1525 / index_short / index_min). Loaded after en.css.
+   The <html> element carries v-full, v-short or v-min. */
+
+/* Values that differ in the candidate folder's m13.css (1,525 instead of 1,500) */
+@media (max-width:760px){
+  .m13-on .q-s2:not(.in) .q-colm.b i{transform:scaleY(2.1016);opacity:0}
+}
+
+/* Longer candidate labels */
+.cond-link a{color:var(--blue);text-underline-offset:3px}
+@media (max-width:760px){
+  .q-rz .q-ov{white-space:normal}
+  .q-nd.num b{font-size:12.5px}
+  .m13-trade .r{grid-template-columns:68px minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr)}
+  .m13-trade .fit>*{font-size:12px}
+}
+
+/* Accuracy table: keep bar and number on one line now that the last column is longer */
+.fig-trade thead th,.fig-trade td:has(.acc){white-space:nowrap}
+
+/* ---------- short ---------- */
+.v-short .panel{min-height:0}
+.v-short .panel-desc{min-height:0}
+
+/* ---------- min ---------- */
+.v-min .panel{min-height:0}
+.v-min .panel-desc{min-height:0}
+.v-min .st{min-height:0;padding-bottom:18px}
+.fig-trade td:has(.acc){padding-right:22px}
+
+/* Phone scenes, all three candidate-based versions */
+@media (max-width:760px){
+  .q-rz .q-ov .nb{display:block}
+  .q-nd.num strong{font-size:17px}
+  .m13-one .m13-mt .r b{font-size:18px}
+  .m13-trade .mem .k{white-space:normal}
+  /* less text needs less height per scene, so the scenes do not open up large gaps */
+  .v-short .q-scn{min-height:clamp(520px,calc(100svh - 64px),700px)}
+  .v-min .q-scn{min-height:clamp(440px,calc(100svh - 64px),600px)}
+  .v-short .q-s6,.v-min .q-s6{min-height:0}
+  .v-min .q-pdesc{min-height:0}
+}
+.call-c{text-wrap:pretty}

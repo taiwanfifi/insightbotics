@@ -1,0 +1,20 @@
+/* Language switch in the pill nav. Shared by en/index.html and the demo copy index_m13_lang.html.
+   Loaded after nav.css; every rule is scoped to #nav .lang (plus the burger margin on narrow screens). */
+#nav .lang{gap:0;padding:0 16px;font-family:"Inter Tight","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:13px;font-weight:500;line-height:1;white-space:nowrap}
+#nav .lang a,#nav .lang span{display:inline-flex;align-items:center;height:32px;padding:0 8px;color:var(--mute);text-decoration:none;transition:color .2s}
+#nav .lang a:hover{color:var(--blue)}
+#nav .lang a:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:999px}
+#nav .lang [aria-current]{color:var(--ink);font-weight:700}
+#nav .lang i{flex:none;width:1px;height:12px;background:var(--line)}
+@media (max-width:999px){
+  #nav .lang{height:52px;margin-left:auto;padding:0 10px}
+  #nav .lang a,#nav .lang span{padding:0 7px}
+  #nav .burger{margin-left:0}
+}
+/* Phones: the bar has no room for both labels next to the company name, so only the other language is shown */
+@media (max-width:520px){
+  #nav .nav-row{gap:8px}
+  #nav .lang{justify-content:center;min-width:52px;padding:0 6px;font-size:12.5px}
+  #nav .lang a{height:40px;padding:0 6px;color:var(--ink);font-weight:700}
+  #nav .lang [aria-current],#nav .lang i{display:none}
+}
