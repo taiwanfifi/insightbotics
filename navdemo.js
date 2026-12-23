@@ -59,12 +59,12 @@
       '</svg></span>';
   }
   function bars() {
-    // 比例：3,205 KiB = 250px；1,525 → 119；預算 1,536 → 119.8
+    // 比例：3,205 KiB = 250px；1,526 → 119；預算 1,536 → 119.8
     return '<span class="fig"><svg viewBox="0 0 284 124" aria-hidden="true">' +
       '<text class="g" x="0" y="34">原廠工具 <tspan class="n">3,205 KiB</tspan></text>' +
       '<rect x="0.5" y="42.5" width="250" height="13" rx="2" fill="none" stroke="#8FA3C9"/>' +
       '<rect x="0.5" y="82.5" width="119" height="13" rx="2" fill="#2B62F0" stroke="#2B62F0"/>' +
-      '<text class="w" x="132" y="93"><tspan class="n" style="font-weight:600">Onebit</tspan> 約 <tspan class="n">1,525 KiB</tspan></text>' +
+      '<text class="w" x="132" y="93"><tspan class="n" style="font-weight:600">Onebit</tspan> 約 <tspan class="n">1,526 KiB</tspan></text>' +
       '<path d="M120.5 18v100" fill="none" stroke="#fff" stroke-dasharray="3 3"/>' +
       '<text class="w" x="128" y="12">預算 <tspan class="n">1,536 KiB</tspan></text>' +
       '</svg></span>';
@@ -116,7 +116,7 @@
         p: '量化動的是模型的數值；Onebit 不動模型，' + nb('重新規劃計算與記憶體。') + nb('兩者可以搭配。'), go: '看模型量化' }
     ],
     tech: [
-      { h: nb('YOLOv8n 640 × 640，') + nb('工作記憶體配置') + nb('降低約 52%'), big: '<p class="big"><s>3,205</s>' + ARROW + '1,525<small>KiB</small></p>',
+      { h: nb('YOLOv8n 640 × 640，') + nb('工作記憶體配置') + nb('降低約 52%'), big: '<p class="big"><s>3,205</s>' + ARROW + '1,526<small>KiB</small></p>',
         p: '通過 1,536 KiB 限制下的聯合模擬驗證。' + nb('同一記憶體預算下，') + nb('小物體辨識 11.15 → 17.76 AP。'), go: '看 YOLOv8n 實測' },
       { h: nb('YOLOv8n 的數字') + nb('和怎麼量的'), big: '<p class="big">1,536<small>KiB 工作記憶體預算</small></p>',
         p: '驗證採主機端與 Arm Corstone‑300 模擬器' + nb('聯合執行；記憶體數字') + nb('限模型推論工作區。'), go: '看量測條件' }

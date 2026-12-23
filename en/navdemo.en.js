@@ -31,12 +31,12 @@
       '</svg></span>';
   }
   function bars() {
-    // scale: 3,205 KiB = 250px; 1,525 -> 119; budget 1,536 -> 119.8
+    // scale: 3,205 KiB = 250px; 1,526 -> 119; budget 1,536 -> 119.8
     return '<span class="fig"><svg viewBox="0 0 284 124" aria-hidden="true">' +
       '<text class="g" x="0" y="34">Vendor tool <tspan class="n">3,205 KiB</tspan></text>' +
       '<rect x="0.5" y="42.5" width="250" height="13" rx="2" fill="none" stroke="#8FA3C9"/>' +
       '<rect x="0.5" y="82.5" width="119" height="13" rx="2" fill="#2B62F0" stroke="#2B62F0"/>' +
-      '<text class="w" x="132" y="93"><tspan class="n" style="font-weight:600">Onebit</tspan> about <tspan class="n">1,525 KiB</tspan></text>' +
+      '<text class="w" x="132" y="93"><tspan class="n" style="font-weight:600">Onebit</tspan> about <tspan class="n">1,526 KiB</tspan></text>' +
       '<path d="M120.5 18v100" fill="none" stroke="#fff" stroke-dasharray="3 3"/>' +
       '<text class="w" x="128" y="12">Budget <tspan class="n">1,536 KiB</tspan></text>' +
       '</svg></span>';

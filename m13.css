@@ -52,7 +52,7 @@ main>section.hero,main>section.sec,main>section.rc{display:none}
 .q-rz.b .q-big b{color:var(--blue)}
 .q-ov{font-size:12px;line-height:1.5;color:var(--mute)}
 
-/* ── 02 3,205 → 1,525 與預算線 ── */
+/* ── 02 3,205 → 1,526 與預算線 ── */
 .q-num{display:flex;align-items:baseline;gap:10px;font-family:"Inter Tight",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
 .q-hd .q-num{line-height:1;letter-spacing:-.01em}
 .q-num s{font-size:30px;font-weight:500;color:#9AA4B2}

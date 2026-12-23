@@ -1,7 +1,7 @@
 /* For the three candidate-based English pages (index_full_1525 / index_short / index_min). Loaded after en.css.
    The <html> element carries v-full, v-short or v-min. */
 
-/* Values that differ in the candidate folder's m13.css (1,525 instead of 1,500) */
+/* Values that differ in the candidate folder's m13.css (1,526 instead of 1,500) */
 @media (max-width:760px){
   .m13-on .q-s2:not(.in) .q-colm.b i{transform:scaleY(2.1016);opacity:0}
 }
