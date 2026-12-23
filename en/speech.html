@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speech transcription | Insightbotics</title>
+<link rel="canonical" href="https://www.insightbotics.com/en/speech.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.insightbotics.com/speech.html">
+<link rel="alternate" hreflang="en" href="https://www.insightbotics.com/en/speech.html">
+<link rel="alternate" hreflang="x-default" href="https://www.insightbotics.com/speech.html">
+<link rel="icon" type="image/png" href="../assets/meta/favicon.png">
+<link rel="apple-touch-icon" href="../assets/meta/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Insightbotics">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Speech transcription | Insightbotics">
+<meta property="og:description" content="One recording, two transcripts. The standard version keeps the original content in full; the de-identified version replaces names, phone numbers and other personal data with tags. The two versions are encrypted separately.">
+<meta property="og:url" content="https://www.insightbotics.com/en/speech.html">
+<meta property="og:image" content="https://www.insightbotics.com/assets/meta/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="One recording, two transcripts. The standard version keeps the original content in full; the de-identified version replaces names, phone numbers and other personal data with tags. The two versions are encrypted separately.">
+<script>document.documentElement.className+=' js'+(location.search.indexOf('static')>-1?' static':'');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../rc.css">
+<link rel="stylesheet" href="../foot.css">
+<link rel="stylesheet" href="../article.css">
+<link rel="stylesheet" href="../nav.css">
+<link rel="stylesheet" href="../navdemo.css">
+<link rel="stylesheet" href="../p_product.css">
+<link rel="stylesheet" href="../p_speech_b.css">
+<link rel="stylesheet" href="lang.css">
+<link rel="stylesheet" href="en.css">
+<link rel="stylesheet" href="en_c.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-row">
+    <a class="pill brand" href="./" aria-label="Insightbotics home"><img src="../assets/onebit_logo.svg" alt="Onebit"><span>Insightbotics</span></a>
+    <nav class="pill menu" aria-label="Main menu">
+      <button class="mi" type="button" data-m="platform" aria-expanded="false" aria-controls="mega">Technology<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mi" type="button" data-m="tech" aria-expanded="false" aria-controls="mega">Benchmarks<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mi" type="button" data-m="apps" aria-expanded="false" aria-controls="mega">Applications<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mi" type="button" data-m="company" aria-expanded="false" aria-controls="mega">Company<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </nav>
+    <div class="pill lang" role="group" aria-label="Language"><a href="../speech.html" lang="zh-Hant" hreflang="zh-Hant" onclick="try{localStorage.setItem('lang','zh')}catch(e){}">中文</a><i aria-hidden="true"></i><span lang="en" aria-current="true">EN</span></div>
+    <button class="pill burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span></button>
+
+    <div class="mega" id="mega" role="region" aria-label="Menu content">
+      <div class="mega-in">
+        <span class="caret"></span>
+        <div class="mpanes">
+          <div class="mp" data-p="platform">
+            <p class="mp-h">Technology</p>
+            <div class="ml"><a href="onebit.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></svg></span><b>Onebit</b><small>Lower working-memory requirement for models at full input size</small></a><a href="compiler.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7.5L3.5 12 8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.5 5.5l-3 13"/></svg></span><b>AI compiler</b><small>Turns a model into instructions for the chip</small></a><a href="runtime.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20M10.5 8.3v4.4l3.8-2.2z"/></svg></span><b>Inference runtime</b><small>Manages the model as it runs on the chip</small></a><a href="quantization.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="5" rx="1.2"/><rect x="3.5" y="14" width="7" height="5" rx="1.2"/><path d="M12 10v2.5M7 12.5h0M7 12.5v1.5"/></svg></span><b>Model quantization</b><small>Converts values to a format the chip can compute</small></a></div>
+          </div>
+          <div class="mp" data-p="tech">
+            <p class="mp-h">Benchmarks</p>
+            <div class="ml"><a href="bench-yolov8n.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/></svg></span><b>Object detection: YOLOv8n</b><small>3,205 → about 1,525 KiB, about 52% lower</small></a><a href="benchmarks.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17M6.5 17V11M11 17V6M15.5 17v-4M20 17V8.5"/></svg></span><b>Measurement conditions</b><small>The YOLOv8n numbers and how they were measured</small></a></div>
+          </div>
+          <div class="mp" data-p="apps">
+            <div class="mgroups"><div><p class="mp-h">Speech</p><div class="ml"><a href="speech.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/></svg></span><b>Speech transcription</b><small>Traditional Chinese speech recognition and large-scale transcription</small></a><a href="interpretation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z"/></svg></span><b>BirdHour live interpretation</b><small>Everyone listens in their own language</small></a><a href="voice-agent.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13v-1a7.5 7.5 0 0 1 15 0v1"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/><path d="M18.5 19c0 1-1.5 1.8-4.5 1.8"/></svg></span><b>Real-time voice agent</b><small>Live customer service through voice interaction</small></a></div></div><div><p class="mp-h">Vision</p><div class="ml"><a href="vision.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="12" rx="2.5"/><circle cx="12" cy="12.5" r="3.3"/><path d="M8.5 6.5l1.2-2h4.6l1.2 2"/></svg></span><b>Edge vision</b><small>AI vision running directly on the device</small></a></div><p class="mp-h">Security</p><div class="ml"><a href="fracshield.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7.5 3v5.3c0 4.4-3.1 7.6-7.5 8.7-4.4-1.1-7.5-4.3-7.5-8.7V6.5z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><b>FracShield</b><small>Encrypted, then split into fragments; too few fragments cannot be restored</small></a></div><p class="mp-h">Care communication</p><div class="ml"><a href="eye.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><b>Edge eye-tracking communication</b><small>Express needs with your eyes</small></a></div></div></div>
+          </div>
+          <div class="mp" data-p="company">
+            <p class="mp-h">Company</p>
+            <div class="ml"><a href="about.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5V7l7.5-3.5L19.5 7v13.5M3 20.5h18M9 20.5v-5h6v5M8.5 10h1.5M14 10h1.5"/></svg></span><b>About Insightbotics</b><small>Starting from the lowest layers to bring AI into the real world</small></a><a href="mailto:william@insightbotics.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span><b>Contact us</b><small>william@insightbotics.com</small></a></div>
+          </div>
+        </div>
+        <a class="mcard" href="benchmarks.html"><img src="../assets/onebit_logo_white.svg" alt="Onebit"><h3><span class="nv-nb">Onebit: higher-resolution</span> <span class="nv-nb">models on the same chip</span></h3><p class="big"><s>3,205</s><i>→</i>1,525<small>KiB</small></p><p>Working-memory allocation for YOLOv8n at 640 × 640 is about 52% lower and passed co‑simulation under a memory limit.</p><p class="sc">Model working memory only; a full camera frame takes more.</p><span class="go">See the benchmark numbers</span></a>
+      </div>
+    </div>
+
+    <div class="sheet" id="sheet">
+      <details><summary>Technology</summary><div class="ml"><a href="onebit.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></svg></span><b>Onebit</b><small>Lower working-memory requirement for models at full input size</small></a><a href="compiler.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7.5L3.5 12 8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.5 5.5l-3 13"/></svg></span><b>AI compiler</b><small>Turns a model into instructions for the chip</small></a><a href="runtime.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20M10.5 8.3v4.4l3.8-2.2z"/></svg></span><b>Inference runtime</b><small>Manages the model as it runs on the chip</small></a><a href="quantization.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="5" rx="1.2"/><rect x="3.5" y="14" width="7" height="5" rx="1.2"/><path d="M12 10v2.5M7 12.5h0M7 12.5v1.5"/></svg></span><b>Model quantization</b><small>Converts values to a format the chip can compute</small></a></div></details>
+      <details><summary>Benchmarks</summary><div class="ml"><a href="bench-yolov8n.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/></svg></span><b>Object detection: YOLOv8n</b><small>3,205 → about 1,525 KiB, about 52% lower</small></a><a href="benchmarks.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17M6.5 17V11M11 17V6M15.5 17v-4M20 17V8.5"/></svg></span><b>Measurement conditions</b><small>The YOLOv8n numbers and how they were measured</small></a></div></details>
+      <details><summary>Applications</summary><div class="mgroups"><div><p class="mp-h">Speech</p><div class="ml"><a href="speech.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/></svg></span><b>Speech transcription</b><small>Traditional Chinese speech recognition and large-scale transcription</small></a><a href="interpretation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z"/></svg></span><b>BirdHour live interpretation</b><small>Everyone listens in their own language</small></a><a href="voice-agent.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13v-1a7.5 7.5 0 0 1 15 0v1"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/><path d="M18.5 19c0 1-1.5 1.8-4.5 1.8"/></svg></span><b>Real-time voice agent</b><small>Live customer service through voice interaction</small></a></div></div><div><p class="mp-h">Vision</p><div class="ml"><a href="vision.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="12" rx="2.5"/><circle cx="12" cy="12.5" r="3.3"/><path d="M8.5 6.5l1.2-2h4.6l1.2 2"/></svg></span><b>Edge vision</b><small>AI vision running directly on the device</small></a></div><p class="mp-h">Security</p><div class="ml"><a href="fracshield.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7.5 3v5.3c0 4.4-3.1 7.6-7.5 8.7-4.4-1.1-7.5-4.3-7.5-8.7V6.5z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><b>FracShield</b><small>Encrypted, then split into fragments; too few fragments cannot be restored</small></a></div><p class="mp-h">Care communication</p><div class="ml"><a href="eye.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><b>Edge eye-tracking communication</b><small>Express needs with your eyes</small></a></div></div></div></details>
+      <details><summary>Company</summary><div class="ml"><a href="about.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5V7l7.5-3.5L19.5 7v13.5M3 20.5h18M9 20.5v-5h6v5M8.5 10h1.5M14 10h1.5"/></svg></span><b>About Insightbotics</b><small>Starting from the lowest layers to bring AI into the real world</small></a><a href="mailto:william@insightbotics.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span><b>Contact us</b><small>william@insightbotics.com</small></a></div></details>
+      <a class="mcard" href="benchmarks.html"><img src="../assets/onebit_logo_white.svg" alt="Onebit"><h3><span class="nv-nb">Onebit: higher-resolution</span> <span class="nv-nb">models on the same chip</span></h3><p class="big"><s>3,205</s><i>→</i>1,525<small>KiB</small></p><p>Working-memory allocation for YOLOv8n at 640 × 640 is about 52% lower and passed co‑simulation under a memory limit.</p><p class="sc">Model working memory only; a full camera frame takes more.</p><span class="go">See the benchmark numbers</span></a>
+    </div>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<main class="art pp sb">
+
+<header class="pp-wrap s5-head">
+  <div class="s5-top">
+    <div>
+      <p class="kind">Speech<span lang="en">Speech Transcription</span></p>
+      <h1><span>One recording,</span> <span>two transcripts</span></h1>
+      <p class="lead">The standard version keeps the original content in full; the de-identified version replaces names, phone numbers and other personal data with tags. The two versions are <span class="nb">encrypted separately.</span></p>
+    </div>
+    <div class="pp-acts" style="margin-top:0"><a class="btn" href="mailto:william@insightbotics.com">Email us</a><a class="btn ghost" href="#who">Access control</a></div>
+  </div>
+
+  <div class="s5-cmp" role="group" aria-label="Transcript comparison: standard version and de-identified version">
+    <input type="radio" name="s5v" id="s5-a">
+    <input type="radio" name="s5v" id="s5-b" checked>
+    <p class="sbar"><b>Sample conversation</b><span>Customer service call, time-stamped line by line</span><span class="cnt">The de-identified version replaces 4 items of personal data</span></p>
+    <div class="s5-sw"><label for="s5-a">Standard</label><label for="s5-b">De-identified</label></div>
+    <ol class="s5-rows">
+      <li class="hd"><span>Time</span><span class="a">Standard version</span><span class="b">De-identified version</span></li>
+      <li style="--i:0"><time>00:00.0–00:05.2</time><span class="a">Hello, this is the customer service center. How may I help you?</span><span class="b">Hello, this is the customer service center. How may I help you?</span></li>
+      <li style="--i:1"><time>00:05.8–00:12.5</time><span class="a">Hi, I would like to ask about the application I filed last month. Where does it stand now?</span><span class="b">Hi, I would like to ask about the application I filed last month. Where does it stand now?</span></li>
+      <li style="--i:2"><time>00:13.1–00:17.4</time><span class="a">Certainly. May I have your name and contact number?</span><span class="b">Certainly. May I have your name and contact number?</span></li>
+      <li class="hit" style="--i:3"><time>00:18.0–00:23.4</time><span class="a">My name is <span class="pii">Wang Xiao-Ming</span>, and my number is <span class="pii">0912345678</span>.</span><span class="b">My name is <span class="tag">[Name]</span>, and my number is <span class="tag">[Phone]</span>.</span></li>
+      <li class="hit" style="--i:4"><time>00:24.0–00:31.5</time><span class="a">Hello, Mr. <span class="pii">Wang Xiao-Ming</span>. I have found it: your application was received last week and is now being reviewed.</span><span class="b">Hello, Mr. <span class="tag">[Name]</span>. I have found it: your application was received last week and is now being reviewed.</span></li>
+      <li style="--i:5"><time>00:32.1–00:36.4</time><span class="a">About how much longer will it take? It is rather urgent for me.</span><span class="b">About how much longer will it take? It is rather urgent for me.</span></li>
+      <li style="--i:6"><time>00:37.0–00:44.5</time><span class="a">It usually takes seven working days. Once the review is complete we will notify you by text message, and you can also check the status online.</span><span class="b">It usually takes seven working days. Once the review is complete we will notify you by text message, and you can also check the status online.</span></li>
+      <li class="hit" style="--i:7"><time>00:45.1–00:50.7</time><span class="a">Will the notification be sent to <span class="pii">0912345678</span>, this phone?</span><span class="b">Will the notification be sent to <span class="tag">[Phone]</span>, this phone?</span></li>
+      <li style="--i:8"><time>00:51.3–00:57.5</time><span class="a">Yes. If you would like to change it to another number, I can update it for you right now.</span><span class="b">Yes. If you would like to change it to another number, I can update it for you right now.</span></li>
+      <li style="--i:9"><time>00:58.1–01:02.2</time><span class="a">No need, this number is fine. Thank you.</span><span class="b">No need, this number is fine. Thank you.</span></li>
+      <li style="--i:10"><time>01:02.8–01:07.6</time><span class="a">You are welcome. Is there anything else I can help you with?</span><span class="b">You are welcome. Is there anything else I can help you with?</span></li>
+      <li style="--i:11"><time>01:08.2–01:10.9</time><span class="a">No, that is all. Thank you.</span><span class="b">No, that is all. Thank you.</span></li>
+      <li style="--i:12"><time>01:11.5–01:16.1</time><span class="a">Thank you for calling. Have a nice day.</span><span class="b">Thank you for calling. Have a nice day.</span></li>
+    </ol>
+  </div>
+  <p class="s5-leg"><span><span class="pii">Wang Xiao-Ming</span>&emsp;Personal data in the standard version</span><span><span class="tag">[Name]</span>&emsp;Replacement tag in the de-identified version</span><span>Demonstration data; the name and phone number <span class="nb">are fictitious.</span></span></p>
+</header>
+
+<section class="pp-wrap pp-sec" id="who">
+  <h2>Access control: only key holders can decrypt</h2>
+  <p class="sub">Each unit creates its own key set. A key set is specified at upload, and the results of that batch can then be decrypted only by the holders of that set's keys; the system operator cannot read the <span class="nb">content either.</span></p>
+  <div class="s5-who">
+    <table class="s5-mx">
+      <caption>Illustration: two key sets, “Sales Section 1” and “Customer Service Center” (demonstration names). Up to 10 key sets.</caption>
+      <thead>
+        <tr><th rowspan="2" class="corner">Key held ↓<br>Decrypts →</th><th colspan="2">Encrypted for: <span class="nb">Sales Section 1</span></th><th colspan="2">Encrypted for: Customer Service Center</th></tr>
+        <tr><th>Standard</th><th>De-<wbr>identified</th><th>Standard</th><th>De-<wbr>identified</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Sales Section 1<small>Standard-version key</small></th><td class="y">Can decrypt</td><td class="fn">—</td><td class="fn">—</td><td class="fn">—</td></tr>
+        <tr><th>Sales Section 1<small>De-identified-version key</small></th><td class="fn">—</td><td class="y">Can decrypt</td><td class="fn">—</td><td class="fn">—</td></tr>
+        <tr><th>Customer Service Center<small>Standard-version key</small></th><td class="fn">—</td><td class="fn">—</td><td class="y">Can decrypt</td><td class="fn">—</td></tr>
+        <tr><th>Customer Service Center<small>De-identified-version key</small></th><td class="fn">—</td><td class="fn">—</td><td class="fn">—</td><td class="y">Can decrypt</td></tr>
+      </tbody>
+    </table>
+    <ul class="s5-pts">
+      <li><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="3.5"/><path d="M10.6 12.4L19 4M15.5 7.5l2.3 2.3M17.6 5.4l1.6 1.6"/></svg><div><b>Each key set contains two key files</b><span>One for the standard version and one for the de-identified version. Keys are generated in the user's <span class="nb">own browser.</span></span></div></li>
+      <li><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/><path d="M12 14v2.5"/></svg><div><b>The server stores public keys only</b><span>Key files can be downloaded only once and are kept by the unit that uses them; the system operator cannot read the <span class="nb">content either.</span></span></div></li>
+      <li><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h6l2 2.5h9v10.5h-17z"/></svg><div><b>One batch corresponds to one key set</b><span>In the results list, each batch name is labeled with the key set it is <span class="nb">encrypted for.</span></span></div></li>
+      <li><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v5M12 17.3v.4"/></svg><div><b>A lost key file cannot be recovered</b><span>Results encrypted for that key set can then no longer be decrypted. The system provides no recovery mechanism; this is <span class="nb">by design.</span></span></div></li>
+    </ul>
+  </div>
+  <div class="s5-shots">
+    <figure class="sb-shot">
+      <p class="sbar"><b>Product screen</b>Settings page: key sets</p>
+      <div class="im sb-d"><img src="../img_speech/b_05_keys_t.webp" width="594" height="187" alt="Key set list on the settings page: Default, Sales Section 1 and Customer Service Center, each with a verification code" loading="lazy"></div>
+      <div class="im nat sb-m"><img src="../img_speech/b_m_05_keys.webp" width="290" height="182" alt="Names and verification codes in the key set list" loading="lazy"></div>
+      <figcaption>Each key set has a verification code for confirming, at upload, whom the results are encrypted for. Interface shown in Traditional Chinese; <span class="nb">demonstration data.</span></figcaption>
+    </figure>
+    <figure class="sb-shot">
+      <p class="sbar"><b>Product screen</b>Downloading the two key files</p>
+      <div class="im sb-d"><img src="../img_speech/b_06b_files.webp" width="578" height="300" alt="Dialog for downloading the two key files" loading="lazy"></div>
+      <div class="im nat sb-m"><img src="../img_speech/b_m_06b_files.webp" width="258" height="140" alt="File names of the two key files" loading="lazy"></div>
+      <figcaption>Key files are downloaded when the key set is created, once only. Interface shown in Traditional Chinese; <span class="nb">demonstration data.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="pp-wrap pp-sec" id="flow">
+  <h2>Processing flow</h2>
+  <p class="sub">The service works in batches: recordings are uploaded as a batch, and transcripts are retrieved <span class="nb">as a batch.</span></p>
+  <ol class="s5-flow">
+    <li><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h6l2 2.5h9v10.5h-17z"/></svg><span class="fn">Step 1</span><b>Select a folder</b><span class="fd">Select a whole folder or individual files; files that are not recordings are <span class="nb">skipped automatically.</span></span></li>
+    <li><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1"/><path d="M2.5 19.5h19"/><rect x="9.5" y="10" width="5" height="3.5"/><path d="M10.5 10V8.8a1.5 1.5 0 0 1 3 0V10"/></svg><span class="fn">Step 2</span><b>Encrypt on the endpoint, then upload</b><span class="fd">Files are encrypted inside the browser; if the connection drops, the upload retries <span class="nb">automatically.</span></span></li>
+    <li><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5a4 4 0 0 1-.6-7.95 5.5 5.5 0 0 1 10.7-1.1A4.5 4.5 0 0 1 17 18.5z"/><path d="M10 14v1.5M12 12.5v3M14 14v1.5"/></svg><span class="fn">Step 3</span><b>Recognition in the cloud</b><span class="fd">Computing resources start automatically when recordings arrive and are released automatically when the <span class="nb">job is done.</span></span></li>
+    <li><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17H6z"/><path d="M9 8h6"/><path d="M10.2 11.5H9v4.5h1.2M13.8 11.5H15v4.5h-1.2"/></svg><span class="fn">Step 4</span><b>Two versions produced</b><span class="fd">The standard and de-identified versions are encrypted as soon as they <span class="nb">are complete.</span></span></li>
+    <li><svg class="sb-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10.5" width="13" height="9.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 6.8-1.2"/><path d="M12 14v2.5"/></svg><span class="fn">Step 5</span><b>Load the key files to decrypt</b><span class="fd">Decryption happens on the user's side; view call by call or download the <span class="nb">whole batch.</span></span></li>
+  </ol>
+  <figure class="sb-shot" style="margin-top:28px">
+    <p class="sbar"><b>Product screen</b>Upload page</p>
+    <div class="im sb-d"><img src="../img_speech/b_04b_upload.webp" width="2082" height="848" alt="Upload page: the recordings in the folder are listed on the left; on the right, the user chooses whom the results are encrypted for and presses encrypt and upload" loading="lazy"></div>
+    <div class="im nat sb-m"><img src="../img_speech/b_m_04b_folder.webp" width="375" height="375" alt="Upload page listing the recording files in the folder" loading="lazy"><img src="../img_speech/b_m_04b_select.webp" width="400" height="72" alt="Results encrypted for: Sales Section 1, with its verification code" loading="lazy"><img src="../img_speech/b_m_04b_send.webp" width="285" height="147" alt="Nine recordings; the button reads encrypt and upload this folder" loading="lazy"></div>
+    <figcaption>Steps 1 and 2 are completed on the same page: select a folder, specify whom the results are encrypted for, then encrypt and upload. Interface shown in Traditional Chinese; <span class="nb">demonstration data.</span></figcaption>
+  </figure>
+</section>
+
+<section class="pp-wrap pp-sec" id="spec">
+  <h2>Specifications</h2>
+  <dl class="sb-spec">
+    <div><dt>Supported formats</dt><dd><div class="fmt"><span>wav</span><span>mp3</span><span>m4a</span><span>mp4</span><span>amr</span><span>aac</span><span>flac</span><span>ogg</span><span>opus</span><span>wma</span><span>3gp</span><span>webm</span></div></dd></div>
+    <div><dt>Upload</dt><dd>A whole folder or individual files; files that are not recordings are skipped automatically. If the connection drops, the upload retries automatically and resumes from where it <span class="nb">was interrupted.</span></dd></div>
+    <div><dt>Processing</dt><dd>Batch processing. Computing resources start automatically when recordings arrive and are released automatically when the <span class="nb">job is done.</span></dd></div>
+    <div><dt>Output</dt><dd>Standard version: a transcript with timestamps and punctuation. De-identified version: names, phone numbers and other personal data are replaced with tags such as [Name] <span class="nb">and [Phone].</span></dd></div>
+    <div><dt>Viewing and download</dt><dd>After the two key files are loaded in the browser, the full text of both versions can be viewed call by call; available downloads are the decrypted zip, the encrypted zip and the batch statistics .csv file.</dd></div>
+    <div><dt>Key sets</dt><dd>Created per unit or per person, up to 10 sets; each set contains two keys and one verification code; one batch corresponds to one <span class="nb">key set.</span></dd></div>
+    <div><dt>Access control</dt><dd>Only accounts on the list can sign in. The server stores public keys only, results can be decrypted only by key holders, and the system operator cannot read the <span class="nb">content either.</span></dd></div>
+    <div><dt>Data retention</dt><dd>Original recordings are deleted automatically after processing is complete; the retention rule can be adjusted on the settings page, and recordings can also be selected and deleted manually. Recognition results can be deleted <span class="nb">as a batch.</span></dd></div>
+    <div class="warn"><dt>Limitation</dt><dd>A lost key file cannot be recovered: results encrypted for that key set can then no longer <span class="nb">be decrypted.</span></dd></div>
+  </dl>
+</section>
+
+<section class="pp-wrap sb-team">
+  <p>The team has experience training Traditional Chinese speech models <span class="nb">from scratch.</span></p>
+</section>
+
+<section class="pp-wrap pp-cta">
+  <div class="pp-cta-in">
+    <div><h2>Inquire about speech transcription</h2><p>Please email us with the type and volume of <span class="nb">your recordings.</span></p></div>
+    <a class="btn" href="mailto:william@insightbotics.com">Email us</a>
+  </div>
+</section>
+
+</main>
+
+
+<footer class="nf">
+ <div class="nf-in">
+  <div class="nf-brand">
+   <img src="../assets/onebit_logo_white.svg" alt="Onebit">
+   <p>Insightbotics</p>
+   <a href="mailto:william@insightbotics.com">william@insightbotics.com</a>
+  </div>
+  <div class="nf-col"><h4>Technology</h4><a href="onebit.html">Onebit</a><a href="compiler.html">AI compiler</a><a href="runtime.html">Inference runtime</a><a href="quantization.html">Model quantization</a></div>
+  <div class="nf-col"><h4>Applications</h4><a href="speech.html">Speech transcription</a><a href="interpretation.html">Live speech interpretation</a><a href="voice-agent.html">Real-time voice agent</a><a href="vision.html">Edge vision</a><a href="fracshield.html">FracShield</a><a href="eye.html">Edge eye-tracking communication</a></div>
+  <div class="nf-col"><h4>Benchmarks</h4><a href="bench-yolov8n.html">Object detection: YOLOv8n</a><a href="benchmarks.html">Measurement conditions</a></div>
+  <div class="nf-col"><h4>Company</h4><a href="about.html">About Insightbotics</a><a href="https://www.104.com.tw/company/1a2x6bms5y" target="_blank" rel="noopener">Careers (104 Job Bank)</a><a href="mailto:william@insightbotics.com">Contact us</a></div>
+ </div>
+ <div class="nf-bot"><span>© 2026 Insightbotics</span></div>
+</footer>
+
+
+<script src="../main.js"></script>
+<script src="../rc.js"></script>
+<script src="nav.en.js"></script>
+<script src="navdemo.en.js"></script>
+<script src="../p_speech_b.js"></script>
+</body>
+</html>

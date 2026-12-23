@@ -1,0 +1,11 @@
+/* English inner pages (agent b): quantization, compiler, runtime, supply-chain, about.
+   Loaded after en.css; the shared stylesheets in ../ are untouched. Wrapping and sizing only. */
+.art h1{text-wrap:balance}
+.art-head .lead,.art-body p,.art-body li,.art-fig figcaption,.fignote,.rcp dd,.cond dd,.art-end p{text-wrap:pretty}
+.art-body h2,.art-body h3,.art-more b,.tc-nav a{text-wrap:balance}
+
+/* Deployment-flow figure inside an article column: keep the group labels on one line */
+@media (min-width:1000px){
+  .art-fig .fig-proc .grp.ga span,.art-fig .fig-proc .grp.gb span{white-space:nowrap;font-size:15px}
+}
+.art-fig figcaption b{text-wrap:balance}

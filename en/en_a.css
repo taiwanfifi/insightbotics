@@ -1,0 +1,4 @@
+/* English-only adjustments for the inner pages translated in batch "a":
+   onebit, vision, benchmarks, bench-yolov8n, pipeline, architecture. Loaded last; shared stylesheets are untouched. */
+.art h1,.art h2,.art h3,.pp-card h3,.pp-cta h2{text-wrap:balance}
+.art p,.art dd,.art li{text-wrap:pretty}

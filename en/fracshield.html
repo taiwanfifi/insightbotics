@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FracShield Turbo Encryption System | Insightbotics</title>
+<link rel="canonical" href="https://www.insightbotics.com/en/fracshield.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.insightbotics.com/fracshield.html">
+<link rel="alternate" hreflang="en" href="https://www.insightbotics.com/en/fracshield.html">
+<link rel="alternate" hreflang="x-default" href="https://www.insightbotics.com/fracshield.html">
+<link rel="icon" type="image/png" href="../assets/meta/favicon.png">
+<link rel="apple-touch-icon" href="../assets/meta/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Insightbotics">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="FracShield Turbo Encryption System | Insightbotics">
+<meta property="og:description" content="FracShield encrypts a file, then splits it into fragments stored in separate places; below the specified number of fragments, it cannot be restored even with the key.">
+<meta property="og:url" content="https://www.insightbotics.com/en/fracshield.html">
+<meta property="og:image" content="https://www.insightbotics.com/assets/meta/og-fracshield.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="FracShield encrypts a file, then splits it into fragments stored in separate places; below the specified number of fragments, it cannot be restored even with the key.">
+<script>document.documentElement.className+=' js'+(location.search.indexOf('static')>-1?' static':'');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../rc.css">
+<link rel="stylesheet" href="../foot.css">
+<link rel="stylesheet" href="../article.css">
+<link rel="stylesheet" href="../nav.css">
+<link rel="stylesheet" href="../navdemo.css">
+<link rel="stylesheet" href="../p_frac.css">
+<link rel="stylesheet" href="../p_frac_v2.css">
+<link rel="stylesheet" href="lang.css">
+<link rel="stylesheet" href="en.css">
+<link rel="stylesheet" href="en_c.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-row">
+    <a class="pill brand" href="./" aria-label="Insightbotics home"><img src="../assets/onebit_logo.svg" alt="Onebit"><span>Insightbotics</span></a>
+    <nav class="pill menu" aria-label="Main menu">
+      <button class="mi" type="button" data-m="platform" aria-expanded="false" aria-controls="mega">Technology<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mi" type="button" data-m="tech" aria-expanded="false" aria-controls="mega">Benchmarks<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mi" type="button" data-m="apps" aria-expanded="false" aria-controls="mega">Applications<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mi" type="button" data-m="company" aria-expanded="false" aria-controls="mega">Company<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </nav>
+    <div class="pill lang" role="group" aria-label="Language"><a href="../fracshield.html" lang="zh-Hant" hreflang="zh-Hant" onclick="try{localStorage.setItem('lang','zh')}catch(e){}">中文</a><i aria-hidden="true"></i><span lang="en" aria-current="true">EN</span></div>
+    <button class="pill burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span></button>
+
+    <div class="mega" id="mega" role="region" aria-label="Menu content">
+      <div class="mega-in">
+        <span class="caret"></span>
+        <div class="mpanes">
+          <div class="mp" data-p="platform">
+            <p class="mp-h">Technology</p>
+            <div class="ml"><a href="onebit.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></svg></span><b>Onebit</b><small>Lower working-memory requirement for models at full input size</small></a><a href="compiler.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7.5L3.5 12 8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.5 5.5l-3 13"/></svg></span><b>AI compiler</b><small>Turns a model into instructions for the chip</small></a><a href="runtime.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20M10.5 8.3v4.4l3.8-2.2z"/></svg></span><b>Inference runtime</b><small>Manages the model as it runs on the chip</small></a><a href="quantization.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="5" rx="1.2"/><rect x="3.5" y="14" width="7" height="5" rx="1.2"/><path d="M12 10v2.5M7 12.5h0M7 12.5v1.5"/></svg></span><b>Model quantization</b><small>Converts values to a format the chip can compute</small></a></div>
+          </div>
+          <div class="mp" data-p="tech">
+            <p class="mp-h">Benchmarks</p>
+            <div class="ml"><a href="bench-yolov8n.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/></svg></span><b>Object detection: YOLOv8n</b><small>3,205 → about 1,525 KiB, about 52% lower</small></a><a href="benchmarks.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17M6.5 17V11M11 17V6M15.5 17v-4M20 17V8.5"/></svg></span><b>Measurement conditions</b><small>The YOLOv8n numbers and how they were measured</small></a></div>
+          </div>
+          <div class="mp" data-p="apps">
+            <div class="mgroups"><div><p class="mp-h">Speech</p><div class="ml"><a href="speech.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/></svg></span><b>Speech transcription</b><small>Traditional Chinese speech recognition and large-scale transcription</small></a><a href="interpretation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z"/></svg></span><b>BirdHour live interpretation</b><small>Everyone listens in their own language</small></a><a href="voice-agent.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13v-1a7.5 7.5 0 0 1 15 0v1"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/><path d="M18.5 19c0 1-1.5 1.8-4.5 1.8"/></svg></span><b>Real-time voice agent</b><small>Live customer service through voice interaction</small></a></div></div><div><p class="mp-h">Vision</p><div class="ml"><a href="vision.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="12" rx="2.5"/><circle cx="12" cy="12.5" r="3.3"/><path d="M8.5 6.5l1.2-2h4.6l1.2 2"/></svg></span><b>Edge vision</b><small>AI vision running directly on the device</small></a></div><p class="mp-h">Security</p><div class="ml"><a href="fracshield.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7.5 3v5.3c0 4.4-3.1 7.6-7.5 8.7-4.4-1.1-7.5-4.3-7.5-8.7V6.5z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><b>FracShield</b><small>Encrypted, then split into fragments; too few fragments cannot be restored</small></a></div><p class="mp-h">Care communication</p><div class="ml"><a href="eye.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><b>Edge eye-tracking communication</b><small>Express needs with your eyes</small></a></div></div></div>
+          </div>
+          <div class="mp" data-p="company">
+            <p class="mp-h">Company</p>
+            <div class="ml"><a href="about.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5V7l7.5-3.5L19.5 7v13.5M3 20.5h18M9 20.5v-5h6v5M8.5 10h1.5M14 10h1.5"/></svg></span><b>About Insightbotics</b><small>Starting from the lowest layers to bring AI into the real world</small></a><a href="mailto:william@insightbotics.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span><b>Contact us</b><small>william@insightbotics.com</small></a></div>
+          </div>
+        </div>
+        <a class="mcard" href="benchmarks.html"><img src="../assets/onebit_logo_white.svg" alt="Onebit"><h3><span class="nv-nb">Onebit: higher-resolution</span> <span class="nv-nb">models on the same chip</span></h3><p class="big"><s>3,205</s><i>→</i>1,525<small>KiB</small></p><p>Working-memory allocation for YOLOv8n at 640 × 640 is about 52% lower and passed co‑simulation under a memory limit.</p><p class="sc">Model working memory only; a full camera frame takes more.</p><span class="go">See the benchmark numbers</span></a>
+      </div>
+    </div>
+
+    <div class="sheet" id="sheet">
+      <details><summary>Technology</summary><div class="ml"><a href="onebit.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></svg></span><b>Onebit</b><small>Lower working-memory requirement for models at full input size</small></a><a href="compiler.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7.5L3.5 12 8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.5 5.5l-3 13"/></svg></span><b>AI compiler</b><small>Turns a model into instructions for the chip</small></a><a href="runtime.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20M10.5 8.3v4.4l3.8-2.2z"/></svg></span><b>Inference runtime</b><small>Manages the model as it runs on the chip</small></a><a href="quantization.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="5" rx="1.2"/><rect x="3.5" y="14" width="7" height="5" rx="1.2"/><path d="M12 10v2.5M7 12.5h0M7 12.5v1.5"/></svg></span><b>Model quantization</b><small>Converts values to a format the chip can compute</small></a></div></details>
+      <details><summary>Benchmarks</summary><div class="ml"><a href="bench-yolov8n.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/></svg></span><b>Object detection: YOLOv8n</b><small>3,205 → about 1,525 KiB, about 52% lower</small></a><a href="benchmarks.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17M6.5 17V11M11 17V6M15.5 17v-4M20 17V8.5"/></svg></span><b>Measurement conditions</b><small>The YOLOv8n numbers and how they were measured</small></a></div></details>
+      <details><summary>Applications</summary><div class="mgroups"><div><p class="mp-h">Speech</p><div class="ml"><a href="speech.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/></svg></span><b>Speech transcription</b><small>Traditional Chinese speech recognition and large-scale transcription</small></a><a href="interpretation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z"/></svg></span><b>BirdHour live interpretation</b><small>Everyone listens in their own language</small></a><a href="voice-agent.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13v-1a7.5 7.5 0 0 1 15 0v1"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/><path d="M18.5 19c0 1-1.5 1.8-4.5 1.8"/></svg></span><b>Real-time voice agent</b><small>Live customer service through voice interaction</small></a></div></div><div><p class="mp-h">Vision</p><div class="ml"><a href="vision.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="12" rx="2.5"/><circle cx="12" cy="12.5" r="3.3"/><path d="M8.5 6.5l1.2-2h4.6l1.2 2"/></svg></span><b>Edge vision</b><small>AI vision running directly on the device</small></a></div><p class="mp-h">Security</p><div class="ml"><a href="fracshield.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7.5 3v5.3c0 4.4-3.1 7.6-7.5 8.7-4.4-1.1-7.5-4.3-7.5-8.7V6.5z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><b>FracShield</b><small>Encrypted, then split into fragments; too few fragments cannot be restored</small></a></div><p class="mp-h">Care communication</p><div class="ml"><a href="eye.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><b>Edge eye-tracking communication</b><small>Express needs with your eyes</small></a></div></div></div></details>
+      <details><summary>Company</summary><div class="ml"><a href="about.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5V7l7.5-3.5L19.5 7v13.5M3 20.5h18M9 20.5v-5h6v5M8.5 10h1.5M14 10h1.5"/></svg></span><b>About Insightbotics</b><small>Starting from the lowest layers to bring AI into the real world</small></a><a href="mailto:william@insightbotics.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span><b>Contact us</b><small>william@insightbotics.com</small></a></div></details>
+      <a class="mcard" href="benchmarks.html"><img src="../assets/onebit_logo_white.svg" alt="Onebit"><h3><span class="nv-nb">Onebit: higher-resolution</span> <span class="nv-nb">models on the same chip</span></h3><p class="big"><s>3,205</s><i>→</i>1,525<small>KiB</small></p><p>Working-memory allocation for YOLOv8n at 640 × 640 is about 52% lower and passed co‑simulation under a memory limit.</p><p class="sc">Model working memory only; a full camera frame takes more.</p><span class="go">See the benchmark numbers</span></a>
+    </div>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<main class="art fs">
+
+<header class="fs-w fs-head">
+  <p class="kind">Security: File Security Management<span>Item submitted to a joint supply contract open call</span></p>
+  <h1 class="fs-one"><span>FracShield</span> <span lang="en">Turbo Encryption System</span></h1>
+  <p class="lead">Encrypts a file, then splits it into fragments stored in separate places; <span class="nb">below the specified number of fragments,</span> <span class="nb">it cannot be restored even with the key.</span></p>
+  <dl class="fs-meta">
+    <div><dt>Brand</dt><dd>Insightbotics</dd></div>
+    <div><dt>Original manufacturer</dt><dd><span class="nb">Insightbotics</span></dd></div>
+    <div><dt>Origin</dt><dd>Taiwan (developed in-house by the manufacturer)</dd></div>
+    <div><dt>Group</dt><dd>16&emsp;<span>Security: File Security Management</span></dd></div>
+    <div><dt>Unit</dt><dd>Set</dd></div>
+    <div><dt>Billing</dt><dd>Perpetual license</dd></div>
+    <div><dt>License type</dt><dd>PC, SVR</dd></div>
+    <div><dt>Delivery</dt><dd>Lic</dd></div>
+  </dl>
+</header>
+
+<section class="fs-w fs-sec">
+  <h2>One key, one file: once taken, everything is exposed</h2>
+  <p class="sub">Backup files, export files and files exchanged between agencies usually have only one layer of encryption left once they leave the original system. If the encrypted file and the key end up in the same person's hands, the content is <span class="nb">fully open.</span></p>
+  <p class="sub">FracShield adds one more layer before the file leaves the system: after encryption the file is split into fragments, which are sent to different drives, data centers or custodians. What is held at any single location, or by any single custodian, is not enough to <span class="nb">restore it.</span></p>
+  <div class="fs-cases">
+    <div><p class="who">IT office</p><h3>An off-site backup kept elsewhere is one <span class="nb">more risk</span></h3><p>The more backup copies there are, the more chances of a leak. With fragments stored in separate places, whatever is taken from any one place is only an incomplete set <span class="nb">of fragments.</span></p></div>
+    <div><p class="who">Case officers</p><h3>A file has to be handed over, and it is unclear whether encryption <span class="nb">succeeded</span></h3><p>Every encryption reads the fragments back, restores them and compares the result with the original file; success is shown only if they are identical, so there is no need to open the file again <span class="nb">to confirm.</span></p></div>
+    <div><p class="who">System vendors</p><h3>The original system already encrypts, and the customer wants one <span class="nb">more layer</span></h3><p>The output of the existing system connects directly to the module or the command line; the original system is not modified, and its keys stay in the <span class="nb">original system.</span></p></div>
+  </div>
+</section>
+
+<section class="fs-w fs-sec">
+  <h2>How it works</h2>
+  <p class="sub">The existing system outputs files as usual. FracShield encrypts the file in sections, each with an authentication code, and splits it into fragments directly after encryption; once the fragments are written, all of them are read back, reassembled, decrypted and compared with the original file, and success is reported only if they <span class="nb">are identical.</span></p>
+  <div class="fs-flow" role="img" aria-label="How FracShield works: the existing system outputs files as usual; FracShield encrypts in sections with AES-256-GCM and splits the result into fragments, then reads all of them back for checking after writing; the key is provided by the agency; the fragments are sent to different drives, data centers or custodians, and by default all five must be present to restore.">
+  <div class="fs-row">
+    <div class="fs-box"><b>Existing system</b><span>Outputs files as usual, or data already encrypted by the original system; <span class="nb">its keys stay in the original system</span></span></div>
+    <i class="fs-arr" aria-hidden="true"></i>
+    <div class="fs-box core"><b>FracShield</b><span><span class="nb">AES-256-GCM</span> encryption in sections, <span class="nb">each with an authentication code</span></span><span>Split directly into fragments; all read back and checked after writing</span></div>
+    <i class="fs-arr" aria-hidden="true"></i>
+    <div class="fs-box"><b>Encrypted fragments</b><span>Each fragment carries its own verification data; <span class="nb">below the specified number,</span> <span class="nb">no restore</span></span></div>
+  </div>
+  <div class="fs-key"><div><b>Agency key</b><span class="nb">Provided by the agency or an upstream system;</span> <span class="nb">this product neither generates nor retains it</span></div></div>
+  <ol class="fs-pieces" aria-hidden="true"><li>Fragment 1</li><li>Fragment 2</li><li>Fragment 3</li><li>Fragment 4</li><li>Fragment 5</li></ol>
+  <p class="fs-cap"><b>Default 5-of-5:</b> the five fragments are sent to different drives, data centers or custodians; restoring requires all five fragments plus the <span class="nb">agency key.</span></p>
+</div>
+</section>
+
+<section class="fs-w fs-sec">
+  <h2>Feature summary</h2>
+  <div class="fs-caps">
+    <div><h3><i>01</i>No restore below the threshold</h3><p>Default 5-of-5. With fewer than the specified number of fragments, nothing can be restored, even with the <span class="nb">agency key.</span></p></div>
+    <div><h3><i>02</i>Configurable loss tolerance</h3><p>n can be 1, 2, 3, 4, 5, 8 or 16; when k &lt; n is set, any k fragments are enough <span class="nb">to restore.</span></p></div>
+    <div><h3><i>03</i>Read-back check, always</h3><p>Success is reported only after the fragments are read back, restored and found identical to the original file; this cannot be <span class="nb">turned off.</span></p></div>
+    <div><h3><i>04</i>Tampering is rejected</h3><p>Every section and every fragment carries an authentication code; tampered, truncated, swapped or mixed fragments are always refused <span class="nb">for restore.</span></p></div>
+    <div><h3><i>05</i>Keys stay with the agency</h3><p>This product neither generates nor retains keys; the agency can use a policy file to restrict who may <span class="nb">use it.</span></p></div>
+    <div><h3><i>06</i>Three ways to use it, one license</h3><p>Desktop application, the command-line tool fracshield, and the software module <span class="nb">fvouter.</span></p></div>
+  </div>
+</section>
+
+<section class="fs-w fs-sec" id="spec">
+  <h2>Product specifications</h2>
+  <p class="sub">Listed below in the order of the joint supply contract <span class="nb">item fields.</span></p>
+  <h3 class="fs-grp">Functions and requirements</h3>
+  <table class="fs-spec"><colgroup><col class="l"><col></colgroup>
+    <tbody>
+<tr><th>Product name</th><td>FracShield Turbo Encryption System (FracShield <span class="nb">Turbo Encryption) v1.5</span></td></tr>
+<tr><th>Functional specifications</th><td><ol class="fs-num">
+  <li><b>Encrypt and split into fragments</b>: the file is encrypted in sections with <span class="nb">AES-256-GCM</span>, each section with an authentication code; after encryption it is split directly into n fragments, where n can be 1, 2, 3, 4, 5, 8 or 16; the default is 5-of-5 (all five fragments must be present <span class="nb">to restore).</span></li>
+  <li><b>No restore below the threshold</b>: each file also has its own randomly generated file key, which is split across the fragments by a threshold method; the data key is derived jointly from the agency key and the file key with <span class="nb">HKDF-SHA-256</span>. Below the specified number of fragments, none of the file's content can be restored, even with the <span class="nb">agency key.</span></li>
+  <li><b>Configurable loss tolerance</b>: k &lt; n can be set at encryption so that any k fragments are enough to restore; for example, <span class="nb">4-of-5</span> tolerates the loss of 1 fragment. Redundancy uses systematic <span class="nb">Reed–Solomon</span> coding, and the total size of the fragments is the original file size × n ÷ k; when k = n, the total size of the fragments equals that of the <span class="nb">original file.</span></li>
+  <li><b>Integrity verification</b>: the encrypted content is divided into sections of <span class="nb">4 MB</span> and each fragment into blocks of <span class="nb">64 KB</span>, each with an authentication code (GCM, <span class="nb">HMAC-SHA-256</span>); the fragment header and trailer are verified as well. Fragments that have been tampered with, truncated, swapped or mixed in from another file are always refused for restore; any single fragment can be checked <span class="nb">on its own.</span></li>
+  <li><b>Read-back check, always</b>: after the fragments are written and confirmed as stored on the storage device, all of them are read back, reassembled and decrypted, and success is reported only if the result is identical to the original file. This check cannot be turned off or skipped in the desktop application, the command line or <span class="nb">the module.</span></li>
+  <li><b>All-or-nothing output</b>: the fragments appear at the specified location only after the whole set has passed the check; the source file is only read and never modified, existing files are not overwritten, and a failure leaves no usable partial <span class="nb">output behind.</span></li>
+  <li><b>Whole-folder processing</b>: an entire folder is packed into one set of fragments and restored as a folder at decryption. At decryption, selecting any one fragment locates the rest of its set by the set identifier inside the fragments, not by file name; multiple search locations can <span class="nb">be added.</span></li>
+  <li><b>Keys stay with the agency</b>: this product neither generates nor retains keys; the same key is used for encryption and decryption. A 32-byte key is used directly; keys of other lengths of 16 bytes or more are derived with <span class="nb">HKDF-SHA-256</span> and may be given in hexadecimal or Base64; a user password is not accepted directly <span class="nb">as a key.</span></li>
+  <li><b>Agency policy file and open mode</b>: without a policy file the product runs in open mode, in which every user of the machine can use it and the screen is labeled “Open mode.” Once the IT unit installs a policy file as system administrator, only the people on the allow list can use the desktop application; if the policy file is malformed or its owner is not the system administrator, the product stays locked. A one-click tool for creating policy files <span class="nb">is included.</span></li>
+  <li><b>System integration</b>: the module fvouter provides a standard C interface (fvouter.h) that can be called from C++, C#, Java, Python and other languages; the command-line tool fracshield provides subcommands including encrypt, decrypt, verify and info, and can take the output of an upstream program directly, so plaintext is not written to disk. It returns 0 on success, and verification failure, insufficient fragments, existing output and other cases each have a <span class="nb">fixed code.</span></li>
+</ol></td></tr>
+<tr><th>Requirements<small>Operating system, hardware, environment</small></th><td><ul class="fs-dash">
+  <li><b>Operating system</b>: Windows 64-bit (Windows 11 as the reference) with the desktop application, command line and module; macOS universal build (Apple silicon and Intel) with the desktop application, command line and module; Linux x86-64 (glibc 2.30 or later) with the command line <span class="nb">and module.</span></li>
+  <li><b>Hardware</b>: an ordinary desktop computer, laptop or server is sufficient; no GPU and no additional dedicated server are needed. Memory use does not grow with file size. Free disk space must hold the fragments (original file size × n <span class="nb">÷ k).</span></li>
+  <li><b>Environment</b>: neither installation nor operation requires a network, so it can be used in offline environments; it depends only on components built into the operating system, with no separate database, container or runtime environment to install. The Windows desktop application uses Microsoft Edge WebView2 (built into <span class="nb">Windows 11).</span></li>
+</ul></td></tr>
+<tr><th>Distinctive features compared with similar products of other brands</th><td><ol class="fs-num">
+  <li><b>No additional server</b>: it runs on the agency's existing computers and servers as a single module file, a command-line tool and a desktop application, with no platform hosts, storage nodes or container <span class="nb">environment needed.</span></li>
+  <li><b>By default, all fragments must be present to restore</b>: encryption and splitting are done in one pass; below the required number of fragments, nothing can be restored, even with the <span class="nb">agency key.</span></li>
+  <li><b>Every success has passed the read-back check</b>: before success is reported, the fragments are always read back, restored and compared; this check cannot be <span class="nb">turned off.</span></li>
+  <li><b>Keys are not held by this product</b>: it neither generates nor retains keys, and the agency keeps using its own key <span class="nb">management system.</span></li>
+  <li><b>Layered on top of existing systems</b>: files already encrypted by the original system can be given one more layer and split directly, with no change to the <span class="nb">original system.</span></li>
+  <li><b>One license covers three ways to use it</b>: the desktop application, the command-line tool and the software module are all included in the <span class="nb">same license.</span></li>
+</ol></td></tr>
+<tr><th>Uses AI technology</th><td>No</td></tr>
+</tbody></table>
+<h3 class="fs-grp">Delivery and acceptance</h3>
+<table class="fs-spec"><colgroup><col class="l"><col></colgroup><tbody>
+<tr><th>Delivery forms</th><td><ul class="fs-dash">
+  <li><b>Package (module plus command line)</b>: Windows, Mac, Linux. For system integration, batch and high-volume work, called directly by <span class="nb">existing programs.</span></li>
+  <li><b>Desktop application, installed version</b>: Windows, Mac. For case officers; installed centrally by the IT unit, and can be combined with an agency policy file to restrict who may <span class="nb">use it.</span></li>
+  <li><b>Desktop application, portable version</b>: Windows, Mac. The same program; it runs once copied to a computer, suitable for trials and for computers where installing software is <span class="nb">not convenient.</span></li>
+</ul></td></tr>
+<tr><th>Documents delivered for acceptance</th><td><ol class="fs-num">
+  <li>Software license certificate</li>
+  <li>Delivery confirmation</li>
+  <li>Installation and integration guide (one “Getting Started” each for Windows, Mac <span class="nb">and Linux)</span></li>
+</ol></td></tr>
+<tr><th>Software delivered for acceptance, and quantities</th><td><p>Each set includes:</p>
+<ol class="fs-num">
+  <li>Desktop application: 1 copy each of the Windows installed version and portable version; 1 copy of the Mac <span class="nb">universal build</span></li>
+  <li>Command-line tool fracshield: 1 copy each for Windows, Mac <span class="nb">and Linux</span></li>
+  <li>Encryption module fvouter (fvouter.dll, libfvouter.dylib, libfvouter.so) and header file fvouter.h: 1 copy for <span class="nb">each system</span></li>
+  <li>Sample programs (command line, PowerShell, Python, Java, C++, C#): <span class="nb">1 copy</span></li>
+  <li>Acceptance test kit: 1 copy (Windows; runs 19 checks automatically, including rejection of missing fragments and rejection <span class="nb">of tampering)</span></li>
+  <li>Agency policy file template and creation tool: <span class="nb">1 copy</span></li>
+</ol></td></tr>
+<tr><th>License type</th><td>PC, SVR</td></tr>
+<tr><th>Delivery</th><td>Lic (license, delivered as <span class="nb">electronic files)</span></td></tr>
+</tbody></table>
+<h3 class="fs-grp">Service and updates</h3>
+<table class="fs-spec"><colgroup><col class="l"><col></colgroup><tbody>
+<tr><th>Service</th><td><ul class="fs-dash">
+  <li>Basic installation service included</li>
+  <li>2 hours of online <span class="nb">training included</span></li>
+  <li>Free online technical support, Monday to Friday, <span class="nb">9:00–17:00</span></li>
+  <li>Special installation, customization or system integration needs are <span class="nb">quoted separately</span></li>
+</ul></td></tr>
+<tr><th>Manufacturer security updates</th><td>1 year from the acceptance date; continued for those who renew update <span class="nb">and maintenance</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="fs-w fs-sec" id="purchase">
+  <h2>Procurement and licensing</h2>
+  <dl class="fs-buy">
+  <div><dt>License model</dt><dd>Perpetual license</dd></div>
+  <div><dt>License scope</dt><dd>A single agency; includes licenses for installation on 50 machines; each computer or server on which this product is installed counts as 1 machine</dd></div>
+  <div><dt>Updates and maintenance</dt><dd>First-year updates and maintenance included; from the second year, updates and maintenance are <span class="nb">purchased separately</span></dd></div>
+  <div><dt>Customization and system integration</dt><dd>Quoted separately</dd></div>
+  <div><dt>Joint supply contract</dt><dd>Submitted to the open call of the Administration for Digital Industries, Ministry of Digital Affairs: “Year 116 First Joint Supply Contract Procurement of Computer Software: Packaged Software” (case no. <span class="nb">1160201)</span></dd></div>
+</dl>
+</section>
+
+<div class="fs-w fs-end"><p>Procurement inquiries: <a href="mailto:william@insightbotics.com">william@insightbotics.com</a> (please state your agency's name and the number of computers or servers you expect to <span class="nb">use it on)</span></p></div>
+
+</main>
+
+
+<footer class="nf">
+ <div class="nf-in">
+  <div class="nf-brand">
+   <img src="../assets/onebit_logo_white.svg" alt="Onebit">
+   <p>Insightbotics</p>
+   <a href="mailto:william@insightbotics.com">william@insightbotics.com</a>
+  </div>
+  <div class="nf-col"><h4>Technology</h4><a href="onebit.html">Onebit</a><a href="compiler.html">AI compiler</a><a href="runtime.html">Inference runtime</a><a href="quantization.html">Model quantization</a></div>
+  <div class="nf-col"><h4>Applications</h4><a href="speech.html">Speech transcription</a><a href="interpretation.html">Live speech interpretation</a><a href="voice-agent.html">Real-time voice agent</a><a href="vision.html">Edge vision</a><a href="fracshield.html">FracShield</a><a href="eye.html">Edge eye-tracking communication</a></div>
+  <div class="nf-col"><h4>Benchmarks</h4><a href="bench-yolov8n.html">Object detection: YOLOv8n</a><a href="benchmarks.html">Measurement conditions</a></div>
+  <div class="nf-col"><h4>Company</h4><a href="about.html">About Insightbotics</a><a href="https://www.104.com.tw/company/1a2x6bms5y" target="_blank" rel="noopener">Careers (104 Job Bank)</a><a href="mailto:william@insightbotics.com">Contact us</a></div>
+ </div>
+ <div class="nf-bot"><span>© 2026 Insightbotics</span></div>
+</footer>
+
+
+<script src="../main.js"></script>
+<script src="../rc.js"></script>
+<script src="nav.en.js"></script>
+<script src="navdemo.en.js"></script>
+</body>
+</html>

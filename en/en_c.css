@@ -1,0 +1,13 @@
+/* English inner pages (agent c): speech, fracshield, interpretation, voice-agent, eye. Loaded last. */
+
+/* speech.html: key matrix. English unit names are longer, so the row-header column gets more room
+   (table-layout is fixed, so the width has to be set on the first-row corner cell). */
+.s5-mx .corner{width:31%}
+@media (max-width:760px){.s5-mx .corner{width:29%}}
+
+/* fracshield.html: phones. The English product name is one unbreakable line and "Fragment n" is wider than the Chinese label. */
+.fs-head h1.fs-one span[lang="en"]{margin-left:0}
+@media (max-width:760px){
+  .fs-head h1.fs-one{font-size:28px}
+  .fs-pieces li{font-size:11px;line-height:1.25;padding:8px 2px;letter-spacing:-.01em;word-spacing:100vw}
+}

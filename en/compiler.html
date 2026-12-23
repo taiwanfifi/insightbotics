@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI compiler | Insightbotics</title>
+<link rel="canonical" href="https://www.insightbotics.com/en/compiler.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.insightbotics.com/compiler.html">
+<link rel="alternate" hreflang="en" href="https://www.insightbotics.com/en/compiler.html">
+<link rel="alternate" hreflang="x-default" href="https://www.insightbotics.com/compiler.html">
+<link rel="icon" type="image/png" href="../assets/meta/favicon.png">
+<link rel="apple-touch-icon" href="../assets/meta/icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Insightbotics">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="AI compiler | Insightbotics">
+<meta property="og:description" content="Onebit lets the same chip support higher-resolution AI vision models: higher accuracy without changing the chip. Same model, same weights, same input resolution. Onebit re-plans how computation and memory are used; the goal is to bring high-resolution models that exceed the memory budget back within the budget of the same chip.">
+<meta property="og:url" content="https://www.insightbotics.com/en/compiler.html">
+<meta property="og:image" content="https://www.insightbotics.com/assets/meta/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Onebit lets the same chip support higher-resolution AI vision models: higher accuracy without changing the chip. Same model, same weights, same input resolution. Onebit re-plans how computation and memory are used; the goal is to bring high-resolution models that exceed the memory budget back within the budget of the same chip.">
+<script>document.documentElement.className+=' js'+(location.search.indexOf('static')>-1?' static':'');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../rc.css">
+<link rel="stylesheet" href="../foot.css">
+<link rel="stylesheet" href="../article.css">
+<link rel="stylesheet" href="../nav.css">
+<link rel="stylesheet" href="../navdemo.css">
+<link rel="stylesheet" href="../art_blog.css">
+<link rel="stylesheet" href="lang.css">
+<link rel="stylesheet" href="en.css">
+<link rel="stylesheet" href="en_b.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-row">
+    <a class="pill brand" href="./" aria-label="Insightbotics home"><img src="../assets/onebit_logo.svg" alt="Onebit"><span>Insightbotics</span></a>
+    <nav class="pill menu" aria-label="Main menu">
+      <button class="mi" type="button" data-m="platform" aria-expanded="false" aria-controls="mega">Technology<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mi" type="button" data-m="tech" aria-expanded="false" aria-controls="mega">Benchmarks<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mi" type="button" data-m="apps" aria-expanded="false" aria-controls="mega">Applications<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button class="mi" type="button" data-m="company" aria-expanded="false" aria-controls="mega">Company<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </nav>
+    <div class="pill lang" role="group" aria-label="Language"><a href="../compiler.html" lang="zh-Hant" hreflang="zh-Hant" onclick="try{localStorage.setItem('lang','zh')}catch(e){}">中文</a><i aria-hidden="true"></i><span lang="en" aria-current="true">EN</span></div>
+    <button class="pill burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span></button>
+
+    <div class="mega" id="mega" role="region" aria-label="Menu content">
+      <div class="mega-in">
+        <span class="caret"></span>
+        <div class="mpanes">
+          <div class="mp" data-p="platform">
+            <p class="mp-h">Technology</p>
+            <div class="ml"><a href="onebit.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></svg></span><b>Onebit</b><small>Lower working-memory requirement for models at full input size</small></a><a href="compiler.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7.5L3.5 12 8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.5 5.5l-3 13"/></svg></span><b>AI compiler</b><small>Turns a model into instructions for the chip</small></a><a href="runtime.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20M10.5 8.3v4.4l3.8-2.2z"/></svg></span><b>Inference runtime</b><small>Manages the model as it runs on the chip</small></a><a href="quantization.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="5" rx="1.2"/><rect x="3.5" y="14" width="7" height="5" rx="1.2"/><path d="M12 10v2.5M7 12.5h0M7 12.5v1.5"/></svg></span><b>Model quantization</b><small>Converts values to a format the chip can compute</small></a></div>
+          </div>
+          <div class="mp" data-p="tech">
+            <p class="mp-h">Benchmarks</p>
+            <div class="ml"><a href="bench-yolov8n.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/></svg></span><b>Object detection: YOLOv8n</b><small>3,205 → about 1,525 KiB, about 52% lower</small></a><a href="benchmarks.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17M6.5 17V11M11 17V6M15.5 17v-4M20 17V8.5"/></svg></span><b>Measurement conditions</b><small>The YOLOv8n numbers and how they were measured</small></a></div>
+          </div>
+          <div class="mp" data-p="apps">
+            <div class="mgroups"><div><p class="mp-h">Speech</p><div class="ml"><a href="speech.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/></svg></span><b>Speech transcription</b><small>Traditional Chinese speech recognition and large-scale transcription</small></a><a href="interpretation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z"/></svg></span><b>BirdHour live interpretation</b><small>Everyone listens in their own language</small></a><a href="voice-agent.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13v-1a7.5 7.5 0 0 1 15 0v1"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/><path d="M18.5 19c0 1-1.5 1.8-4.5 1.8"/></svg></span><b>Real-time voice agent</b><small>Live customer service through voice interaction</small></a></div></div><div><p class="mp-h">Vision</p><div class="ml"><a href="vision.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="12" rx="2.5"/><circle cx="12" cy="12.5" r="3.3"/><path d="M8.5 6.5l1.2-2h4.6l1.2 2"/></svg></span><b>Edge vision</b><small>AI vision running directly on the device</small></a></div><p class="mp-h">Security</p><div class="ml"><a href="fracshield.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7.5 3v5.3c0 4.4-3.1 7.6-7.5 8.7-4.4-1.1-7.5-4.3-7.5-8.7V6.5z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><b>FracShield</b><small>Encrypted, then split into fragments; too few fragments cannot be restored</small></a></div><p class="mp-h">Care communication</p><div class="ml"><a href="eye.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><b>Edge eye-tracking communication</b><small>Express needs with your eyes</small></a></div></div></div>
+          </div>
+          <div class="mp" data-p="company">
+            <p class="mp-h">Company</p>
+            <div class="ml"><a href="about.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5V7l7.5-3.5L19.5 7v13.5M3 20.5h18M9 20.5v-5h6v5M8.5 10h1.5M14 10h1.5"/></svg></span><b>About Insightbotics</b><small>Starting from the lowest layers to bring AI into the real world</small></a><a href="mailto:william@insightbotics.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span><b>Contact us</b><small>william@insightbotics.com</small></a></div>
+          </div>
+        </div>
+        <a class="mcard" href="benchmarks.html"><img src="../assets/onebit_logo_white.svg" alt="Onebit"><h3><span class="nv-nb">Onebit: higher-resolution</span> <span class="nv-nb">models on the same chip</span></h3><p class="big"><s>3,205</s><i>→</i>1,525<small>KiB</small></p><p>Working-memory allocation for YOLOv8n at 640 × 640 is about 52% lower and passed co‑simulation under a memory limit.</p><p class="sc">Model working memory only; a full camera frame takes more.</p><span class="go">See the benchmark numbers</span></a>
+      </div>
+    </div>
+
+    <div class="sheet" id="sheet">
+      <details><summary>Technology</summary><div class="ml"><a href="onebit.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2"/><rect x="10" y="10" width="4" height="4" rx=".8"/><path d="M9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></svg></span><b>Onebit</b><small>Lower working-memory requirement for models at full input size</small></a><a href="compiler.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7.5L3.5 12 8 16.5M16 7.5l4.5 4.5-4.5 4.5M13.5 5.5l-3 13"/></svg></span><b>AI compiler</b><small>Turns a model into instructions for the chip</small></a><a href="runtime.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8.5 20h7M12 16.5V20M10.5 8.3v4.4l3.8-2.2z"/></svg></span><b>Inference runtime</b><small>Manages the model as it runs on the chip</small></a><a href="quantization.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="5" rx="1.2"/><rect x="3.5" y="14" width="7" height="5" rx="1.2"/><path d="M12 10v2.5M7 12.5h0M7 12.5v1.5"/></svg></span><b>Model quantization</b><small>Converts values to a format the chip can compute</small></a></div></details>
+      <details><summary>Benchmarks</summary><div class="ml"><a href="bench-yolov8n.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/></svg></span><b>Object detection: YOLOv8n</b><small>3,205 → about 1,525 KiB, about 52% lower</small></a><a href="benchmarks.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17M6.5 17V11M11 17V6M15.5 17v-4M20 17V8.5"/></svg></span><b>Measurement conditions</b><small>The YOLOv8n numbers and how they were measured</small></a></div></details>
+      <details><summary>Applications</summary><div class="mgroups"><div><p class="mp-h">Speech</p><div class="ml"><a href="speech.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3"/></svg></span><b>Speech transcription</b><small>Traditional Chinese speech recognition and large-scale transcription</small></a><a href="interpretation.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.2 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.2-3.5-8.5S9.6 5.9 12 3.5z"/></svg></span><b>BirdHour live interpretation</b><small>Everyone listens in their own language</small></a><a href="voice-agent.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 13v-1a7.5 7.5 0 0 1 15 0v1"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/><path d="M18.5 19c0 1-1.5 1.8-4.5 1.8"/></svg></span><b>Real-time voice agent</b><small>Live customer service through voice interaction</small></a></div></div><div><p class="mp-h">Vision</p><div class="ml"><a href="vision.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="6.5" width="17" height="12" rx="2.5"/><circle cx="12" cy="12.5" r="3.3"/><path d="M8.5 6.5l1.2-2h4.6l1.2 2"/></svg></span><b>Edge vision</b><small>AI vision running directly on the device</small></a></div><p class="mp-h">Security</p><div class="ml"><a href="fracshield.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7.5 3v5.3c0 4.4-3.1 7.6-7.5 8.7-4.4-1.1-7.5-4.3-7.5-8.7V6.5z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><b>FracShield</b><small>Encrypted, then split into fragments; too few fragments cannot be restored</small></a></div><p class="mp-h">Care communication</p><div class="ml"><a href="eye.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></span><b>Edge eye-tracking communication</b><small>Express needs with your eyes</small></a></div></div></div></details>
+      <details><summary>Company</summary><div class="ml"><a href="about.html"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5V7l7.5-3.5L19.5 7v13.5M3 20.5h18M9 20.5v-5h6v5M8.5 10h1.5M14 10h1.5"/></svg></span><b>About Insightbotics</b><small>Starting from the lowest layers to bring AI into the real world</small></a><a href="mailto:william@insightbotics.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span><b>Contact us</b><small>william@insightbotics.com</small></a></div></details>
+      <a class="mcard" href="benchmarks.html"><img src="../assets/onebit_logo_white.svg" alt="Onebit"><h3><span class="nv-nb">Onebit: higher-resolution</span> <span class="nv-nb">models on the same chip</span></h3><p class="big"><s>3,205</s><i>→</i>1,525<small>KiB</small></p><p>Working-memory allocation for YOLOv8n at 640 × 640 is about 52% lower and passed co‑simulation under a memory limit.</p><p class="sc">Model working memory only; a full camera frame takes more.</p><span class="go">See the benchmark numbers</span></a>
+    </div>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<main class="art tc">
+
+<header class="art-head">
+  <div class="tc-in">
+    <p class="kind">Technology<span lang="en">AI Compiler</span></p>
+    <h1><span>AI compiler:</span> <span>turning a model into instructions for the chip</span></h1>
+    <p class="lead">It translates a trained model into instructions the chip can execute, and decides the order of computation and how memory is used.</p>
+    <p class="art-meta"><span><b>Insightbotics</b></span><span><time datetime="2026-12-22">2026-12-22</time></span><span>About <span class="num">4</span> min read</span></p>
+  </div>
+</header>
+
+<div class="tc-wrap">
+  <aside class="tc-side">
+    <nav class="tc-nav" aria-label="On this page">
+      <p class="tc-h">On this page</p>
+      <ol>
+        <li><a href="#graph">A model is a computation graph</a></li>
+        <li><a href="#three">Three things a compiler does</a></li>
+        <li><a href="#peak">The memory peak decides whether a model is over budget</a></li>
+        <li><a href="#shrink">Over budget, the input has to shrink</a></li>
+        <li><a href="#onebit">What Onebit decides at this layer</a></li>
+        <li><a href="#limits">Measurement conditions and limitations</a></li>
+        <li><a href="#more">Further reading</a></li>
+      </ol>
+      <p class="tc-mail">To find out where your model's memory peak is, write to <a href="mailto:william@insightbotics.com">william@insightbotics.com</a></p>
+    </nav>
+  </aside>
+
+  <div class="tc-main">
+    <div class="art-body">
+      <section id="graph">
+        <h2>A model is a computation graph</h2>
+        <p>A trained model is, in essence, a computation graph: operations such as convolution, addition and activation functions follow one another, connected by tensors.</p>
+        <p>A tensor is a multi-dimensional array of numbers. For example, after an image passes through a layer it becomes a block of intermediate data of “height × width × channels”, and the next layer continues computing from that block.</p>
+      </section>
+
+      <section id="three">
+        <h2>Three things a compiler does</h2>
+        <p>An AI compiler takes this computation graph and turns it into instructions that a specific chip can execute. The work can be divided into three parts:</p>
+        <ul class="dots">
+          <li><b>Translation.</b> Map each operation to instructions the chip supports. Operations that the chip's neural network accelerator does not support are rewritten into a supported form or handed to the processor.</li>
+          <li><b>Fusing and rewriting.</b> Fuse operations that can be done together, reducing the number of times intermediate data moves in and out of memory.</li>
+          <li><b>Arranging computation and memory.</b> Decide the order of operations, where in working memory each piece of intermediate data is placed, and when its space is released after use.</li>
+        </ul>
+        <p>The first two decide whether the result can be computed; the third decides whether memory goes over budget.</p>
+      </section>
+
+      <section id="peak">
+        <h2>The memory peak decides whether a model is over budget</h2>
+        <p>When a model runs, the output of each layer is a piece of intermediate data that the next layer reads. In some models, later layers also read back results from earlier ones; the YOLO family of detection models is an example. At any moment, all intermediate data that will still be needed later must be held in the chip's working memory at the same time.</p>
+        <p>Plot the usage at each moment as a curve, and the highest point of that curve is the model's “working‑memory requirement”. Whether a chip can run the model depends not on the average but on this peak.</p>
+        <figure class="art-fig">
+          <figcaption><b>Working-memory requirement of YOLOv8n at <span class="nb">640 × 640</span> px input</b>The vendor tool Arm Vela 5.3.0 reports <span class="nb">3,205 KiB</span>, over the <span class="nb">1,536 KiB</span> budget that the reference configuration leaves for the model</figcaption>
+          <div class="scale" role="img" aria-label="On the same scale: vendor tools 3,205 KiB, over the 1,536 KiB budget; Onebit about 1,525 KiB, within the 1,536 KiB budget, co‑simulation passed.">
+      <p class="scale-t">On the same scale (KiB)</p>
+      <div class="scale-box">
+        <div class="lim"><em>Budget 1,536</em></div>
+        <div class="srow"><span>Vendor tools</span><div class="tr"><i class="bar before" style="width:100%"></i></div><b>3,205</b></div>
+        <div class="srow"><span>Onebit</span><div class="tr"><i class="bar after" style="width:47.58%"></i></div><b>1,525</b></div>
+      </div>
+    </div>
+        </figure>
+      </section>
+
+      <section id="shrink">
+        <h2>Over budget, the input has to shrink</h2>
+        <p>The larger the input, the larger each piece of intermediate data, and the higher the peak. So when a model is over budget, the most common fallback is to shrink the input, at the cost of accuracy. With the same YOLOv8n weights, the same quantization and evaluation procedure, and the same <span class="nb">1,536 KiB</span> budget, the table below shows the difference between the two approaches.</p>
+        <figure class="fig-trade">
+      <figcaption><b>The usual approach was to shrink the input, at the cost of accuracy</b>Same YOLOv8n, same 1,536 KiB budget</figcaption>
+      <table>
+        <thead>
+          <tr><th scope="col">Input resolution</th><th scope="col">Overall</th><th scope="col">Small objects</th><th scope="col">Working memory</th><th scope="col">1,536 KiB budget</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">640 × 640<small>Vendor tools</small></th><td class="na">—</td><td class="na">—</td><td><b>3,205</b> KiB</td><td class="no">Over budget</td></tr>
+          <tr><th scope="row">416 × 416<small>Reduced input</small></th><td><i class="acc" style="--w:31.67%"></i><b>31.67</b></td><td><i class="acc" style="--w:11.15%"></i><b>11.15</b></td><td><b>1,357</b> KiB</td><td>Under budget</td></tr>
+          <tr class="hi"><th scope="row">640 × 640<small>Onebit</small></th><td><i class="acc" style="--w:36.16%"></i><b>36.16</b></td><td><i class="acc" style="--w:17.76%"></i><b>17.76</b></td><td><b>1,525</b> KiB</td><td><span class="nb">Within budget,</span> <span class="nb">co‑simulation passed</span></td></tr>
+        </tbody>
+      </table>
+      <p class="fignote">Accuracy is mAP50-95 on 4,800 images of the COCO validation set; the maximum is 100, and higher means more accurate boxes. “Small objects” counts only targets that occupy a very small area of the image, such as distant people and vehicles. Under the same memory budget, small-object AP goes from <span class="nb">11.15 → 17.76</span>, a relative gain of 59%; overall, <span class="nb">31.67 → 36.16 mAP</span>. 416 × 416 and 640 × 640 use the same weights and the same quantization and evaluation procedure. The difference comes from input resolution; Onebit does not change the accuracy of the model itself.</p>
+    </figure>
+      </section>
+
+      <section id="onebit">
+        <h2>What Onebit decides at this layer</h2>
+        <p>Onebit sits in front of the chip vendor's compiler toolchain. It first analyzes the model and the target chip: where the memory peak occurs, which intermediate data causes it, and which operations the chip supports. It then plans computation and memory, and hands the result to the vendor tools to complete compilation.</p>
+        <ul class="facts">
+          <li><b>About 52% lower</b><span>Working-memory allocation lowered from 3,205 to about 1,525 KiB; passed co‑simulation under a 1,536 KiB limit</span></li>
+          <li><b>Unchanged</b><span>Model structure and weights</span></li>
+          <li><b>Identical</b><span>Multiply-accumulate count is the same as the original model</span></li>
+        </ul>
+      </section>
+
+      <section id="limits">
+        <h2>Measurement conditions and limitations</h2>
+        <p>The vendor number is the model's peak working memory as reported by the Arm Vela compiler; the Onebit number is the working-memory allocation that passed co‑simulation under a 1,536 KiB limit. Both cover only the model's inference working area and exclude the full input image and output data, and neither was measured on a physical chip; the target is the Arm Ethos-U55-64 reference configuration. A single continuous firmware run and verification on a physical chip remain to be completed.</p>
+        <p class="note">The comparison covers the model's intermediate working memory; if the system needs to keep the full camera image, additional memory is required. Based on combined estimates from the compiler and the simulator, the current approach increases execution time; full latency and power consumption still have to be measured on a physical chip. Models that contain attention blocks (for example, YOLO11n) have not yet completed validation under the same conditions. For the full conditions, see <a href="benchmarks.html">Benchmark numbers and measurement conditions</a>.</p>
+      </section>
+
+      <section id="more">
+        <h2>Further reading</h2>
+        <nav class="art-more" aria-label="Related pages">
+          <a href="onebit.html"><span><b>Onebit AI compiler and inference runtime</b><span>What problem it solves, where it fits in, and what you get back.</span></span></a>
+          <a href="runtime.html"><span><b>Inference runtime</b><span>How the model runs on the device once compilation is complete.</span></span></a>
+          <a href="benchmarks.html"><span><b>Benchmark numbers and measurement conditions</b><span>The YOLOv8n numbers and how they were measured.</span></span></a>
+        </nav>
+      </section>
+    </div>
+
+    <div class="art-end"><p>To find out where your model's memory peak is, write to <a href="mailto:william@insightbotics.com">william@insightbotics.com</a></p></div>
+  </div>
+</div>
+
+<script src="../art_toc.js"></script>
+</main>
+
+
+<footer class="nf">
+ <div class="nf-in">
+  <div class="nf-brand">
+   <img src="../assets/onebit_logo_white.svg" alt="Onebit">
+   <p>Insightbotics</p>
+   <a href="mailto:william@insightbotics.com">william@insightbotics.com</a>
+  </div>
+  <div class="nf-col"><h4>Technology</h4><a href="onebit.html">Onebit</a><a href="compiler.html">AI compiler</a><a href="runtime.html">Inference runtime</a><a href="quantization.html">Model quantization</a></div>
+  <div class="nf-col"><h4>Applications</h4><a href="speech.html">Speech transcription</a><a href="interpretation.html">Live speech interpretation</a><a href="voice-agent.html">Real-time voice agent</a><a href="vision.html">Edge vision</a><a href="fracshield.html">FracShield</a><a href="eye.html">Edge eye-tracking communication</a></div>
+  <div class="nf-col"><h4>Benchmarks</h4><a href="bench-yolov8n.html">Object detection: YOLOv8n</a><a href="benchmarks.html">Measurement conditions</a></div>
+  <div class="nf-col"><h4>Company</h4><a href="about.html">About Insightbotics</a><a href="https://www.104.com.tw/company/1a2x6bms5y" target="_blank" rel="noopener">Careers (104 Job Bank)</a><a href="mailto:william@insightbotics.com">Contact us</a></div>
+ </div>
+ <div class="nf-bot"><span>© 2026 Insightbotics</span></div>
+</footer>
+
+
+<script src="../main.js"></script>
+<script src="../rc.js"></script>
+<script src="nav.en.js"></script>
+<script src="navdemo.en.js"></script>
+</body>
+</html>

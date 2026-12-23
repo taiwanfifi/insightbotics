@@ -7,7 +7,7 @@
   if (!orig) return;
   var KEYS = ['platform', 'tech', 'apps', 'company'];
   var MAIL = 'william@insightbotics.com';
-  var UP = '../';
+  var UP = '';
   var LOGO = '<img src="../assets/onebit_logo_white.svg" alt="Onebit">';
   function nb(s) { return '<span class="nv-nb">' + s + '</span>'; }
   function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }
