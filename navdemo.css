@@ -3,8 +3,8 @@
 
 /* 多張卡疊在同一格：格子高度取最高的那張，切換選單時卡片高度不會跳 */
 #nav .mcx{display:grid;min-width:0}
-#nav .mcx>.mcard{grid-area:1/1;min-width:0;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .2s}
-#nav .mcx>.mcard.on{visibility:visible;opacity:1;pointer-events:auto}
+#nav .mcx>.mcard{grid-area:1/1;min-width:0;visibility:hidden;opacity:0;transition:opacity .2s}
+#nav .mcx>.mcard.on{visibility:visible;opacity:1}
 
 /* 網址帶 ?open= 時保持開啟 */
 #nav .mega.pin{opacity:1!important;transform:none!important;pointer-events:auto!important}
